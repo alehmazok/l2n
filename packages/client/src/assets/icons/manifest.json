@@ -1650,14 +1650,14 @@
     }
   ],
   "appIcon": {
-    "prompt": "mid-2000s PC MMORPG game app icon, painted, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. An old wrought iron hand lantern with a small warm flame inside and a ring handle on top, centered, a bold simple silhouette that reads at small sizes, the lantern filling about 70% of the square, alone on a plain very dark charcoal-brown background (#1b1712).",
+    "prompt": "mid-2000s PC MMORPG game app icon, painted, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. An old wrought iron hand lantern with a small warm flame inside and a ring handle on top, centered, a bold simple silhouette that reads at small sizes, the lantern filling about 70% of the square, alone on a plain very dark charcoal-brown background (#0d0b09).",
     "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects",
     "seed": 4801,
     "files": [
       "public/icon-512.png (512)",
       "public/icon-192.png (192)",
       "public/apple-touch-icon.png (180)",
-      "public/icon-maskable-512.png (512, lantern scaled to 72% and centred on #1b1712)",
+      "public/icon-maskable-512.png (512, lantern scaled to 72% and centred on #0d0b09)",
       "public/favicon-32.png (32)"
     ],
     "generated": null
