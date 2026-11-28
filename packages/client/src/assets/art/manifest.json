@@ -1,1247 +1,1451 @@
 {
-  "about": "How each mob, scene, portrait and map was made, so the set can be made again (node scripts/generate-icons.mjs --set art). See \"Art\" in docs/design.md. An image with \"generated\": null has not been made yet, or (see its \"note\") has to be made again.",
+  "about": "The game's art: 66 images in the mid-2000s PC MMORPG in-game 3D style, made with Venice Studio (see generatedWith). Prompts come from docs/art-v2-prompts.md. Original PNGs are kept outside the repo. The older linocut set it replaced is in git history (before PR #22).",
+  "generatedWith": "Venice Studio (venice.ai/studio/image) in the browser, driven by Claude Code through Claude in Chrome on 2026-11-28; no API key. Model Qwen Image 3 Pro, style preset None, prompt enhancement off, reasoning off, resolution 2K, PNG (2:3 = 1360x2040, 1:1 = 2048x2048, 16:9 = 2048x1152). Studio does not expose steps or CFG for this model, so its defaults were used and the values are unknown. Prompts and negatives were pasted verbatim from docs/art-v2-prompts.md (checked by hash before each batch). Seeds per series: players 4101, NPCs 4201, mobs 4301, locations and homelands 4401, map 4501; a hard failure was retried with seed+1. Cost: 72 generations at 9 credits each = 648 credits (7 in the approved trial batch, 59 new images, 4 retries, 2 for the reworded warehouse keeper). WebP files are the PNGs resized to 640x960, 640x640 or 1600x900 at quality 80.",
   "style": {
-    "name": "Lantern-lit linocut",
-    "mobPrompt": "Dark fantasy bestiary illustration: exactly one {subject}, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-    "scenePrompt": "Game location illustration, wide view at dusk: {subject}. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-    "portraitPrompt": "Game character portrait, head and shoulders: {subject}, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-    "mapPrompt": "Backdrop for a fantasy game world map, seen from high above like an old hand-printed map: {subject}. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Printed on aged parchment, muted and low in contrast, with soft edges that fade into the parchment, so that markers drawn on top stay easy to read. No roads, no paths, no text, no letters, no labels, no compass rose, no border, no frame."
+    "name": "Mid-2000s PC MMORPG in-game 3D look",
+    "model": "Qwen Image 3 Pro",
+    "preset": "None",
+    "promptEnhancement": false,
+    "characterBlock": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom",
+    "mobBlock": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom",
+    "locationBlock": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom",
+    "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+    "negativeAddOns": {
+      "duskElf": ", elegant, delicate, noble, aristocratic, ornate jewelry, pristine, fragile, filigree, crown, muscular, bodybuilder, broad shoulders, masculine",
+      "dawnElf": ", birch trees"
+    },
+    "seeds": {
+      "portrait": 4101,
+      "npc": 4201,
+      "mob": 4301,
+      "scene": 4401,
+      "homeland": 4401,
+      "map": 4501
+    },
+    "promptGuide": "docs/art-v2-prompts.md"
   },
-  "model": {
-    "id": "z-image-turbo",
-    "name": "Z-Image Turbo",
-    "provider": "Venice",
-    "priceUsdPerImage": 0.01,
-    "promptCharacterLimit": 7500,
-    "why": "The model of the icon set, tried first so the art matches it. Swap with --model if it does not hold the style on faces and wide scenes."
-  },
-  "generatedWith": "Venice Studio web app (venice.ai/studio/image), Z-Image Turbo, prompt enhancement off, fixed seed, no style preset, PNG; 1:1 for mobs and portraits, 16:9 (1280x720) for the scene. Steps are the model default (8), not shown in Studio. Made on pay-per-use credits after the daily free quota ran out, so the images carry no Venice watermark and need no crop. The Old Road scene comes out with a thin parchment frame round the picture, which its cropInset of 0.05 removes. Its subject was reworded on 2026-11-25 from a plain village (which came out as modern houses) to medieval timber-framed cottages and a stone watchtower, and its lantern post (which came out as a modern street lamp) to a rough wooden post with an iron lantern on a hook; seed 3002 is used because 3001 of the first wording drew a fake printer's caption under the frame. Mobs and portraits were made on 2026-11-25 the same way. The first mob prompt asked for 'warm lantern light' and for 'no glow, no halo, no white outline and no sticker border'; Z-Image Turbo drew a lantern beside every creature and a thick cream sticker outline round it, and most beasts came out cute. The mob prompt now says 'warm amber light', drops that sentence, opens with 'Dark fantasy bestiary illustration' and asks for a menacing creature with realistic proportions. A failed image was tried again with seed+1, at most three tries. Subjects reworded after two cute or off-subject tries: mangy_cur (a healthy dog), burrow_mole (a cute plush mole) and ember_revenant (a plain knight holding a torch). drowned_scavenger came out inside a parchment frame on all three tries, so its cropInset of 0.06 removes the frame. ashen_warden came out as a plain knight with a lantern on Z-Image Turbo twice, so it was made with Flux 2 Pro (flux-2-pro, 3 Studio credits, US$0.03 by API), which has no PNG option in Studio and returned a JPEG. The other 13 scenes and the map were made on 2026-11-25 the same way. Most scenes came out inside a parchment frame thicker than 5% of the height, so their cropInset is raised to clear the frame and its ink line (up to 0.09 for the Warden's Crypt). The market and the crypt drew a faint signature in the frame on their first seed: the market was made again with seed+1, and the crypt keeps its first seed because the crop removes the mark and its retry was a plainer niche with the throne in the lower middle. The notice board drew a modern asphalt road and fake lettering on the notices on all three tries (seeds 3105 to 3107), so its subject was reworded to a muddy dirt track and blank parchment sheets and made with seed 1105. The map on Z-Image Turbo had white lines like roads between the fields and saturated colours on all three tries (seeds 5001 to 5003), so it was made with Nano Banana 2.1 (nano-banana-2-1, 10 Studio credits, US$0.10 by API at 1K), seed 5001; Studio has no switch for its prompt enhancement (it is built in), and it returns 1376x768 at 16:9.",
   "images": [
-    {
-      "id": "mire_rat",
-      "kind": "mob",
-      "subject": "gaunt ditch rat with wet matted dark fur, a scarred snout, long bared yellow teeth, small mean eyes and a long bare tail, hunched and snarling",
-      "file": "mobs/mire_rat.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one gaunt ditch rat with wet matted dark fur, a scarred snout, long bared yellow teeth, small mean eyes and a long bare tail, hunched and snarling, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2101
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "hedge_crow",
-      "kind": "mob",
-      "subject": "large ragged black crow with a heavy beak, wings half spread, a stolen brass buckle in its claws",
-      "file": "mobs/hedge_crow.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one large ragged black crow with a heavy beak, wings half spread, a stolen brass buckle in its claws, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2102
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "mangy_cur",
-      "kind": "mob",
-      "subject": "emaciated feral dog, skin and bones, with bald sore patches in its fur, ribs and spine showing, hackles raised, snarling with bared teeth and drool",
-      "file": "mobs/mangy_cur.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one emaciated feral dog, skin and bones, with bald sore patches in its fur, ribs and spine showing, hackles raised, snarling with bared teeth and drool, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2105
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "mill_toad",
-      "kind": "mob",
-      "subject": "huge warty toad the size of a bucket, with a wide mouth, bulging amber eyes and wet teal skin",
-      "file": "mobs/mill_toad.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one huge warty toad the size of a bucket, with a wide mouth, bulging amber eyes and wet teal skin, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2105
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "silt_crawler",
-      "kind": "mob",
-      "subject": "pale giant centipede with many legs, a segmented armoured body and curved pincers, dripping with mud",
-      "file": "mobs/silt_crawler.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one pale giant centipede with many legs, a segmented armoured body and curved pincers, dripping with mud, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2105
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "drowned_scavenger",
-      "kind": "mob",
-      "subject": "drowned corpse of a looter, bloated and grey, in rotten soaked clothes, hung with waterweed, clutching a rusty knife and a sodden coin purse",
-      "file": "mobs/drowned_scavenger.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one drowned corpse of a looter, bloated and grey, in rotten soaked clothes, hung with waterweed, clutching a rusty knife and a sodden coin purse, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2108
-      },
-      "postprocess": {
-        "cropInset": 0.06,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "burrow_mole",
-      "kind": "mob",
-      "subject": "huge blind mole the size of a dog, with no visible eyes, a fleshy pink star-shaped snout, filthy matted fur and long hooked digging claws, hunched forward to attack",
-      "file": "mobs/burrow_mole.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one huge blind mole the size of a dog, with no visible eyes, a fleshy pink star-shaped snout, filthy matted fur and long hooked digging claws, hunched forward to attack, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2109
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "tusked_digger",
-      "kind": "mob",
-      "subject": "squat tunnelling boar with a shovel-like snout, two long curved tusks and clods of earth on its bristly back",
-      "file": "mobs/tusked_digger.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one squat tunnelling boar with a shovel-like snout, two long curved tusks and clods of earth on its bristly back, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2108
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "burrow_hulk",
-      "kind": "mob",
-      "subject": "enormous old mole-like digging beast with scarred grey hide, massive shoulders and claws like spades",
-      "file": "mobs/burrow_hulk.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one enormous old mole-like digging beast with scarred grey hide, massive shoulders and claws like spades, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2109
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "burrow_queen",
-      "kind": "mob",
-      "subject": "gigantic bloated queen mole as big as a cart, with pale scarred hide, a crown of twisted roots grown into her head and enormous claws",
-      "file": "mobs/burrow_queen.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one gigantic bloated queen mole as big as a cart, with pale scarred hide, a crown of twisted roots grown into her head and enormous claws, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2110
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "briar_boar",
-      "kind": "mob",
-      "subject": "wild boar whose hide is covered in thorny bramble vines, with short tusks, head lowered to charge",
-      "file": "mobs/briar_boar.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one wild boar whose hide is covered in thorny bramble vines, with short tusks, head lowered to charge, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2111
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "thicket_wolf",
-      "kind": "mob",
-      "subject": "lean grey wolf with a torn ear, crouched low and snarling",
-      "file": "mobs/thicket_wolf.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one lean grey wolf with a torn ear, crouched low and snarling, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2112
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "roadside_cutpurse",
-      "kind": "mob",
-      "subject": "thin bandit in a patched hood and ragged cloak, face half covered by a scarf, holding a short knife low",
-      "file": "mobs/roadside_cutpurse.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one thin bandit in a patched hood and ragged cloak, face half covered by a scarf, holding a short knife low, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2115
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "dell_spider",
-      "kind": "mob",
-      "subject": "long-legged forest spider the size of a shield, with a striped teal abdomen and eight amber eyes",
-      "file": "mobs/dell_spider.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one long-legged forest spider the size of a shield, with a striped teal abdomen and eight amber eyes, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2114
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "web_lurker",
-      "kind": "mob",
-      "subject": "dark hairy spider with very long thin legs, hanging upside down from a single thick thread of silk, fangs spread",
-      "file": "mobs/web_lurker.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one dark hairy spider with very long thin legs, hanging upside down from a single thick thread of silk, fangs spread, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2115
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "fungal_shambler",
-      "kind": "mob",
-      "subject": "shambling humanoid heap of rotting wood and moss, covered in pale mushroom caps, with long dragging arms and no face",
-      "file": "mobs/fungal_shambler.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one shambling humanoid heap of rotting wood and moss, covered in pale mushroom caps, with long dragging arms and no face, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2116
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "brood_matron",
-      "kind": "mob",
-      "subject": "enormous spider with a hugely swollen pale abdomen covered in egg sacs, thick armoured legs and a cluster of rust red eyes",
-      "file": "mobs/brood_matron.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one enormous spider with a hugely swollen pale abdomen covered in egg sacs, thick armoured legs and a cluster of rust red eyes, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2117
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "crag_lynx",
-      "kind": "mob",
-      "subject": "tufted-eared lynx with a spotted coat, leaping with claws out",
-      "file": "mobs/crag_lynx.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one tufted-eared lynx with a spotted coat, leaping with claws out, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2119
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "hollow_stag",
-      "kind": "mob",
-      "subject": "gaunt stag whose antlers are living branches with a few leaves, with bark growing over its flanks and empty glowing amber eyes",
-      "file": "mobs/hollow_stag.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one gaunt stag whose antlers are living branches with a few leaves, with bark growing over its flanks and empty glowing amber eyes, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2120
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "toll_brigand",
-      "kind": "mob",
-      "subject": "burly bandit in a dented iron cap and a leather jerkin, holding a spiked club, one hand held out for a toll",
-      "file": "mobs/toll_brigand.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one burly bandit in a dented iron cap and a leather jerkin, holding a spiked club, one hand held out for a toll, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2121
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "brigand_captain",
-      "kind": "mob",
-      "subject": "scarred bandit captain in mismatched stolen steel armour and a torn red cloak, with a heavy sabre resting on one shoulder",
-      "file": "mobs/brigand_captain.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one scarred bandit captain in mismatched stolen steel armour and a torn red cloak, with a heavy sabre resting on one shoulder, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2121
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "cinder_hound",
-      "kind": "mob",
-      "subject": "skeletal burnt black hound with glowing embers showing between its ribs, smoke rising from its back",
-      "file": "mobs/cinder_hound.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one skeletal burnt black hound with glowing embers showing between its ribs, smoke rising from its back, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2123
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "ashbound_sentry",
-      "kind": "mob",
-      "subject": "guard statue of cracked grey stone holding a stone halberd, with a glowing red coal set in its chest and ash falling from its joints",
-      "file": "mobs/ashbound_sentry.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one guard statue of cracked grey stone holding a stone halberd, with a glowing red coal set in its chest and ash falling from its joints, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2123
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "restless_bones",
-      "kind": "mob",
-      "subject": "human skeleton with a rusty sword and a broken round shield, wearing scraps of old mail, jaw hanging open",
-      "file": "mobs/restless_bones.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one human skeleton with a rusty sword and a broken round shield, wearing scraps of old mail, jaw hanging open, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2125
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "ossuary_crawler",
-      "kind": "mob",
-      "subject": "monster of many human bones knitted together, shaped like a giant insect with a spine for a body, rib legs and three skulls for a head",
-      "file": "mobs/ossuary_crawler.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one monster of many human bones knitted together, shaped like a giant insect with a spine for a body, rib legs and three skulls for a head, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2125
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "gallery_wight",
-      "kind": "mob",
-      "subject": "pale gaunt ghostly corpse in a tattered burial shroud, with long thin hands and hollow teal eyes, drifting above the ground",
-      "file": "mobs/gallery_wight.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one pale gaunt ghostly corpse in a tattered burial shroud, with long thin hands and hollow teal eyes, drifting above the ground, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2126
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "bone_colossus",
-      "kind": "mob",
-      "subject": "towering giant built from hundreds of stacked human bones and skulls, with huge fists and a skull-heap head",
-      "file": "mobs/bone_colossus.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one towering giant built from hundreds of stacked human bones and skulls, with huge fists and a skull-heap head, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2127
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "crypt_keeper",
-      "kind": "mob",
-      "subject": "hunched undead caretaker in a rotten hooded robe, with a ring of iron keys at its belt, gripping an old broom like a weapon",
-      "file": "mobs/crypt_keeper.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one hunched undead caretaker in a rotten hooded robe, with a ring of iron keys at its belt, gripping an old broom like a weapon, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2129
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "ember_revenant",
-      "kind": "mob",
-      "subject": "dead knight in scorched blackened plate armour whose helmet is empty and burning, flames pouring out of the visor where a face should be, carrying a blackened sword",
-      "file": "mobs/ember_revenant.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one dead knight in scorched blackened plate armour whose helmet is empty and burning, flames pouring out of the visor where a face should be, carrying a blackened sword, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2131
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "gravebound_champion",
-      "kind": "mob",
-      "subject": "tall undead champion in ornate tarnished steel armour and a tattered teal tabard, holding a greatsword upright in both hands, faint teal light in the visor",
-      "file": "mobs/gravebound_champion.webp",
-      "model": "z-image-turbo",
-      "prompt": "Dark fantasy bestiary illustration: exactly one tall undead champion in ornate tarnished steel armour and a tattered teal tabard, holding a greatsword upright in both hands, faint teal light in the visor, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 2132
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "ashen_warden",
-      "kind": "mob",
-      "subject": "towering gaunt giant in burnt black plate armour cracked like cooling lava, with rust red embers glowing in every crack, a tall crown-like helm with no face, ash and smoke pouring from its shoulders like a cloak, carrying a huge dark iron lantern on a heavy chain like a flail",
-      "file": "mobs/ashen_warden.webp",
-      "model": "flux-2-pro",
-      "prompt": "Dark fantasy bestiary illustration: exactly one towering gaunt giant in burnt black plate armour cracked like cooling lava, with rust red embers glowing in every crack, a tall crown-like helm with no face, ash and smoke pouring from its shoulders like a cloak, carrying a huge dark iron lantern on a heavy chain like a flail, whole body in view, shown alone, turned to face the left, hostile, menacing and dangerous, with realistic proportions. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Lit from the front by warm amber light, standing on a small patch of dark ground. Plain flat solid very dark brown background, no scenery. The figure fills most of the picture with a small margin on every side. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "seed": 2131
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 512,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "mossgate_old_road",
-      "kind": "scene",
-      "subject": "a cracked old stone road leading away from a small medieval fantasy village of crooked timber-framed cottages with steep thatched roofs, smoking chimneys and a squat stone watchtower, overgrown at the edges with weeds, wet ditches on both sides, a leaning rough wooden post with an old unlit iron lantern hanging from a hook, flat fields beyond",
-      "file": "scenes/mossgate_old_road.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a cracked old stone road leading away from a small medieval fantasy village of crooked timber-framed cottages with steep thatched roofs, smoking chimneys and a squat stone watchtower, overgrown at the edges with weeds, wet ditches on both sides, a leaning rough wooden post with an old unlit iron lantern hanging from a hook, flat fields beyond. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3002,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.05,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "brackwell_square",
-      "kind": "scene",
-      "subject": "a muddy village square at the centre of a small medieval fantasy village, with a tall dead unlit iron lantern post in the middle, a stone well, timber-framed cottages with thatched roofs around it and a few lit windows",
-      "file": "scenes/brackwell_square.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a muddy village square at the centre of a small medieval fantasy village, with a tall dead unlit iron lantern post in the middle, a stone well, timber-framed cottages with thatched roofs around it and a few lit windows. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3101,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.07,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "brackwell_market",
-      "kind": "scene",
-      "subject": "a small village market at the edge of a muddy square: three wooden stalls with patched cloth awnings and a loaded hand cart, with crates, sacks, bottles and plain weapons laid out, a lantern hanging from a stall",
-      "file": "scenes/brackwell_market.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a small village market at the edge of a muddy square: three wooden stalls with patched cloth awnings and a loaded hand cart, with crates, sacks, bottles and plain weapons laid out, a lantern hanging from a stall. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3103,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.055,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "brackwell_smithy",
-      "kind": "scene",
-      "subject": "a village smithy with an open front: a glowing forge, an anvil on a stump, hammers and tongs on the wall, a rack of plain swords and a water trough, sparks in the air",
-      "file": "scenes/brackwell_smithy.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a village smithy with an open front: a glowing forge, an anvil on a stump, hammers and tongs on the wall, a rack of plain swords and a water trough, sparks in the air. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3103,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.05,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "brackwell_warehouse",
-      "kind": "scene",
-      "subject": "the inside of a big timber barn used as a warehouse: rows of numbered wooden stalls full of crates, barrels and sacks, a ledger on a tall desk, one lantern hanging from a beam",
-      "file": "scenes/brackwell_warehouse.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: the inside of a big timber barn used as a warehouse: rows of numbered wooden stalls full of crates, barrels and sacks, a ledger on a tall desk, one lantern hanging from a beam. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3104,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.06,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "brackwell_notice_board",
-      "kind": "scene",
-      "subject": "a big weathered wooden notice board under a small shingle roof beside a muddy rutted dirt track at the edge of a medieval village, covered three deep in pinned blank torn parchment sheets with rusty nails, an old iron lantern on a hook beside it, tall weeds around its posts",
-      "file": "scenes/brackwell_notice_board.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a big weathered wooden notice board under a small shingle roof beside a muddy rutted dirt track at the edge of a medieval village, covered three deep in pinned blank torn parchment sheets with rusty nails, an old iron lantern on a hook beside it, tall weeds around its posts. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 1105,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.05,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "mossgate_drowned_mill",
-      "kind": "scene",
-      "subject": "a ruined stone watermill half sunk in a flooded river, its broken wheel fallen in the reeds, dark water through the open door, dead willows around it",
-      "file": "scenes/mossgate_drowned_mill.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a ruined stone watermill half sunk in a flooded river, its broken wheel fallen in the reeds, dark water through the open door, dead willows around it. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3106,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.075,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "mossgate_burrows",
-      "kind": "scene",
-      "subject": "a bare grassy hillside riddled with dark tunnel mouths and heaps of fresh earth, one tunnel far larger than the rest, a few broken fence posts",
-      "file": "scenes/mossgate_burrows.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a bare grassy hillside riddled with dark tunnel mouths and heaps of fresh earth, one tunnel far larger than the rest, a few broken fence posts. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3107,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.075,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "thornwood_bramble_edge",
-      "kind": "scene",
-      "subject": "the edge of a dark forest where open fields end at a wall of huge thorny brambles and twisted trees, with a rutted cart track running along it",
-      "file": "scenes/thornwood_bramble_edge.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: the edge of a dark forest where open fields end at a wall of huge thorny brambles and twisted trees, with a rutted cart track running along it. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3108,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.05,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "thornwood_spider_dell",
-      "kind": "scene",
-      "subject": "a sunken forest hollow strung with thick spider webs as heavy as rope between old twisted trees, pale cocoons hanging from the branches, glowing mushrooms on the ground",
-      "file": "scenes/thornwood_spider_dell.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a sunken forest hollow strung with thick spider webs as heavy as rope between old twisted trees, pale cocoons hanging from the branches, glowing mushrooms on the ground. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3109,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.055,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "thornwood_hermits_rise",
-      "kind": "scene",
-      "subject": "a steep rocky hill above a dark forest with a narrow path winding up to a small stone hut near the top, one lamp glowing in its window",
-      "file": "scenes/thornwood_hermits_rise.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a steep rocky hill above a dark forest with a narrow path winding up to a small stone hut near the top, one lamp glowing in its window. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3110,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.06,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "cinder_ash_gate",
-      "kind": "scene",
-      "subject": "a huge broken stone arch standing alone over flat grey ash-covered ground where nothing grows, burnt dead trees, low burial mounds on the horizon, ash drifting in the air",
-      "file": "scenes/cinder_ash_gate.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a huge broken stone arch standing alone over flat grey ash-covered ground where nothing grows, burnt dead trees, low burial mounds on the horizon, ash drifting in the air. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3111,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.05,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "cinder_bone_gallery",
-      "kind": "scene",
-      "subject": "a long underground stone hall lined on both sides with rows of burial niches, most of them empty, a few holding skulls and bones, cracked flagstones and one guttering torch",
-      "file": "scenes/cinder_bone_gallery.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a long underground stone hall lined on both sides with rows of burial niches, most of them empty, a few holding skulls and bones, cracked flagstones and one guttering torch. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3112,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.06,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
-    {
-      "id": "cinder_wardens_crypt",
-      "kind": "scene",
-      "subject": "a deep vaulted stone crypt with a great throne heaped with grey ash at the far end, a big dead unlit iron lantern hanging on a chain above it, embers glowing faintly on the floor",
-      "file": "scenes/cinder_wardens_crypt.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game location illustration, wide view at dusk: a deep vaulted stone crypt with a great throne heaped with grey ash at the far end, a big dead unlit iron lantern hanging on a chain above it, embers glowing faintly on the floor. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Dark sky, deep shadows, light only from the low sun or a lantern. The lower middle of the picture is open ground with nothing important on it. No people, no creatures, no text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1280,
-        "height": 720,
-        "steps": 8,
-        "seed": 3113,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.09,
-        "size": 960,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
-    },
     {
       "id": "human_warrior",
       "kind": "portrait",
-      "subject": "a human warrior, a weathered man with short brown hair and stubble, wearing plain riveted iron mail over wool",
       "file": "portraits/human_warrior.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a human warrior, a weathered man with short brown hair and stubble, wearing plain riveted iron mail over wool, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4101
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A human warrior, weathered man in his thirties with short brown hair and stubble, steel half-plate with engraved pauldrons over riveted mail, a long dark blue tabard, a longsword in one hand and a battered round shield on the other arm, calm determined look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: frontier farmland under an overcast grey sky, a wooden palisade and a stone watchtower in the distance, soft neutral daylight, light morning mist, calm everyday mood",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Reused from the approved trial batch (2026-11-28)."
     },
     {
       "id": "human_mage",
       "kind": "portrait",
-      "subject": "a human mage, a sharp-eyed woman with dark hair in a braid, wearing a wool hood and a plain robe with an amber clasp",
       "file": "portraits/human_mage.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a human mage, a sharp-eyed woman with dark hair in a braid, wearing a wool hood and a plain robe with an amber clasp, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4102
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A human mage, sharp-eyed woman with dark hair in a long braid, layered wool robe in deep grey and burgundy with an embroidered hem, a hooded mantle, an amber clasp at the throat, holding a tall wooden staff topped with a small caged amber light, faint warm magic around her free hand. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: frontier farmland under an overcast grey sky, a wooden palisade and a stone watchtower in the distance, soft neutral daylight, light morning mist, calm everyday mood",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
     },
     {
       "id": "dawn_elf_warrior",
       "kind": "portrait",
-      "subject": "a dawn elf warrior with fair skin, long pointed ears and golden hair in a tight braid, wearing a light iron helm pushed back and mail with a teal scarf",
       "file": "portraits/dawn_elf_warrior.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a dawn elf warrior with fair skin, long pointed ears and golden hair in a tight braid, wearing a light iron helm pushed back and mail with a teal scarf, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4103
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dawn elf warrior, slender woman with fair skin, long pointed ears and golden hair in a tight braid, elegant silver-white plate armor with leaf-shaped engraved plates, a flowing teal and cream cloak, a slim curved sword and a narrow kite shield, graceful poised stance. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: sunlit ancient forest shrine, bright golden sunbeams through huge old broad-leaved trees with mossy roots, warm glowing air with floating pollen, pale stone arches carved with abstract glyphs, no letters, bright hopeful serene mood, high key lighting",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing, birch trees",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
     },
     {
       "id": "dawn_elf_mage",
       "kind": "portrait",
-      "subject": "a dawn elf mage with fair skin, long pointed ears and long golden hair, wearing a cream hood and robe with a small lantern charm at the collar",
       "file": "portraits/dawn_elf_mage.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a dawn elf mage with fair skin, long pointed ears and long golden hair, wearing a cream hood and robe with a small lantern charm at the collar, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4104
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dawn elf mage, adult woman with fair skin, long pointed ears and long golden hair, a mature realistic face with defined cheekbones, natural eyes and a calm proud look, realistic adult proportions, slim feminine figure with a narrow waist and a small modest bust, fitted white and pale gold robe with a high-cut corset bodice, a side slit and engraved gold trim, a staff of carved pale wood with a small leaf-shaped crystal. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet. background: a sunlit clearing in an ancient elven forest, huge old broad-leaved trees with mossy roots, a mossy pale stone shrine arch, warm golden sunbeams, bright summer day",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing, birch trees",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Checked against the earlier approved look (mature non-anime face, white and gold robe with side slit): matches, no retry."
     },
     {
       "id": "dusk_elf_warrior",
       "kind": "portrait",
-      "subject": "a dusk elf warrior with ash-grey skin, long pointed ears and short silver hair, wearing dark riveted iron mail with a rust red collar",
       "file": "portraits/dusk_elf_warrior.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a dusk elf warrior with ash-grey skin, long pointed ears and short silver hair, wearing dark riveted iron mail with a rust red collar, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4106
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dusk elf warrior, a cursed outcast, tall man with a lean athletic build, not bulky, ash-grey skin, long pointed ears and short ragged silver hair, dark curse marks like cracked black veins on his neck and arms, a hard bitter face with an old scar, worn mismatched scavenged armor of dented blackened steel plates strapped over cracked leather, a frayed rust red cloth wrap, a notched long blade held low, tense predatory stance. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: gloomy ruins of black stone at dusk, cold violet-grey fog, bare dead trees, heavy low clouds, a faint cold violet glow, oppressive lonely depressive mood, low key lighting",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing, elegant, delicate, noble, aristocratic, ornate jewelry, pristine, fragile, filigree, crown",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Dusk Elf negative add-on without the muscular words (muscular, bodybuilder, broad shoulders, masculine), as the guide says for the warrior."
     },
     {
       "id": "dusk_elf_mage",
       "kind": "portrait",
-      "subject": "a dusk elf mage with ash-grey skin, long pointed ears, silver hair tied back, pale violet eyes, wearing a dark wool hood and robe",
       "file": "portraits/dusk_elf_mage.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a dusk elf mage with ash-grey skin, long pointed ears, silver hair tied back, pale violet eyes, wearing a dark wool hood and robe, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4002,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dusk elf mage, cursed outcast woman with ash-grey skin, long pointed ears, pale violet eyes and long white hair over one shoulder, curvy feminine figure, narrow waist, wide hips, confident pose with one hip shifted, sultry gaze, dark curse marks on her shoulders and thighs, a fitted dark violet bodice-style robe with a high side slit, torn hem and tarnished silver trim, a leather corset belt, a crude black wood staff. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet. background: gloomy dead trees under a purple dusk sky, dry grass, bare dark ground",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing, elegant, delicate, noble, aristocratic, ornate jewelry, pristine, fragile, filigree, crown, muscular, bodybuilder, broad shoulders, masculine",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Checked against the earlier approved look (curvy dusk elf in a slit violet robe, mature face): matches, no retry."
     },
     {
       "id": "orc_warrior",
       "kind": "portrait",
-      "subject": "an orc warrior of the high steppe with grey-green skin, short tusks, a broad jaw, braided black hair, wearing plain riveted iron mail over wool",
       "file": "portraits/orc_warrior.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: an orc warrior of the high steppe with grey-green skin, short tusks, a broad jaw, braided black hair, wearing plain riveted iron mail over wool, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4001,
-        "enhancePrompt": false,
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An orc warrior of the high steppe, huge muscular man with grey-green skin, short tusks, a broad jaw and braided black hair, heavy iron armor over thick fur and leather, a wolf pelt across the shoulders, a massive two-handed axe, ritual scars on his arms. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: high windswept steppe half covered in snow, patches of frozen yellow grass between snowdrifts, grey snow clouds, light falling snow, hide tents and carved wooden totems in the distance, cold harsh mood",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Reused from the approved trial batch (2026-11-28)."
     },
     {
       "id": "orc_mage",
       "kind": "portrait",
-      "subject": "an orc mage of the high steppe with grey-green skin, short tusks and a shaved head with painted rust red clan marks, wearing a heavy wool robe and bone beads",
       "file": "portraits/orc_mage.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: an orc mage of the high steppe with grey-green skin, short tusks and a shaved head with painted rust red clan marks, wearing a heavy wool robe and bone beads, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4108
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An orc shaman mage of the high steppe, broad woman with grey-green skin, short tusks and a shaved head painted with rust red clan marks, a heavy layered wool and fur robe, strings of bone beads and feathers, a gnarled staff topped with a ram skull, a small flame in her open palm. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: high windswept steppe half covered in snow, patches of frozen yellow grass between snowdrifts, grey snow clouds, light falling snow, hide tents and carved wooden totems in the distance, cold harsh mood",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
     },
     {
       "id": "dwarf_warrior",
       "kind": "portrait",
-      "subject": "a dwarf warrior with a broad nose and a thick braided red beard, wearing a round iron helm and heavy riveted mail",
       "file": "portraits/dwarf_warrior.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a dwarf warrior with a broad nose and a thick braided red beard, wearing a round iron helm and heavy riveted mail, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4109
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dwarf warrior, short stocky man with a broad nose and a thick braided red beard bound with bronze rings, heavy engraved steel plate armor with brass trim, a round horned helm, a heavy warhammer and a square iron shield, planted wide stance. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: vast underground mountain hall carved from stone, warm orange forge glow, drifting sparks, massive pillars with abstract geometric engravings, no letters, heavy stone and warm firelight, proud steadfast mood",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
     },
     {
       "id": "dwarf_mage",
       "kind": "portrait",
-      "subject": "a dwarf mage with a grey braided beard, bushy brows and small round brass spectacles, wearing a wool hood and a robe with rune-stamped brass clasps",
       "file": "portraits/dwarf_mage.webp",
-      "model": "z-image-turbo",
-      "prompt": "Game character portrait, head and shoulders: a dwarf mage with a grey braided beard, bushy brows and small round brass spectacles, wearing a wool hood and a robe with rune-stamped brass clasps, turned three-quarters to the right, calm determined look. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. A soft warm amber glow behind the head. Plain solid very dark brown background. No text, no letters, no border, no frame.",
-      "parameters": {
-        "width": 1024,
-        "height": 1024,
-        "steps": 8,
-        "seed": 4111
-      },
-      "postprocess": {
-        "cropInset": 0,
-        "size": 256,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dwarf mage, old short stocky man with a long grey braided beard, bushy brows and small round brass spectacles, a heavy brown and ochre robe with brass clasps stamped with abstract glyphs, no letters, a leather apron of tools, holding a staff with a small brass lantern of intricate make, warm light inside it. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: vast underground mountain hall carved from stone, warm orange forge glow, drifting sparks, massive pillars with abstract geometric engravings, no letters, heavy stone and warm firelight, proud steadfast mood",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4101,
+      "attempts": [
+        {
+          "seed": 4101,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "npc_reeve",
+      "kind": "npc",
+      "file": "npcs/npc_reeve.webp",
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The village reeve, a stern grey-haired human man in his fifties with a short beard, a long dark green wool coat with a fur collar over a leather jerkin, a heavy iron chain of office, a rolled parchment in one hand, tired but steady look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: a weathered wooden notice board covered in blank parchment sheets at the edge of a muddy medieval village at dusk, an iron lantern on a hook, overcast sky, neutral light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4202,
+      "attempts": [
+        {
+          "seed": 4201,
+          "result": "retry",
+          "reason": "letter-like writing on the notice board sheets"
+        },
+        {
+          "seed": 4202,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "npc_trader",
+      "kind": "npc",
+      "file": "npcs/npc_trader.webp",
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A travelling trader, a shrewd middle-aged human woman with a weathered face and a headscarf, a patched layered dress and a leather apron with many pouches, a set of brass scales in one hand, a coin purse at her belt, a knowing half smile. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: a small village market stall with a patched cloth awning, crates, sacks and plain weapons, a lantern hanging from the stall, muddy square, overcast dusk",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4201,
+      "attempts": [
+        {
+          "seed": 4201,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "npc_smith",
+      "kind": "npc",
+      "file": "npcs/npc_smith.webp",
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The village blacksmith, a broad bald human man with a thick black beard and soot on his skin, bare muscular arms with burn scars, a heavy scorched leather apron, a hammer in one hand and tongs holding a glowing blade in the other. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: an open-fronted village smithy, a glowing forge, an anvil on a stump, tools on the wall, sparks in the air, warm orange forge light against grey evening",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4201,
+      "attempts": [
+        {
+          "seed": 4201,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Reused from the approved trial batch (2026-11-28)."
+    },
+    {
+      "id": "npc_warehouse_keeper",
+      "kind": "npc",
+      "file": "npcs/npc_warehouse_keeper.webp",
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The warehouse keeper, a stout middle-aged dwarf woman with thick red-brown braids wound around her head and a ruddy weathered face, a heavy brown wool dress under a worn leather apron, a thick belt with a big ring of iron keys, a fat leather coin bag in one hand, shrewd careful look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: the inside of a big timber barn used as a warehouse, rows of wooden stalls full of crates, barrels and sacks, one lantern hanging from a beam, dusty warm lantern light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4201,
+      "attempts": [
+        {
+          "seed": 4201,
+          "result": "replaced",
+          "reason": "first version (a thin elderly human man in a waistcoat and trousers) looked too modern for medieval dark fantasy; at Aleh's request the subject was reworded to a dwarf keeper with keys and a coin bag"
+        },
+        {
+          "seed": 4201,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Subject reworded on 2026-11-28 (style block, framing and background unchanged). Old subject: \"The warehouse keeper, a thin elderly human man with round spectacles and a neat white beard, a buttoned grey waistcoat and rolled sleeves, a big ring of iron keys at his belt, holding an open ledger and a quill, fussy careful look.\" A dwarf man variant with the same seed was also made and kept outside the repo as an alternative."
+    },
+    {
+      "id": "npc_hermit",
+      "kind": "npc",
+      "file": "npcs/npc_hermit.webp",
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An old hermit, a very old gaunt human man with a long tangled white beard and deep-set wise eyes, a patched hooded brown robe, leaning on a crooked walking staff, holding up a small old oil lamp with a steady warm flame, mysterious knowing look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: a steep rocky hilltop at night above a dark forest, a small stone hut with one lit window, cold wind and mist, the lamp the only warm light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4201,
+      "attempts": [
+        {
+          "seed": 4201,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "mire_rat",
+      "kind": "mob",
+      "file": "mobs/mire_rat.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A gaunt ditch rat the size of a cat, wet matted dark fur, a scarred snout, long bared yellow teeth, small mean eyes and a long bare tail, hunched and snarling. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: wet flat fields and a muddy ditch at grey dusk, low mist, overcast sky, neutral cold light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "hedge_crow",
+      "kind": "mob",
+      "file": "mobs/hedge_crow.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A large ragged black crow with a heavy cracked beak, wings half spread, glossy torn feathers, a stolen brass buckle in its claws, perched on a broken fence post. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: wet flat fields and a muddy ditch at grey dusk, low mist, overcast sky, neutral cold light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4302,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "retry",
+          "reason": "modern object: barbed wire fence"
+        },
+        {
+          "seed": 4302,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "mangy_cur",
+      "kind": "mob",
+      "file": "mobs/mangy_cur.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An emaciated feral dog, skin and bones, bald sore patches in its fur, ribs and spine showing, hackles raised, snarling with bared teeth and drool. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: wet flat fields and a muddy ditch at grey dusk, low mist, overcast sky, neutral cold light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "mill_toad",
+      "kind": "mob",
+      "file": "mobs/mill_toad.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A huge warty toad the size of a bucket, a wide mouth, bulging amber eyes, wet mottled grey-green skin, squatting in shallow water. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a flooded millrace with reeds at grey dusk, low mist, overcast sky, neutral cold light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "silt_crawler",
+      "kind": "mob",
+      "file": "mobs/silt_crawler.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A pale giant centipede as long as a man, many legs, a segmented chitin body and curved pincers, dripping with mud, front half raised to strike. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a flooded stone cellar with dark water, dim grey light from above, low mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "drowned_scavenger",
+      "kind": "mob",
+      "file": "mobs/drowned_scavenger.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The drowned corpse of a looter risen from the river, bloated grey skin, rotten soaked clothes hung with waterweed, milky dead eyes, clutching a rusty knife and a sodden coin purse. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a ruined watermill in a flooded river at grey dusk, dead willows, low mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "burrow_mole",
+      "kind": "mob",
+      "file": "mobs/burrow_mole.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A huge blind mole the size of a dog, no visible eyes, a fleshy pink star-shaped snout, filthy matted fur and long hooked digging claws, hunched forward to attack. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a grassy hillside full of dark tunnel mouths and fresh earth, grey dusk, low mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "tusked_digger",
+      "kind": "mob",
+      "file": "mobs/tusked_digger.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A squat tunnelling boar with a shovel-like snout, two long curved yellowed tusks, coarse bristles caked with clods of earth, small furious eyes. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a grassy hillside full of dark tunnel mouths and fresh earth, grey dusk, low mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "burrow_hulk",
+      "kind": "mob",
+      "file": "mobs/burrow_hulk.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An enormous old mole-like digging beast as big as a bear, scarred grey hide, massive hunched shoulders and claws like spades, tiny blind eyes. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: the mouth of a huge dark tunnel in a hillside, heaps of earth, grey dusk, low mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "burrow_queen",
+      "kind": "mob",
+      "file": "mobs/burrow_queen.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A gigantic bloated queen mole as big as a cart, pale scarred wrinkled hide, a crown of twisted roots grown into her head, enormous digging claws, a wide mouth of yellow teeth, rising out of a collapsed tunnel. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a vast earthen cavern under a hill, hanging roots, a shaft of grey light from above, dust in the air",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Reused from the approved trial batch (2026-11-28)."
+    },
+    {
+      "id": "briar_boar",
+      "kind": "mob",
+      "file": "mobs/briar_boar.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A wild boar whose hide is grown through with thorny bramble vines, short sharp tusks, bristling dark fur, head lowered to charge. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: the edge of a dark thorny forest, twisted trees, deep green-grey gloom, damp fog",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "thicket_wolf",
+      "kind": "mob",
+      "file": "mobs/thicket_wolf.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A lean grey wolf with a torn ear and scars on its muzzle, crouched low and snarling, yellow eyes. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: the edge of a dark thorny forest, twisted trees, deep green-grey gloom, damp fog",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "roadside_cutpurse",
+      "kind": "mob",
+      "file": "mobs/roadside_cutpurse.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A thin human bandit in a patched hood and ragged dark cloak, face half covered by a scarf, cold eyes, a short knife held low, leaning forward. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a rutted cart track bending along a dark thorny forest, green-grey gloom, damp fog",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "dell_spider",
+      "kind": "mob",
+      "file": "mobs/dell_spider.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A long-legged forest spider the size of a shield, a striped dark teal abdomen, bristly jointed legs, eight glinting amber eyes, fangs raised. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a sunken forest hollow strung with thick webs, pale cocoons, faint glowing mushrooms, green-grey gloom",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "web_lurker",
+      "kind": "mob",
+      "file": "mobs/web_lurker.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dark hairy spider with very long thin legs, hanging upside down from a single thick thread of silk, fangs spread, ready to drop. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a sunken forest hollow strung with thick webs, pale cocoons, faint glowing mushrooms, green-grey gloom",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "fungal_shambler",
+      "kind": "mob",
+      "file": "mobs/fungal_shambler.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A shambling humanoid heap of rotting wood, moss and roots, covered in pale glowing mushroom caps, long dragging arms, no face, spores drifting from it. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a sunken forest hollow strung with thick webs, pale cocoons, faint glowing mushrooms, green-grey gloom",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "brood_matron",
+      "kind": "mob",
+      "file": "mobs/brood_matron.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An enormous spider as big as a horse, a hugely swollen pale abdomen covered in egg sacs, thick armoured legs, a cluster of rust red eyes, dripping fangs. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: the heart of a web-choked forest hollow, cocoons hanging everywhere, faint glowing mushrooms, green-grey gloom",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "crag_lynx",
+      "kind": "mob",
+      "file": "mobs/crag_lynx.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A big tufted-eared lynx with a spotted grey coat, leaping from a rock with claws out and teeth bared. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a steep rocky hill above a dark forest, cold wind, grey mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "hollow_stag",
+      "kind": "mob",
+      "file": "mobs/hollow_stag.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A gaunt eerie stag, its antlers are living twisted branches with a few dark leaves, bark growing over its flanks and ribs, empty glowing amber eye sockets, head lowered. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a steep rocky hill above a dark forest, cold wind, grey mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "toll_brigand",
+      "kind": "mob",
+      "file": "mobs/toll_brigand.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A burly human bandit in a dented iron cap and a stained leather jerkin, a broken nose, a spiked club in one hand, the other hand held out for a toll. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a narrow rocky hill path above a dark forest, cold wind, grey mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "brigand_captain",
+      "kind": "mob",
+      "file": "mobs/brigand_captain.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A scarred human bandit captain in mismatched stolen engraved steel armour, a torn red cloak, a stolen badge on his chest, a heavy sabre resting on one shoulder, arrogant grin. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a narrow rocky hill path above a dark forest, a rough wooden barricade, cold wind, grey mist",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "cinder_hound",
+      "kind": "mob",
+      "file": "mobs/cinder_hound.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A skeletal burnt black hound, charred cracked skin, glowing embers showing between its ribs, smoke rising from its back, burning eyes. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: flat grey ash-covered ground before a broken stone arch, ash drifting in the air, faint ember red glow, smoky dim light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "ashbound_sentry",
+      "kind": "mob",
+      "file": "mobs/ashbound_sentry.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A living guard statue of cracked grey stone in carved armour, holding a stone halberd, a glowing red coal set in its chest, ash falling from its joints. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: flat grey ash-covered ground before a broken stone arch, ash drifting in the air, faint ember red glow, smoky dim light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "restless_bones",
+      "kind": "mob",
+      "file": "mobs/restless_bones.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A human skeleton with a rusty sword and a broken round shield, scraps of old mail on its ribs, jaw hanging open, a faint ember glow in the eye sockets. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a long underground stone hall lined with burial niches, cracked flagstones, one guttering torch, ash in the air",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "ossuary_crawler",
+      "kind": "mob",
+      "file": "mobs/ossuary_crawler.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A monster of many human bones knitted together, shaped like a giant insect, a spine for a body, rib bones for legs and three skulls for a head. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a long underground stone hall lined with burial niches, cracked flagstones, one guttering torch, ash in the air",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "1:1",
+      "width": 2048,
+      "height": 2048,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "gallery_wight",
+      "kind": "mob",
+      "file": "mobs/gallery_wight.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A pale gaunt ghostly corpse in a tattered burial shroud, long thin clawed hands, hollow cold teal eyes, drifting just above the ground, the shroud fading into mist. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a long underground stone hall lined with burial niches, cracked flagstones, one guttering torch, ash in the air",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "bone_colossus",
+      "kind": "mob",
+      "file": "mobs/bone_colossus.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A towering giant built from hundreds of stacked human bones and skulls, huge fists of fused bone, a head made of a heap of skulls, ember light deep inside its chest. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a long underground stone hall lined with burial niches, cracked flagstones, one guttering torch, ash in the air",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "crypt_keeper",
+      "kind": "mob",
+      "file": "mobs/crypt_keeper.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A hunched undead caretaker in a rotten hooded robe, grey withered face, a ring of iron keys at its belt, gripping an old broom like a weapon. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a deep vaulted stone crypt, ash on the floor, faint ember glow, smoky dim light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "ember_revenant",
+      "kind": "mob",
+      "file": "mobs/ember_revenant.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A dead knight in scorched blackened engraved plate armour, the helmet empty and burning, flames pouring out of the visor where a face should be, carrying a blackened sword. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a deep vaulted stone crypt, ash on the floor, faint ember glow, smoky dim light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "gravebound_champion",
+      "kind": "mob",
+      "file": "mobs/gravebound_champion.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A tall undead champion in ornate tarnished engraved steel armour and a tattered teal tabard, holding a greatsword upright in both hands, faint cold teal light in the visor. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a deep vaulted stone crypt, ash on the floor, faint ember glow, smoky dim light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "ashen_warden",
+      "kind": "mob",
+      "file": "mobs/ashen_warden.webp",
+      "prompt": "mid-2000s PC MMORPG creature art, in-game 3D monster model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A towering gaunt giant in burnt black plate armour cracked like cooling lava, rust red embers glowing in every crack, a tall crown-like helm with no face, ash and smoke pouring from its shoulders like a cloak, swinging a huge dark iron lantern on a heavy chain like a flail. full body, three-quarter view turned to face the left, the whole creature in frame with a margin on every side, hostile and menacing, realistic anatomy, background softly blurred. background: a throne heaped with grey ash in a deep vaulted crypt, a dead iron lantern on a chain above it, embers on the floor, smoky dim light",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "2:3",
+      "width": 1360,
+      "height": 2040,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4301,
+      "attempts": [
+        {
+          "seed": 4301,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Reused from the approved trial batch (2026-11-28)."
+    },
+    {
+      "id": "brackwell_square",
+      "kind": "scene",
+      "file": "scenes/brackwell_square.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A muddy village square at the centre of a small medieval frontier village, a tall dead unlit iron lantern post on a stone plinth in the middle, a stone well, crooked timber-framed cottages with steep thatched roofs around it, a few warm lit windows, overcast dusk sky, chimney smoke. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Reused from the approved trial batch (2026-11-28)."
+    },
+    {
+      "id": "brackwell_market",
+      "kind": "scene",
+      "file": "scenes/brackwell_market.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A small village market at the edge of a muddy square, three wooden stalls with patched cloth awnings and a loaded hand cart, crates, sacks, bottles and plain weapons laid out, lanterns hanging from the stalls, timber-framed houses behind, overcast dusk. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "brackwell_smithy",
+      "kind": "scene",
+      "file": "scenes/brackwell_smithy.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A village smithy with an open timber front, a glowing forge, an anvil on a stump, hammers and tongs on the wall, a rack of swords and a water trough, sparks in the air, warm orange forge light against a grey evening. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "brackwell_warehouse",
+      "kind": "scene",
+      "file": "scenes/brackwell_warehouse.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The inside of a big timber barn used as a warehouse, rows of wooden stalls full of crates, barrels and sacks, a ledger on a tall desk, one lantern hanging from a beam, dust in the warm lantern light, a swept plank floor. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "brackwell_notice_board",
+      "kind": "scene",
+      "file": "scenes/brackwell_notice_board.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A big weathered wooden notice board under a small shingle roof beside a muddy dirt track at the edge of a medieval village, covered in pinned blank torn parchment sheets with rusty nails, no writing on them, an old iron lantern on a hook beside it, tall weeds around its posts, overcast dusk. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "mossgate_old_road",
+      "kind": "scene",
+      "file": "scenes/mossgate_old_road.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A cracked old stone road leading away from a small medieval village of crooked timber-framed cottages and a squat stone watchtower, weeds at the edges, wet ditches on both sides, a leaning wooden post with an old unlit iron lantern on a hook, flat misty fields beyond, grey overcast dusk. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "mossgate_drowned_mill",
+      "kind": "scene",
+      "file": "scenes/mossgate_drowned_mill.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A ruined stone watermill half sunk in a flooded river, its broken wheel fallen in the reeds, dark water through the open door, dead willows around it, low mist on the water, grey overcast dusk. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "mossgate_burrows",
+      "kind": "scene",
+      "file": "scenes/mossgate_burrows.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A bare grassy hillside riddled with dark tunnel mouths and heaps of fresh earth, one tunnel far larger than the rest at the top, a few broken fence posts, grey overcast dusk, low mist. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "thornwood_bramble_edge",
+      "kind": "scene",
+      "file": "scenes/thornwood_bramble_edge.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The edge of a dark forest where open fields end at a wall of huge thorny brambles and twisted old trees, a rutted cart track running along it, deep green-grey gloom, damp fog between the trunks. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "thornwood_spider_dell",
+      "kind": "scene",
+      "file": "scenes/thornwood_spider_dell.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A sunken forest hollow strung with spider webs as thick as rope between old twisted trees, pale cocoons hanging from the branches, faint glowing mushrooms on the ground, green-grey gloom, damp fog. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "thornwood_hermits_rise",
+      "kind": "scene",
+      "file": "scenes/thornwood_hermits_rise.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A steep rocky hill above a dark forest, a narrow path winding up to a small stone hut near the top, one warm lamp glowing in its window, cold wind, grey mist, dusk. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "cinder_ash_gate",
+      "kind": "scene",
+      "file": "scenes/cinder_ash_gate.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A huge broken stone arch standing alone over flat grey ash-covered ground where nothing grows, burnt dead trees, low burial mounds on the horizon, ash drifting in the air, dark smoky night sky, faint ember red glow on the horizon. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "cinder_bone_gallery",
+      "kind": "scene",
+      "file": "scenes/cinder_bone_gallery.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A long underground stone hall lined on both sides with rows of burial niches, a few holding skulls and bones, carved pillars, cracked flagstones, one guttering torch, ash in the air, deep shadows. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "cinder_wardens_crypt",
+      "kind": "scene",
+      "file": "scenes/cinder_wardens_crypt.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A vast vaulted stone crypt with tall carved pillars, a great throne heaped with grey ash at the far end on raised steps, a huge dead unlit iron lantern hanging on a chain above it, embers glowing faintly on the floor, ash falling, deep red-black shadows. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28",
+      "note": "Reused from the approved trial batch (2026-11-28)."
     },
     {
       "id": "hollowreach",
       "kind": "map",
-      "subject": "a frontier land: in the west a small village among ploughed fields, in the north-west a marsh with a river and a ruined mill, a low hill full of burrows in the north, a wide dark thorny forest across the middle and the south, a rocky hill in the south-east, and in the east grey ash hills dotted with burial mounds and a ruined gate",
       "file": "maps/hollowreach.webp",
-      "model": "nano-banana-2-1",
-      "prompt": "Backdrop for a fantasy game world map, seen from high above like an old hand-printed map: a frontier land: in the west a small village among ploughed fields, in the north-west a marsh with a river and a ruined mill, a low hill full of burrows in the north, a wide dark thorny forest across the middle and the south, a rocky hill in the south-east, and in the east grey ash hills dotted with burial mounds and a ruined gate. Style: hand-carved linocut print illustration, bold black ink outlines, flat colour fills with carved line hatching, limited palette of parchment cream, warm amber, rust red and deep teal. Printed on aged parchment, muted and low in contrast, with soft edges that fade into the parchment, so that markers drawn on top stay easy to read. No roads, no paths, no text, no letters, no labels, no compass rose, no border, no frame.",
-      "parameters": {
-        "width": 1376,
-        "height": 768,
-        "seed": 5001,
-        "resolution": "1K",
-        "enhancePrompt": "built-in",
-        "stylePreset": null,
-        "format": "png"
-      },
-      "postprocess": {
-        "cropInset": 0.05,
-        "size": 1280,
-        "format": "webp",
-        "quality": 80
-      },
-      "generated": "2026-11-25"
+      "prompt": "mid-2000s PC MMORPG world map art, clean hand-painted textures, crisp clear edges, flat even lighting, no glow, no bloom. A painted fantasy world map seen from high above on aged parchment: in the west a small village among ploughed fields, in the north-west a marsh with a river and a ruined mill, a low hill full of burrows in the north, a wide dark thorny forest across the middle and the south, a rocky hill in the south-east, and in the east grey ash hills with burial mounds and a ruined gate. low contrast, soft edges fading into the parchment, no roads, no text, no labels, no compass rose, no border",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4501,
+      "attempts": [
+        {
+          "seed": 4501,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "home_human",
+      "kind": "homeland",
+      "file": "homelands/home_human.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A walled human frontier town on a river, stone keep, timber houses, farmland under an overcast grey sky, soft neutral daylight, light morning mist, calm everyday mood. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "home_dawn_elf",
+      "kind": "homeland",
+      "file": "homelands/home_dawn_elf.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An ancient elven forest shrine of pale stone arches and slender towers among huge old broad-leaved trees with mossy roots, small lanterns hanging from the branches, bright golden sunbeams, warm glowing air with floating pollen, carved abstract glyphs, no letters, bright hopeful serene mood, high key lighting. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing, birch trees",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "home_dusk_elf",
+      "kind": "homeland",
+      "file": "homelands/home_dusk_elf.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A cursed dusk elf exile camp inside the shattered ruins of a once grand black stone city in a dead forest, broken spires and fallen arches, rough tents and patched shelters built from the rubble, cold violet-grey fog, bare twisted trees, heavy low clouds, a faint cold violet glow from cracks in the stone, oppressive lonely depressive mood, low key lighting. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing, elegant, delicate, noble, aristocratic, ornate jewelry, pristine, fragile, filigree, crown, muscular, bodybuilder, broad shoulders, masculine",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4402,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "retry",
+          "reason": "people in a location: a dusk elf woman standing by the tents"
+        },
+        {
+          "seed": 4402,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "home_orc",
+      "kind": "homeland",
+      "file": "homelands/home_orc.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. An orc clan camp on the high steppe, large hide tents and carved wooden totems, a stone ring with a fire, steppe half covered in snow, patches of frozen yellow grass between snowdrifts, grey snow clouds, light falling snow, cold harsh mood. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4402,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "retry",
+          "reason": "people in a location: orc figures standing in the camp"
+        },
+        {
+          "seed": 4402,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
+    },
+    {
+      "id": "home_dwarf",
+      "kind": "homeland",
+      "file": "homelands/home_dwarf.webp",
+      "prompt": "mid-2000s PC MMORPG environment art, in-game 3D world screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. A vast dwarven guild hall carved inside a mountain, massive pillars with abstract geometric engravings, no letters, great forges glowing orange, hanging brass lanterns, drifting sparks, a stone bridge over a deep chasm, heavy stone and warm firelight, proud steadfast mood. wide establishing shot, no people, eye level, the lower center third of the frame kept calm and uncluttered (open ground, path or water) for game interface, main landmark in the upper half",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
+      "aspect": "16:9",
+      "width": 2048,
+      "height": 1152,
+      "steps": "not exposed by Venice Studio for this model (Studio default)",
+      "cfg": "not exposed by Venice Studio for this model (Studio default)",
+      "resolution": "2K",
+      "seed": 4401,
+      "attempts": [
+        {
+          "seed": 4401,
+          "result": "ok"
+        }
+      ],
+      "generated": "2026-11-28"
     }
   ]
 }
