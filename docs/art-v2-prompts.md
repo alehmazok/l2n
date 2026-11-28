@@ -208,8 +208,10 @@ mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, w
 **npc\_warehouse\_keeper** (warehouse)
 
 ```
-mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The warehouse keeper, a thin elderly human man with round spectacles and a neat white beard, a buttoned grey waistcoat and rolled sleeves, a big ring of iron keys at his belt, holding an open ledger and a quill, fussy careful look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: the inside of a big timber barn used as a warehouse, rows of wooden stalls full of crates, barrels and sacks, one lantern hanging from a beam, dusty warm lantern light
+mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The warehouse keeper, a stout middle-aged dwarf woman with thick red-brown braids wound around her head and a ruddy weathered face, a heavy brown wool dress under a worn leather apron, a thick belt with a big ring of iron keys, a fat leather coin bag in one hand, shrewd careful look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: the inside of a big timber barn used as a warehouse, rows of wooden stalls full of crates, barrels and sacks, one lantern hanging from a beam, dusty warm lantern light
 ```
+
+Changed 2026-11-28: the first subject (a thin elderly human man with spectacles, a waistcoat, a ledger and a quill) came out too modern for medieval dark fantasy, so Aleh asked for a dwarf with keys and a coin bag. A dwarf man version (old, bald, long braided grey beard bound with iron rings, brown wool tunic) works with the same seed too.
 
 **npc\_hermit** (Hermit's Rise, profession chain)
 

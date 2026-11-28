@@ -1,6 +1,6 @@
 {
   "about": "Art v2: 66 images in the mid-2000s PC MMORPG in-game 3D style, made with Venice Studio. Prompts come from docs/art-v2-prompts.md. Not used by the game yet: art.ts still loads assets/art/. Original PNGs are kept outside the repo.",
-  "generatedWith": "Venice Studio (venice.ai/studio/image) in the browser, driven by Claude Code through Claude in Chrome on 2026-11-28; no API key. Model Qwen Image 3 Pro, style preset None, prompt enhancement off, reasoning off, resolution 2K, PNG (2:3 = 1360x2040, 1:1 = 2048x2048, 16:9 = 2048x1152). Studio does not expose steps or CFG for this model, so its defaults were used and the values are unknown. Prompts and negatives were pasted verbatim from docs/art-v2-prompts.md (checked by hash before each batch). Seeds per series: players 4101, NPCs 4201, mobs 4301, locations and homelands 4401, map 4501; a hard failure was retried with seed+1. Cost: 70 generations at 9 credits each = 630 credits (7 in the approved trial batch, 59 new images, 4 retries). WebP files are the PNGs resized to 640x960, 640x640 or 1600x900 at quality 80.",
+  "generatedWith": "Venice Studio (venice.ai/studio/image) in the browser, driven by Claude Code through Claude in Chrome on 2026-11-28; no API key. Model Qwen Image 3 Pro, style preset None, prompt enhancement off, reasoning off, resolution 2K, PNG (2:3 = 1360x2040, 1:1 = 2048x2048, 16:9 = 2048x1152). Studio does not expose steps or CFG for this model, so its defaults were used and the values are unknown. Prompts and negatives were pasted verbatim from docs/art-v2-prompts.md (checked by hash before each batch). Seeds per series: players 4101, NPCs 4201, mobs 4301, locations and homelands 4401, map 4501; a hard failure was retried with seed+1. Cost: 72 generations at 9 credits each = 648 credits (7 in the approved trial batch, 59 new images, 4 retries, 2 for the reworded warehouse keeper). WebP files are the PNGs resized to 640x960, 640x640 or 1600x900 at quality 80.",
   "style": {
     "name": "Mid-2000s PC MMORPG in-game 3D look",
     "model": "Qwen Image 3 Pro",
@@ -313,7 +313,7 @@
       "id": "npc_warehouse_keeper",
       "kind": "npc",
       "file": "npcs/npc_warehouse_keeper.webp",
-      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The warehouse keeper, a thin elderly human man with round spectacles and a neat white beard, a buttoned grey waistcoat and rolled sleeves, a big ring of iron keys at his belt, holding an open ledger and a quill, fussy careful look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: the inside of a big timber barn used as a warehouse, rows of wooden stalls full of crates, barrels and sacks, one lantern hanging from a beam, dusty warm lantern light",
+      "prompt": "mid-2000s PC MMORPG character art, in-game 3D character model screenshot look, western fantasy style, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom. The warehouse keeper, a stout middle-aged dwarf woman with thick red-brown braids wound around her head and a ruddy weathered face, a heavy brown wool dress under a worn leather apron, a thick belt with a big ring of iron keys, a fat leather coin bag in one hand, shrewd careful look. full body, standing three-quarter view, centered, whole figure in frame with space above the head and below the feet, background softly blurred. background: the inside of a big timber barn used as a warehouse, rows of wooden stalls full of crates, barrels and sacks, one lantern hanging from a beam, dusty warm lantern light",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, glow, magic particles, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, big eyes, doll face, childlike face, cartoon, chibi, text, watermark, logo, letters, extra fingers, deformed hands, modern clothing",
       "aspect": "2:3",
       "width": 1360,
@@ -325,10 +325,16 @@
       "attempts": [
         {
           "seed": 4201,
+          "result": "replaced",
+          "reason": "first version (a thin elderly human man in a waistcoat and trousers) looked too modern for medieval dark fantasy; at Aleh's request the subject was reworded to a dwarf keeper with keys and a coin bag"
+        },
+        {
+          "seed": 4201,
           "result": "ok"
         }
       ],
-      "generated": "2026-11-28"
+      "generated": "2026-11-28",
+      "note": "Subject reworded on 2026-11-28 (style block, framing and background unchanged). Old subject: \"The warehouse keeper, a thin elderly human man with round spectacles and a neat white beard, a buttoned grey waistcoat and rolled sleeves, a big ring of iron keys at his belt, holding an open ledger and a quill, fussy careful look.\" A dwarf man variant with the same seed was also made and kept outside the repo as an alternative."
     },
     {
       "id": "npc_hermit",
