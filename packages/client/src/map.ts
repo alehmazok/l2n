@@ -9,16 +9,16 @@ import { ART } from "./art.js";
 import { esc } from "./ui.js";
 
 export const MAP_PLACES: Record<string, { x: number; y: number; label?: string }> = {
-  brackwell_square: { x: 12, y: 54, label: "Brackwell" },
-  mossgate_old_road: { x: 28, y: 38 },
-  mossgate_drowned_mill: { x: 38, y: 20 },
-  mossgate_burrows: { x: 58, y: 14 },
+  brackwell_square: { x: 9, y: 52, label: "Brackwell" },
+  mossgate_old_road: { x: 21, y: 37 },
+  mossgate_drowned_mill: { x: 11, y: 17 },
+  mossgate_burrows: { x: 54, y: 13 },
   thornwood_bramble_edge: { x: 37, y: 67 },
-  thornwood_spider_dell: { x: 56, y: 80 },
-  thornwood_hermits_rise: { x: 78, y: 70 },
-  cinder_ash_gate: { x: 88, y: 28 },
-  cinder_bone_gallery: { x: 80, y: 46 },
-  cinder_wardens_crypt: { x: 82, y: 9 },
+  thornwood_spider_dell: { x: 47, y: 78 },
+  thornwood_hermits_rise: { x: 77, y: 63 },
+  cinder_ash_gate: { x: 80, y: 35 },
+  cinder_bone_gallery: { x: 89, y: 50 },
+  cinder_wardens_crypt: { x: 90, y: 21 },
 };
 
 /** The place on the map a node belongs to: itself, or the square for the other town nodes. */

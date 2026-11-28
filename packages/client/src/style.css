@@ -49,7 +49,8 @@ a.button { display: inline-block; background: var(--accent); color: #1b1712; pad
 .choice:has(input:checked) { border-color: var(--accent); }
 .choice input { accent-color: var(--accent); }
 .portrait { flex: none; width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; font-size: 1.4em; color: #1b1712; background: var(--muted); overflow: hidden; }
-.portrait img { width: 100%; height: 100%; display: block; object-fit: cover; }
+/* Portraits are full-body pictures at 2:3: a square tile shows the head and shoulders. */
+.portrait img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 6%; }
 .portrait-large { width: 72px; height: 72px; border-radius: 8px; }
 .portrait-human { background: #c9a978; }
 .portrait-dawn_elf { background: #b9c98a; }
@@ -265,13 +266,17 @@ body.in-game .offline-banner { position: fixed; left: 0; right: 0; z-index: 9; }
 .tracker ul.objectives { margin: 0; }
 
 /* The scene: who lives at a place, or the two fighters. */
-.fighter { position: absolute; bottom: 7%; }
-.fighter-player { left: 7%; width: 22%; }
-.fighter-enemy { right: 7%; width: 36%; }
-.role-elite .fighter-enemy { width: 40%; }
-.role-boss .fighter-enemy { width: 45%; }
+/* Fighters are sized by height: full-body pictures keep their shape (2:3 people, 1:1 or 2:3 mobs). */
+.fighter { position: absolute; bottom: 6%; height: 58%; }
+.fighter-player { left: 7%; }
+.fighter-enemy { right: 7%; }
+.role-elite .fighter-enemy { height: 64%; }
+.role-boss .fighter-enemy { height: 72%; }
 .fighter .portrait, .mob-card { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; border: 2px solid var(--line); box-shadow: 0 14px 30px rgb(0 0 0 / 0.75); overflow: hidden; font-size: 2em; color: var(--muted); background: var(--panel); }
 .fighter .portrait { color: #1b1712; }
+.fighter .portrait:has(img), .fighter .mob-card:has(img) { display: block; height: 100%; width: auto; aspect-ratio: auto; }
+.fighter .portrait:has(img) img, .fighter .mob-card:has(img) img { height: 100%; width: auto; max-width: none; display: block; object-fit: contain; }
+.fighter .portrait:not(:has(img)), .fighter .mob-card:not(:has(img)) { height: auto; width: clamp(80px, 14vw, 180px); }
 .mob-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .role-elite .mob-card { border-color: var(--accent); }
 .role-boss .mob-card { border-color: var(--bad); box-shadow: 0 0 22px rgb(208 112 90 / 0.55), 0 14px 30px rgb(0 0 0 / 0.75); }
@@ -281,6 +286,14 @@ body.in-game .offline-banner { position: fixed; left: 0; right: 0; z-index: 9; }
 .dweller.role-elite img { border-color: var(--accent); }
 .dweller.role-boss { width: 108px; }
 .dweller.role-boss img { border-color: var(--bad); }
+.dweller img { object-position: 50% 15%; }
+/* A townsperson: the full-body picture, framed like a fighter, with a name under it. */
+.townsperson { position: absolute; left: 7%; bottom: 6%; height: 72%; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.85em; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.townsperson img { flex: 1; min-height: 0; width: auto; display: block; border-radius: 10px; border: 2px solid var(--accent); box-shadow: 0 14px 30px rgb(0 0 0 / 0.75); }
+.townsperson figcaption { margin-top: 4px; }
+/* The chosen race's homeland above the race list. */
+.homeland { aspect-ratio: 16 / 5; border-radius: 8px; border: 1px solid var(--line); background: #16120d center 60% / cover no-repeat; margin-bottom: 10px; }
+.homeland[hidden] { display: none; }
 .caption { text-align: center; text-shadow: 0 1px 3px #000, 0 0 10px #000, 0 0 16px #000; }
 .caption > p:first-child { font-family: "IM Fell English", Georgia, serif; font-style: italic; font-size: 1.1em; line-height: 1.3; }
 .caption ul.fallen { margin: 2px 0 0; }
@@ -368,12 +381,13 @@ div.item-card { border-color: var(--accent); }
   .tracker { top: calc(var(--gap) + 196px); right: var(--gap); width: 240px; text-align: right; }
   .stage:has(.window) .tracker { display: none; }
   .scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .fighter { bottom: 27%; }
-  .fighter-player { left: 24%; width: 24vh; }
-  .fighter-enemy { right: 22%; width: 42vh; }
-  .role-elite .fighter-enemy { width: 46vh; }
-  .role-boss .fighter-enemy { width: 50vh; }
+  .fighter { bottom: 27%; height: 46vh; }
+  .fighter-player { left: 24%; }
+  .fighter-enemy { right: 22%; }
+  .role-elite .fighter-enemy { height: 50vh; }
+  .role-boss .fighter-enemy { height: 54vh; }
   .dwellers { position: absolute; right: 24%; bottom: 31%; pointer-events: auto; }
+  .townsperson { left: 24%; bottom: 25%; height: 50vh; }
   .caption { left: 50%; bottom: calc(var(--gap) + var(--slot) + 28px); transform: translateX(-50%); width: min(560px, 44vw); }
   .round { left: 50%; bottom: calc(var(--gap) + var(--slot) + 52px); transform: translateX(-50%); }
   .banner { z-index: 4; left: 50%; top: 128px; transform: translateX(-50%); width: min(460px, 60vw); max-height: 50vh; overflow-y: auto; }
@@ -400,9 +414,12 @@ div.item-card { border-color: var(--accent); }
   .mini { width: 96px; height: 96px; }
   .purse { top: calc(var(--gap) + 86px); right: calc(var(--gap) + 48px); }
   .tracker { display: none; }
-  .fighter { bottom: 33%; }
-  .fighter-player { left: 22%; width: 26vh; }
+  .fighter { bottom: 33%; height: 44vh; }
+  .fighter-player { left: 22%; }
+  .role-elite .fighter-enemy { height: 46vh; }
+  .role-boss .fighter-enemy { height: 48vh; }
   .dwellers { right: 20%; bottom: 36%; gap: 8px; }
+  .townsperson { left: 22%; bottom: 30%; height: 50vh; }
   .dweller { width: 62px; }
   .dweller.role-boss { width: 72px; }
   .caption { left: 270px; right: 64px; width: auto; transform: none; bottom: calc(var(--gap) + var(--slot) + 18px); }
@@ -439,6 +456,7 @@ div.item-card { border-color: var(--accent); }
   .dwellers { position: absolute; left: 0; right: 0; bottom: 6%; justify-content: center; gap: 8px; }
   .dweller { width: 17%; }
   .dweller.role-boss { width: 20%; }
+  .townsperson { left: 5%; bottom: 4%; height: 88%; font-size: 0.75em; }
   .banner { order: 4; }
   .notices { order: 5; }
   .round { order: 6; text-align: center; }

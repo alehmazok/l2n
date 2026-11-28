@@ -685,6 +685,33 @@ Hermit's Rise (the path is a ladder and the hut is small), the Bramble Edge
 (a wooden palisade more than a wall of brambles) and the Drowned Mill (the
 mill stands beside the water, not half sunk in it).
 
+### Art v2
+
+Decided by Aleh 2026-11-28: the linocut illustrations are replaced by a new
+set in a **mid-2000s PC MMORPG** look, like in-game 3D models of that time:
+crisp, clean, flat light, few effects, western fantasy rather than anime.
+Made by hand in Venice Studio with **Qwen Image 3 Pro**, no style preset, at
+2K, one fixed seed per series. The prompts, the race moods and the settings
+are in `docs/art-v2-prompts.md`; `packages/client/src/assets/art/manifest.json`
+records the prompt, negative, seed and retries of every image (PR #22). The
+icons keep the linocut style for now.
+
+The set has 66 images: 10 full-body portraits (race × archetype, 640×960),
+5 townsfolk (the reeve, the trader, the smith, the warehouse keeper and the
+hermit, 640×960), 31 mobs (640×640 or 640×960), 14 scenes and 5 race
+homelands (1600×900) and the world map. Each race has a background mood:
+Dawn Elves sunny, Dusk Elves cold and gloomy, humans neutral, orcs half-snowy
+steppe, dwarves forge-lit halls. Dusk Elves are a punished, cursed people,
+so they look worn rather than noble.
+
+In the client a small portrait tile crops the full-body picture to head and
+shoulders; fighters on the fight scene are sized by height, so people and
+tall mobs keep their shape. Townsfolk stand at their place in town (and the
+hermit on Hermit's Rise), and the chosen race's homeland shows above the
+race list when a character is made. Weakest of the set, to redo first: the
+world map, whose forests are dark blobs. The place markers were moved onto
+its landmarks.
+
 ### Fight scene
 
 A fight is shown as a picture (since the first visuals step): the node's

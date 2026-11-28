@@ -2,7 +2,7 @@
 /**
  * Generates images from a manifest through the Venice API: the item and skill
  * icons (packages/client/src/assets/icons/manifest.json, the default) or the
- * larger art, mobs, scenes and portraits (--set art, assets/art/manifest.json).
+ * the older linocut art (--set art); the art v2 set is made in Venice Studio instead.
  *
  *   VENICE_API_KEY=… node scripts/generate-icons.mjs [--set icons|art] [--model <id>] [--only id,id] [--seed-offset n] [--dry-run]
  *
@@ -39,6 +39,8 @@ const only = values.only ? new Set(values.only.split(",")) : null;
 // The icon manifest lists its entries under `icons`, the art manifest under `images`.
 const icons = (manifest.icons ?? manifest.images).filter((i) => !only || only.has(i.id));
 if (only && icons.length !== only.size) throw new Error(`Unknown id in --only: ${values.only}`);
+// The art set (since art v2) is made by hand in Venice Studio, which does not expose steps or CFG for its model.
+if (icons.some((i) => !i.parameters)) throw new Error("This set has no API parameters: make it in Venice Studio from docs/art-v2-prompts.md.");
 
 const key = process.env.VENICE_API_KEY;
 if (!key && !values["dry-run"]) throw new Error("Set VENICE_API_KEY (or use --dry-run).");

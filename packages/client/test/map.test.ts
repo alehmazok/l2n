@@ -67,9 +67,9 @@ describe("world map", () => {
         expect(v, id).toBeLessThan(90);
       }
     }
-    // The crypt is at the top edge: the map stops and the pin goes up.
-    expect(miniMap("cinder_wardens_crypt").top).toBe(0);
-    expect(miniMap("cinder_wardens_crypt").pinY).toBeLessThan(50);
+    // The Burrows are near the top edge: the map stops and the pin goes up.
+    expect(miniMap("mossgate_burrows").top).toBe(0);
+    expect(miniMap("mossgate_burrows").pinY).toBeLessThan(50);
     // Town nodes share the square's place.
     expect(miniMap("brackwell_market")).toEqual(miniMap("brackwell_square"));
     expect(miniMapHtml("mossgate_old_road")).toContain('data-open="map"');

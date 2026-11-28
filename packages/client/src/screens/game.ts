@@ -24,7 +24,7 @@ import {
 } from "@l2n/shared";
 import { api, ApiError, type CraftResult, type FightAction, type FightView, type GameView, type QuestResult } from "../api.js";
 import { archetypeName, esc, raceName, sheetHtml } from "../ui.js";
-import { mobArt, portrait, sceneArt } from "../art.js";
+import { mobArt, npcArt, npcsAt, portrait, sceneArt } from "../art.js";
 import { mapHtml, miniMapHtml } from "../map.js";
 import { plan, play, playable, type Side } from "../fightfx.js";
 import { DOCK, GLYPHS, hotkey, type WindowId } from "../hud.js";
@@ -397,9 +397,14 @@ function placeSceneHtml(view: GameView) {
   const dweller = (m: (typeof MOBS)[string]) =>
     `<figure class="dweller role-${m.role}" title="${esc(m.description)}">${mobArt(m.id) ? `<img src="${mobArt(m.id)}" alt="" loading="lazy" decoding="async" />` : `<span class="mob-card">${esc(m.name.charAt(0))}</span>`}
       <figcaption>${esc(m.name)} <span class="muted">L${m.level}${m.role !== "normal" ? ` · ${m.role}` : ""}</span></figcaption></figure>`;
+  // Townsfolk stand full height on the left of the scene, where a window never covers them.
+  const folk = npcsAt(node.id)
+    .filter((n) => npcArt(n.id))
+    .map((n) => `<figure class="townsperson"><img src="${npcArt(n.id)}" alt="" loading="lazy" decoding="async" /><figcaption>${esc(n.name)}</figcaption></figure>`)
+    .join("");
   const dwellers = [...node.mobs.map((m) => MOBS[m]!), ...(boss ? [boss] : [])].map(dweller).join("");
   return `
-    <div class="scene scene-place">${dwellers ? `<div class="dwellers">${dwellers}</div>` : ""}</div>
+    <div class="scene scene-place">${folk}${dwellers ? `<div class="dwellers">${dwellers}</div>` : ""}</div>
     <div class="hud caption">
       <p>${esc(node.description)}</p>
       ${node.service && !OPEN_SERVICES.includes(node.service) ? `<p class="muted small">${esc(SERVICE_NAMES[node.service])}: opens in a later update.</p>` : ""}
