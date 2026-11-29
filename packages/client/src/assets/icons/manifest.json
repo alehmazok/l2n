@@ -3,7 +3,7 @@
   "style": {
     "name": "Mid-2000s PC MMORPG painted icons",
     "itemPrompt": "mid-2000s PC MMORPG inventory icon, painted game item icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no glow, no particles, no bloom, western dark fantasy. A single {subject}, centered, seen at a slight angle, filling most of the square with a small even margin, alone on a plain dark charcoal-brown background.",
-    "skillPrompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: {subject}, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+    "skillPrompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: {subject}, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
     "itemNegative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background",
     "skillNegative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
   },
@@ -14,7 +14,7 @@
     "promptCharacterLimit": 7500,
     "why": "The model of the art set (assets/art), so icons and art match. Studio does not expose steps or CFG for it."
   },
-  "generatedWith": "To be made in Venice Studio by hand: Qwen Image 3 Pro, style preset None, prompt enhancement off, 1:1 at 2K, PNG, the entry's prompt, negative and seed; each PNG scaled to 128x128 WebP at quality 85. Earlier set: lantern-lit linocut on Z-Image Turbo (see git history before this change).",
+  "generatedWith": "Made in Venice Studio on 2026-11-29: Qwen Image 3 Pro, style preset None, prompt enhancement off, 1:1 at 2K (2048x2048 PNG), the entry's prompt, negative and seed; each PNG scaled to 128x128 WebP at quality 85. 72 generations at 9 credits (648 credits): 68 icons and the app icon, plus 3 trial images remade after the trial changed style.skillPrompt and the app icon subject. Original PNGs are kept outside the repo. Earlier set: lantern-lit linocut on Z-Image Turbo (see git history before this change).",
   "icons": [
     {
       "id": "ironbound_warrior_weapon",
@@ -37,7 +37,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -61,7 +61,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -85,7 +85,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -109,7 +109,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -133,7 +133,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -157,7 +157,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -181,7 +181,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -205,7 +205,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -229,7 +229,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -253,7 +253,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -277,7 +277,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -301,7 +301,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -325,7 +325,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -349,7 +349,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -373,7 +373,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -397,7 +397,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -421,7 +421,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -445,7 +445,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -469,7 +469,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -493,7 +493,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -517,7 +517,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -541,7 +541,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -565,7 +565,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -589,7 +589,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -613,7 +613,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -637,7 +637,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -661,7 +661,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -685,7 +685,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -709,7 +709,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -733,7 +733,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -757,7 +757,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -781,7 +781,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -805,7 +805,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -829,7 +829,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -853,7 +853,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -877,7 +877,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -901,7 +901,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -925,7 +925,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -949,7 +949,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -973,7 +973,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -997,7 +997,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -1021,7 +1021,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -1045,7 +1045,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -1069,7 +1069,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -1093,7 +1093,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -1117,7 +1117,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects, cluttered background"
     },
     {
@@ -1126,7 +1126,7 @@
       "subject": "a sword smashing downward into the ground with a big impact burst",
       "file": "heavy_blow.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a sword smashing downward into the ground with a big impact burst, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a sword smashing downward into the ground with a big impact burst, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1141,7 +1141,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1150,7 +1150,7 @@
       "subject": "a round wooden shield slamming forward with a burst of impact stars",
       "file": "shield_bash.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a round wooden shield slamming forward with a burst of impact stars, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a round wooden shield slamming forward with a burst of impact stars, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1165,7 +1165,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1174,7 +1174,7 @@
       "subject": "a raised clenched fist with bold shout waves bursting outward",
       "file": "war_cry.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a raised clenched fist with bold shout waves bursting outward, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a raised clenched fist with bold shout waves bursting outward, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1189,7 +1189,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1198,7 +1198,7 @@
       "subject": "a curved blade slash leaving three red bleeding cut marks",
       "file": "rending_cut.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a curved blade slash leaving three red bleeding cut marks, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a curved blade slash leaving three red bleeding cut marks, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1213,7 +1213,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1222,7 +1222,7 @@
       "subject": "a swirling gust of wind wrapped around a glowing red heart",
       "file": "second_wind.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a swirling gust of wind wrapped around a glowing red heart, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a swirling gust of wind wrapped around a glowing red heart, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1237,7 +1237,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1246,7 +1246,7 @@
       "subject": "an iron shield planted firmly on a solid stone base",
       "file": "iron_stance.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: an iron shield planted firmly on a solid stone base, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: an iron shield planted firmly on a solid stone base, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1261,7 +1261,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1270,7 +1270,7 @@
       "subject": "a sword plunging straight down through a shattering cracked stone",
       "file": "finishing_strike.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a sword plunging straight down through a shattering cracked stone, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a sword plunging straight down through a shattering cracked stone, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1285,7 +1285,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1294,7 +1294,7 @@
       "subject": "a flaming ember bolt streaking diagonally with a fiery trail",
       "file": "ember_bolt.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a flaming ember bolt streaking diagonally with a fiery trail, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a flaming ember bolt streaking diagonally with a fiery trail, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1309,8 +1309,9 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
-      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
+      "generated": "2026-11-29",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects",
+      "note": "Trial: the first skill style framed the icon; style.skillPrompt changed (\"square\" removed, \"full-bleed artwork\" added) and remade at the same seed."
     },
     {
       "id": "frost_shackle",
@@ -1318,7 +1319,7 @@
       "subject": "an open iron shackle cuff encased in pale blue ice crystals",
       "file": "frost_shackle.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: an open iron shackle cuff encased in pale blue ice crystals, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: an open iron shackle cuff encased in pale blue ice crystals, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1333,7 +1334,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1342,7 +1343,7 @@
       "subject": "a glowing teal hexagonal magic shield bubble",
       "file": "arcane_ward.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a glowing teal hexagonal magic shield bubble, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a glowing teal hexagonal magic shield bubble, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1357,7 +1358,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1366,7 +1367,7 @@
       "subject": "an iron branding rod held diagonally with a glowing red-hot tip and flying sparks",
       "file": "searing_brand.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: an iron branding rod held diagonally with a glowing red-hot tip and flying sparks, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: an iron branding rod held diagonally with a glowing red-hot tip and flying sparks, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1381,7 +1382,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1390,7 +1391,7 @@
       "subject": "a cracked heart being stitched back together by threads of glowing light",
       "file": "mend.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a cracked heart being stitched back together by threads of glowing light, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a cracked heart being stitched back together by threads of glowing light, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1405,7 +1406,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1414,7 +1415,7 @@
       "subject": "a crackling teal lightning spark jumping between three iron chain links",
       "file": "chain_spark.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a crackling teal lightning spark jumping between three iron chain links, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a crackling teal lightning spark jumping between three iron chain links, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1429,7 +1430,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1438,7 +1439,7 @@
       "subject": "a blazing star falling from the sky with a long fiery tail",
       "file": "falling_star.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a blazing star falling from the sky with a long fiery tail, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a blazing star falling from the sky with a long fiery tail, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1453,7 +1454,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1462,7 +1463,7 @@
       "subject": "a heavy tower shield striking forward with a glowing red heart on its face",
       "file": "bulwark_strike.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a heavy tower shield striking forward with a glowing red heart on its face, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a heavy tower shield striking forward with a glowing red heart on its face, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1477,7 +1478,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1486,7 +1487,7 @@
       "subject": "three overlapping tall tower shields standing side by side as a wall",
       "file": "shield_wall.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: three overlapping tall tower shields standing side by side as a wall, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: three overlapping tall tower shields standing side by side as a wall, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1501,8 +1502,9 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
-      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
+      "generated": "2026-11-29",
+      "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects",
+      "note": "Trial: the first skill style framed the icon; style.skillPrompt changed (\"square\" removed, \"full-bleed artwork\" added) and remade at the same seed."
     },
     {
       "id": "savage_cleave",
@@ -1510,7 +1512,7 @@
       "subject": "a large two-handed axe cleaving through the air in a wide red arc",
       "file": "savage_cleave.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a large two-handed axe cleaving through the air in a wide red arc, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a large two-handed axe cleaving through the air in a wide red arc, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1525,7 +1527,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1534,7 +1536,7 @@
       "subject": "two crossed axes in front of roaring blood-red flames",
       "file": "blood_frenzy.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: two crossed axes in front of roaring blood-red flames, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: two crossed axes in front of roaring blood-red flames, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1549,7 +1551,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1558,7 +1560,7 @@
       "subject": "a dark thundercloud releasing a huge lightning bolt with a shockwave ring",
       "file": "thunderclap.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a dark thundercloud releasing a huge lightning bolt with a shockwave ring, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a dark thundercloud releasing a huge lightning bolt with a shockwave ring, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1573,7 +1575,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1582,7 +1584,7 @@
       "subject": "a whip made of crackling lightning coiling through the air",
       "file": "storm_lash.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a whip made of crackling lightning coiling through the air, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a whip made of crackling lightning coiling through the air, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1597,7 +1599,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1606,7 +1608,7 @@
       "subject": "a glowing red life wisp being drawn into a dark teal spiral",
       "file": "life_drain.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a glowing red life wisp being drawn into a dark teal spiral, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a glowing red life wisp being drawn into a dark teal spiral, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1621,7 +1623,7 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     },
     {
@@ -1630,7 +1632,7 @@
       "subject": "a withered blackened rose giving off sickly green smoke",
       "file": "withering_curse.webp",
       "model": "qwen-image-3-pro",
-      "prompt": "mid-2000s PC MMORPG skill icon, painted square ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a withered blackened rose giving off sickly green smoke, one bold centered motif filling the whole square edge to edge, dark muted background in the colour of the effect.",
+      "prompt": "mid-2000s PC MMORPG skill icon, painted ability icon, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. Motif: a withered blackened rose giving off sickly green smoke, one bold centered motif filling the whole image edge to edge, full-bleed artwork, dark muted background in the colour of the effect.",
       "parameters": {
         "width": 2048,
         "height": 2048,
@@ -1645,21 +1647,22 @@
         "format": "webp",
         "quality": 85
       },
-      "generated": null,
+      "generated": "2026-11-29",
       "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects"
     }
   ],
   "appIcon": {
-    "prompt": "mid-2000s PC MMORPG game app icon, painted, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. An old wrought iron hand lantern with a small warm flame inside and a ring handle on top, centered, a bold simple silhouette that reads at small sizes, the lantern filling about 70% of the square, alone on a plain very dark charcoal-brown background (#0d0b09).",
+    "prompt": "mid-2000s PC MMORPG game app icon, painted, clean hand-painted textures, crisp clear edges, flat even lighting, soft minimal shadows, no particles, no bloom, western dark fantasy. A medieval wrought iron box lantern with horn panes, a pointed roof and a ring handle on top, a bright warm flame inside, centered, a bold simple silhouette that reads at small sizes, the lantern filling about 70% of the square, alone on a plain very dark charcoal-brown background (#0d0b09).",
     "negative": "photorealistic, cinematic lighting, volumetric fog, god rays, bloom, lens flare, heavy shadows, dramatic contrast, film grain, anime, manga, cartoon, chibi, text, watermark, logo, letters, numbers, border, frame, modern objects, hands, person, people, multiple objects",
     "seed": 4801,
     "files": [
       "public/icon-512.png (512)",
       "public/icon-192.png (192)",
       "public/apple-touch-icon.png (180)",
-      "public/icon-maskable-512.png (512, lantern scaled to 72% and centred on #0d0b09)",
+      "public/icon-maskable-512.png (512, lantern scaled to 72% and centred on #0d0b09, its edges feathered into that colour because the image background is a little lighter (#191510))",
       "public/favicon-32.png (32)"
     ],
-    "generated": null
+    "generated": "2026-11-29",
+    "note": "Trial: the first prompt drew a modern kerosene hurricane lantern; subject changed to a medieval box lantern with horn panes and remade at the same seed."
   }
 }
