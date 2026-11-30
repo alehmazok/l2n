@@ -41,6 +41,18 @@ export function leaveGame() {
   leave = null;
 }
 
+/**
+ * Full screen, then the screen held sideways. Android browsers allow the
+ * orientation lock only in full screen and drop it on leaving; iOS has no lock,
+ * so there a refusal is expected and the upright layout stays. An installed app
+ * is held sideways by the manifest instead. TypeScript's DOM types lack `lock`.
+ */
+async function enterFullscreen() {
+  await document.documentElement.requestFullscreen();
+  const orientation = window.screen.orientation as ScreenOrientation & { lock?: (o: "landscape") => Promise<void> };
+  await orientation?.lock?.("landscape").catch(() => {});
+}
+
 /** The service of the town node the character stands on, if it is open. */
 const serviceAt = (location: string) => {
   const service = NODES[location]?.service;
@@ -276,7 +288,7 @@ export async function renderGame(screen: HTMLElement, id: number) {
       }),
     );
     root.querySelector("#fullscreen")?.addEventListener("click", () => {
-      void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+      void (document.fullscreenElement ? document.exitFullscreen() : enterFullscreen()).catch(() => {});
       open = null;
       draw();
     });
