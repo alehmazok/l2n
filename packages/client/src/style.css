@@ -183,6 +183,8 @@ button.place { cursor: pointer; }
 .place-near:hover .pin, .place-near:focus-visible .pin { box-shadow: 0 0 0 5px rgb(184 149 92 / 0.5); }
 .place-here .pin { background: var(--good); border-color: var(--text); }
 .place-here .name { font-weight: bold; }
+/* A place by the right edge of the map hangs its name to the left of the pin, so the name is not cut off. */
+.place-east { transform: translate(calc(-100% + 11px), -11px); align-items: flex-end; }
 .zone-cinder_barrows.place-far .pin { background: #6f6a66; }
 .zone-thornwood_hollow.place-far .pin { background: #5f7350; }
 .zone-brackwell.place-far .pin { background: #a8884f; }
@@ -412,8 +414,12 @@ div.item-card { border-color: var(--accent); }
   .dock { right: var(--gap); bottom: var(--gap); }
   .game-world { left: var(--gap); bottom: var(--gap); width: 370px; height: 210px; }
   .window { z-index: 5; top: var(--gap); right: var(--gap); bottom: var(--gap); width: 430px; }
-  .window-map { bottom: auto; width: min(900px, calc((100vh - 130px) * 1.5), calc(100vw - 2 * var(--gap))); }
   .window-menu { top: auto; bottom: calc(var(--gap) + 76px); width: 280px; }
+  /* The map takes the whole screen, above the dock and the chat, and the picture is as large as fits without cutting it. */
+  .stage .window-map { z-index: 7; inset: 0; width: auto; border-radius: 0; border: none; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .window-map .window-body { container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; padding: 8px 12px; }
+  .window-map .map { flex: none; width: min(100cqw, calc((100cqh - 1.8em) * 1.5)); margin-bottom: 4px; }
+  .window-map .window-body > p { margin: 0; }
 }
 
 /* A phone held sideways, or a small window: every piece a size down, the dock upright on the right, the chat as three lines until it is tapped. */
@@ -455,8 +461,10 @@ div.item-card { border-color: var(--accent); }
   .game-world.open { z-index: 6; top: 76px; width: min(440px, 62vw); height: auto; cursor: auto; background: rgb(19 16 13 / 0.96); }
   .game-world.open .world-close { display: block; }
   .window { right: calc(var(--gap) + 54px); width: 54vw; }
-  .window-map { width: min(calc((100vh - 96px) * 1.5), calc(100vw - 2 * var(--gap) - 54px)); }
   .window-menu { bottom: var(--gap); width: 240px; }
+  .window-map > header { padding: 2px 8px 2px 14px; }
+  .window-map > header h3 { font-size: 1.2em; }
+  .window-map .window-body { padding: 4px 10px 6px; }
   .banner { top: 66px; padding: 6px 18px 8px; }
   .banner h2 { font-size: 1.8em; }
   .notices { top: 70px; }

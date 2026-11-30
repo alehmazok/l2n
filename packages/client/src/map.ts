@@ -90,7 +90,7 @@ export function mapHtml(location: string) {
       const hint = `${name}, ${ZONES[node.zone].name}${lv ? `, levels ${lv[0]}–${lv[1]}` : ", safe"}${id === here ? ", you are here" : ""}`;
       // A place one road away is entered at the node the road leads to; from inside the town that is the square.
       const inner = `<span class="pin"></span><span class="name">${esc(name)}${lv ? ` <span class="lv">${lv[0]}–${lv[1]}</span>` : ""}<span class="fallen-mark" data-fallen="${esc(id)}"></span><span class="online" data-online="${esc(id)}" data-short></span></span>`;
-      const at = `class="place place-${state} zone-${esc(node.zone)}" style="left:${p.x}%;top:${p.y}%" title="${esc(hint)}"`;
+      const at = `class="place place-${state}${p.x >= 85 ? " place-east" : ""} zone-${esc(node.zone)}" style="left:${p.x}%;top:${p.y}%" title="${esc(hint)}"`;
       return state === "near" ? `<button ${at} data-go="${esc(id)}" aria-label="Go to ${esc(hint)}">${inner}</button>` : `<span ${at}>${inner}</span>`;
     })
     .join("");
