@@ -27,7 +27,7 @@ import { archetypeName, esc, raceName, sheetHtml } from "../ui.js";
 import { mobArt, npcArt, npcsAt, portrait, sceneArt } from "../art.js";
 import { mapHtml, miniMapHtml } from "../map.js";
 import { plan, play, playable, type Side } from "../fightfx.js";
-import { DOCK, GLYPHS, hotkey, type WindowId } from "../hud.js";
+import { DOCK, GLYPHS, HERO_KEY, hotkey, type WindowId } from "../hud.js";
 import { skillIcon } from "../icons.js";
 import { bagHtml, itemIcon, marketHtml, smithyHtml, warehouseHtml } from "./items.js";
 import { boardHtml, journalHtml, questResultHtml, readyQuests, trackerHtml } from "./quests.js";
@@ -198,7 +198,8 @@ export async function renderGame(screen: HTMLElement, id: number) {
       : null;
 
     root.innerHTML = `
-      <section class="hud frame unit">
+      <section class="hud frame unit${open === "hero" ? " on" : ""}">
+        <button class="unit-open" data-open="hero" title="${esc(c.name)} (${HERO_KEY.toUpperCase()})" aria-label="${esc(c.name)}: hero window"></button>
         <div class="face">${portrait(c.race, c.archetype, c.name)}<span class="lvl" title="Level ${c.level}">${c.level}</span></div>
         <div class="who"><h2>${esc(c.name)}</h2>
           ${bar("HP", p ? p.hp : c.hp, sheet.maxHp, "hp", shown ? "player" : undefined)}
