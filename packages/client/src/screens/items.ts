@@ -14,6 +14,10 @@ import {
   RECIPES,
   SMITHY_STOCK,
   craftProblem,
+  dropSources,
+  NODES,
+  ZONES,
+  type DropSource,
   bagCount,
   equipProblem,
   isSellable,
@@ -53,6 +57,33 @@ export function itemFacts(i: Pick<NewItem, "templateId" | "itemLevel" | "rarity"
   ];
   if (i.bonus) parts.push(RARE_BONUSES[i.bonus].label);
   return esc(parts.join(" · "));
+}
+
+const pct = (chance: number) => `${Math.round(chance * 100)}%`;
+const roleTag = (s: DropSource) => (s.mob.role === "normal" ? "" : ` ${s.mob.role}`);
+
+/** "Mire Rat (L1, 40%)", with the nodes it is met at as a hover hint. */
+const sourceLabel = (s: DropSource) =>
+  `<span title="${esc(s.nodes.map((n) => NODES[n]!.name).join(", "))}">${esc(s.mob.name)} <span class="muted">(L${s.mob.level}${roleTag(s)}, ${pct(s.chance)}${s.max > 1 ? `, up to ${s.max}` : ""})</span></span>`;
+
+/**
+ * Which monsters drop an item, grouped by zone, read from the mob drop
+ * tables. Empty for items no mob drops (gear rolls, shop stock, quest items).
+ */
+export function dropSourcesHtml(templateId: string) {
+  const sources = dropSources(templateId);
+  if (sources.length === 0) return "";
+  const zones = [...new Set(sources.map((s) => s.zone))];
+  const rows = zones
+    .map((z) => `<li><span class="drop-zone">${esc(ZONES[z].name)}</span> ${sources.filter((s) => s.zone === z).map(sourceLabel).join(", ")}</li>`)
+    .join("");
+  return `<div class="drops small"><div class="drops-head">Dropped by</div><ul>${rows}</ul></div>`;
+}
+
+/** Plain-text version for a hover hint: "Dropped by Mire Rat (L1), Mangy Cur (L3)". */
+export function dropSourcesText(templateId: string) {
+  const sources = dropSources(templateId);
+  return sources.length ? `Dropped by ${sources.map((s) => `${s.mob.name} (L${s.mob.level}, ${ZONES[s.zone].name})`).join(", ")}` : "";
 }
 
 const line = (i: Pick<NewItem, "templateId" | "itemLevel" | "rarity" | "bonus" | "quantity">, actions: string, extra = "") =>
@@ -111,7 +142,7 @@ export function bagHtml(c: CharacterSummary, items: Item[], picked: number | nul
     const { buttons, problem } = itemActions(c, it);
     const slot = it.location === "equipped" ? slotOf(it) : undefined;
     card = `<div class="item-card">${itemIcon(it)}<div class="grow"><b class="rarity-text-${it.rarity ?? "common"}">${esc(itemName(it))}</b>${it.quantity > 1 ? ` <span class="muted">×${it.quantity}</span>` : ""}${slot ? ` <span class="muted small">worn · ${SLOT_NAMES[slot]}</span>` : ""}
-      <div class="small muted">${itemFacts(it)}</div>${problem ? `<div class="small bad">${esc(problem)}</div>` : ""}</div>${buttons ? `<div class="row">${buttons}</div>` : ""}</div>`;
+      <div class="small muted">${itemFacts(it)}</div>${problem ? `<div class="small bad">${esc(problem)}</div>` : ""}${dropSourcesHtml(it.templateId)}</div>${buttons ? `<div class="row">${buttons}</div>` : ""}</div>`;
   }
   return `
     ${card}
@@ -206,7 +237,8 @@ function recipeLine(c: CharacterSummary, items: Item[], r: Recipe) {
   const needs = r.inputs
     .map((i) => {
       const have = bagCount(items, i.item);
-      return `<span class="${have >= i.quantity ? "" : "bad"}">${esc(itemTemplate(i.item)?.name ?? i.item)} ${have}/${i.quantity}</span>`;
+      const hint = dropSourcesText(i.item);
+      return `<span class="${have >= i.quantity ? "" : "bad"}"${hint ? ` title="${esc(hint)}"` : ""}>${esc(itemTemplate(i.item)?.name ?? i.item)} ${have}/${i.quantity}</span>`;
     })
     .join(", ");
   const problem = craftProblem(r, c, items);
