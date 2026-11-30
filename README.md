@@ -118,6 +118,39 @@ pnpm --filter @l2n/server mute Yrsa 24   # 24 hours; 0 lifts the mute
 
 In production: `docker compose exec server node dist/mute.js Yrsa 24`.
 
+## Moving characters
+
+An operator can export a character to a JSON file and import it into an
+account on this server or another one: to move it between accounts, restore
+it, or carry it to a new server.
+
+```sh
+pnpm --filter @l2n/server character export Yrsa yrsa.json      # or no file: print to stdout
+pnpm --filter @l2n/server character import yrsa.json --account new@example.com
+pnpm --filter @l2n/server character import yrsa.json --account new@example.com --name Yrsana
+```
+
+The file holds the character's race, class, profession, level, XP, HP,
+Mana or Focus, silver, location, auto-charges setting, recipes, quest log and
+every item (bag, worn and warehouse). It leaves out the account, a fight in
+progress (the character arrives out of combat), chat lines, chronicle entries
+and fallen markers. Export never overwrites a file.
+
+Import checks the whole file against the game data first and lists every
+problem, so a hand-edited or older file cannot put broken data in the
+database. The target account must already exist (the player signs up first)
+and have room under the 4-character limit. Character names are unique on a
+server, so if the name is taken, import refuses and you pick another one with
+`--name`. Exporting does not remove the original, so on the same server a
+moved character needs a new name (there is no delete command yet).
+
+In production, from `/opt/l2n` (`-T` passes the file through stdin and stdout):
+
+```sh
+docker compose exec -T server node dist/character-cli.js export Yrsa > yrsa.json
+docker compose exec -T server node dist/character-cli.js import - --account new@example.com < yrsa.json
+```
+
 ## Checks
 
 ```sh
