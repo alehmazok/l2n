@@ -197,6 +197,12 @@ export async function renderGame(screen: HTMLElement, id: number) {
       ? { top: was.querySelector(".window-body")!.scrollTop, folds: [...was.querySelectorAll("details")].map((d) => d.open) }
       : null;
 
+    // Pictures already shown are carried over: a fresh <img> decodes asynchronously and would blink empty for a frame.
+    const shownImgs = new Map<string, HTMLImageElement[]>();
+    root.querySelectorAll("img").forEach((img) => {
+      if (img.complete) shownImgs.set(img.outerHTML, [...(shownImgs.get(img.outerHTML) ?? []), img]);
+    });
+
     root.innerHTML = `
       <section class="hud frame unit${open === "hero" ? " on" : ""}">
         <button class="unit-open" data-open="hero" title="${esc(c.name)} (${HERO_KEY.toUpperCase()})" aria-label="${esc(c.name)}: hero window"></button>
@@ -222,6 +228,10 @@ export async function renderGame(screen: HTMLElement, id: number) {
         return `<button class="${open === d.id || (d.id === "quests" && open === "place" && node?.service === "quests") ? "on" : ""}" data-open="${d.id}" title="${d.label}${d.key ? ` (${d.key.toUpperCase()})` : ""}" ${off ? "disabled" : ""}>${d.icon}<span>${d.label}</span>${d.id === "quests" && ready ? `<span class="badge">${ready}</span>` : ""}</button>`;
       }).join("")}</nav>
       ${windowHtml(notices)}`;
+    root.querySelectorAll("img").forEach((img) => {
+      const old = shownImgs.get(img.outerHTML)?.shift();
+      if (old) img.replaceWith(old);
+    });
 
     const now = root.querySelector<HTMLElement>(".window");
     if (kept && now) {
