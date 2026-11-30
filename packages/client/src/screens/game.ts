@@ -145,10 +145,11 @@ export async function renderGame(screen: HTMLElement, id: number) {
     let body = "";
     if (open === "hero") {
       title = c.name;
-      body = `<div class="row head">${portrait(c.race, c.archetype, c.name, "portrait-large")}
-          <div class="grow">Level ${c.level} ${esc(raceName(c.race))} ${esc(c.profession ? PROFESSIONS[c.profession].name : archetypeName(c.archetype))}
-          <div class="muted small">${view.sheet.xpToNext === null ? "Maximum level" : `${c.xp} / ${view.sheet.xpToNext} XP`} · ${c.silver} silver</div></div></div>
-        ${sheetHtml(view.sheet)}<p class="muted small">Attack and defence include your worn gear.</p>`;
+      // In landscape the picture stands full height on the left and the rest reads beside it; upright it is a tile the text flows round.
+      body = `<div class="hero-sheet">${portrait(c.race, c.archetype, c.name, "portrait-large hero-art")}
+        <div class="hero-info"><div class="hero-body"><div class="hero-title">Level ${c.level} ${esc(raceName(c.race))} ${esc(c.profession ? PROFESSIONS[c.profession].name : archetypeName(c.archetype))}
+          <div class="muted small">${view.sheet.xpToNext === null ? "Maximum level" : `${c.xp} / ${view.sheet.xpToNext} XP`} · ${c.silver} silver</div></div>
+        ${sheetHtml(view.sheet)}<p class="muted small">Attack and defence include your worn gear.</p></div></div></div>`;
     } else if (open === "bag") {
       title = "Bag";
       body = bagHtml(c, view.items, picked);
