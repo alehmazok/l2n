@@ -239,6 +239,40 @@ export function nodeLevels(node: MapNode): [number, number] | null {
   return [Math.min(...levels), Math.max(...levels)];
 }
 
+/** A mob that can drop an item, where it is met, and how likely the drop is. */
+export interface DropSource {
+  mob: MobTemplate;
+  /** Zone of the first node the mob is met at. */
+  zone: ZoneId;
+  /** Nodes where the mob is hunted, challenged as a boss or met for a quest. */
+  nodes: string[];
+  chance: number;
+  max: number;
+}
+
+/** The nodes where a mob can be fought, in map order. */
+export function mobNodes(mobId: string): string[] {
+  return Object.values(NODES)
+    .filter((n) => n.mobs.includes(mobId) || n.boss === mobId || n.questFoe?.mob === mobId)
+    .map((n) => n.id);
+}
+
+/**
+ * Every mob whose drop table lists `itemId`, read from the mob data: lowest
+ * level first, then the best chance. Mobs met nowhere on the map are left out.
+ */
+export function dropSources(itemId: string): DropSource[] {
+  const out: DropSource[] = [];
+  for (const mob of Object.values(MOBS)) {
+    const d = mob.drops.find((x) => x.item === itemId);
+    if (!d) continue;
+    const nodes = mobNodes(mob.id);
+    if (nodes.length === 0) continue;
+    out.push({ mob, zone: NODES[nodes[0]!]!.zone, nodes, chance: d.chance, max: d.max ?? 1 });
+  }
+  return out.sort((a, b) => a.mob.level - b.mob.level || b.chance - a.chance || a.mob.name.localeCompare(b.mob.name));
+}
+
 /**
  * Relative chance to meet a mob: mobs above your level show up less often,
  * and elites are always rare (weight 1).

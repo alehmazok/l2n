@@ -27,8 +27,9 @@ Pillars:
    All names, lore, numbers and assets are our own or clean-licensed (CC0 or
    similar). Nothing comes from another game's client, data or fan databases.
 
-Presentation: no 3D. The MVP uses cards, icons and text. A 2D engine and
-animation may come later.
+Presentation: no 3D. The MVP uses cards, icons, text and still illustrations
+with light CSS animation (see "Art"). A 2D engine and sprite animation may
+come later.
 
 ## 2. World
 
@@ -71,9 +72,11 @@ Market   Smithy   Warehouse   Notice Board
 ```
 
 - **Town nodes** are safe. Resting there restores HP and Mana to full, free
-  and instantly. The Market and Warehouse are open (stage 3, see "Items" and
-  "Economy"), the Smithy opened in stage 4 (see "Crafting") and the Notice
-  Board in stage 5 (see "Quests").
+  and instantly, and walking into any town node rests on its own. The Rest
+  button shows only in town when HP or Mana is not full, which happens after
+  a respawn or when new gear raises max HP. The Market and Warehouse are
+  open (stage 3, see "Items" and "Economy"), the Smithy opened in stage 4
+  (see "Crafting") and the Notice Board in stage 5 (see "Quests").
 - **Hunting nodes** have a pool of mobs. Hunting starts a fight with one of
   them, weighted towards the player's level: a mob at or below your level has
   weight 3, one level above 2, two or more levels above 1. Elites always
@@ -602,7 +605,7 @@ Deferred, but the data model should not block it:
 ## 13. Out of scope for the MVP
 
 Synchronous PvP, clans and sieges, player trading, enchanting, parties, pets,
-gathering nodes, 2D engine and animations.
+gathering nodes, 2D engine and sprite animations.
 
 ## 14. Art
 
@@ -636,7 +639,160 @@ Relic (meant to be cold and dark, but glows), Searing Brand (a hand holding
 a hammer and a torch instead of a branding iron) and the two Ember Vials,
 which look almost the same.
 
-Character portraits are still a tinted tile with a letter.
+### Illustrations
+
+Decided 2026-11-25: the game gets pictures without an engine. The client
+stays HTML and CSS; still illustrations in the same linocut style and short
+CSS animations played from the fight log carry the fights, the places and
+the map. Planned set, about 63 images: 31 mobs (512 px), a wide scene for
+each of the 14 nodes (960×540 px, also the backdrop of fights there), 10
+portraits (race × archetype, 256 px), a parchment backdrop for the world map
+with the nodes and roads drawn over it in SVG, 4 townsfolk and a few
+textures. Sprite animation and a walkable map stay out until a 2D engine.
+
+The art is made like the icons: `packages/client/src/assets/art/manifest.json`
+holds the prompt, model, seed and post-processing of every image, and
+`node scripts/generate-icons.mjs --set art` makes them through the Venice
+API, or by hand in Venice Studio with the same prompt and seed. Art arrives in
+batches, so every lookup in `packages/client/src/art.ts` has a fallback (a
+letter on a tile) and a client test checks that the manifest covers every
+mob, every node, every race and archetype pair, and the map.
+
+A trial of six images (2026-11-25) showed that Z-Image Turbo holds the style
+on scenes and beasts, draws portraits flatter than a print but well enough
+for 256 px, and is weak on the boss. It also drew the "glow behind the
+creature" as a cream sticker outline. A second prompt asked for lantern light
+from the front and forbade glows and outlines, but Z-Image Turbo read it the
+other way: a lantern beside every creature and a thicker sticker outline. The
+mob prompt now asks for warm amber light, names no outline at all, and opens
+with "Dark fantasy bestiary illustration" and a menacing creature with
+realistic proportions, which ended the stickers and most of the cute beasts.
+All 31 mobs and the 10 portraits were made on 2026-11-25. The Ashen Warden
+stayed a plain knight on Z-Image Turbo and was made with **Flux 2 Pro**
+(US$0.03 an image), which drew the lava-cracked armour, the faceless crowned
+helm and the lantern flail. Weakest of the set, to redo first: the Hollow
+Stag (a plain stag, no bark or branch antlers), the Mangy Cur (not starved)
+and the Drowned Scavenger (drawn inside a frame, cropped).
+
+The other 13 scenes and the map backdrop were made on 2026-11-25. Most
+scenes come out inside a parchment frame, so each has its own `cropInset`
+(0.05 to 0.09). The notice board was reworded after Z-Image Turbo drew an
+asphalt road and fake lettering three times: it now asks for a dirt track and
+blank sheets. The map was made with **Nano Banana 2.1** (US$0.10 an image),
+because Z-Image Turbo drew lines like roads between the fields and too strong
+colours on all three tries. Weakest of the scenes, to redo first: the
+Hermit's Rise (the path is a ladder and the hut is small), the Bramble Edge
+(a wooden palisade more than a wall of brambles) and the Drowned Mill (the
+mill stands beside the water, not half sunk in it).
+
+### Art v2
+
+Decided by Aleh 2026-11-28: the linocut illustrations are replaced by a new
+set in a **mid-2000s PC MMORPG** look, like in-game 3D models of that time:
+crisp, clean, flat light, few effects, western fantasy rather than anime.
+Made by hand in Venice Studio with **Qwen Image 3 Pro**, no style preset, at
+2K, one fixed seed per series. The prompts, the race moods and the settings
+are in `docs/art-v2-prompts.md`; `packages/client/src/assets/art/manifest.json`
+records the prompt, negative, seed and retries of every image (PR #22). The
+icons keep the linocut style for now.
+
+The set has 66 images: 10 full-body portraits (race × archetype, 640×960),
+5 townsfolk (the reeve, the trader, the smith, the warehouse keeper and the
+hermit, 640×960), 31 mobs (640×640 or 640×960), 14 scenes and 5 race
+homelands (1600×900) and the world map. Each race has a background mood:
+Dawn Elves sunny, Dusk Elves cold and gloomy, humans neutral, orcs half-snowy
+steppe, dwarves forge-lit halls. Dusk Elves are a punished, cursed people,
+so they look worn rather than noble.
+
+In the client a small portrait tile crops the full-body picture to head and
+shoulders; fighters on the fight scene are sized by height, so people and
+tall mobs keep their shape. Townsfolk stand at their place in town (and the
+hermit on Hermit's Rise), and the chosen race's homeland shows above the
+race list when a character is made. Weakest of the set, to redo first: the
+world map, whose forests are dark blobs. The place markers were moved onto
+its landmarks.
+
+### Fight scene
+
+A fight is shown as a picture (since the first visuals step): the node's
+scene behind, the hero's portrait on the left and the mob's card on the
+right, larger and edged in amber for elites and in red for the boss. After
+each action the client turns the new entries of the fight log into steps
+(`packages/client/src/fightfx.ts`): the striker lunges, the target shakes and
+flashes, the number flies up and the HP bars move step by step, about a
+third of a second per step. More than eight new entries at once (an
+auto-battle) are not played, and nothing is played for players who ask their
+system for reduced motion. When the fight ends the loser's card falls and
+greys out above the result. The log stays as text below.
+
+### Places and the world map
+
+Every node has a scene: it fills the game screen while the character is
+there, and is the backdrop of fights there. The mobs that live at a node
+stand in its scene as small cards.
+
+Travel is done on a map of Hollowreach (`packages/client/src/map.ts`): a
+picture with the roads drawn over it and a marker for each of ten places,
+the nine hunting nodes and Brackwell. The town is one place on the map; its
+market, smithy, warehouse and notice board are buttons on the action bar
+while in town. Places one road away are lit and can be tapped to go there, the
+character's own place is green, and the rest are shown dimmed with their
+level range. Markers carry the living world: a green count of other players
+there and a red mark where someone fell. The backdrop is a muted parchment
+map with no roads or labels of its own: village and fields in the west, the
+Thornwood across the middle and the grey ash hills in the east. If it is
+missing, the roads and markers sit on a plain dark parchment tone.
+
+### Interface
+
+The interface is dressed as a printed page, in CSS only: headings are set in
+IM Fell English (SIL Open Font Licence, bundled from the
+`@fontsource/im-fell-english` package, so nothing is fetched from a font
+service), panels carry a thin inner rule and a faint hatch, buttons press
+down, and bars are hatched like a print. The header has a small lantern
+mark. A visitor who is not signed in sees a scene (the town square, or the
+Old Road until that is drawn) with one line of the premise above the
+sign-in form. Screens fade in when the route changes, unless the system
+asks for reduced motion.
+
+### The game screen
+
+The game screen is laid out like a game, not a page (`screens/game.ts`,
+`hud.ts`). In landscape, on a desktop or a phone held sideways, nothing
+scrolls: the scene of the place fills the screen and the interface floats
+over it.
+
+- **Top left**: the hero's frame, with portrait, level, HP, Mana or Focus,
+  and a thin XP bar.
+- **Top centre**: the plate with the zone and place, and who else is there.
+  In a fight the foe takes its place: name, level, HP and effects.
+- **Top right**: a round minimap, the stretch of the world map around the
+  character; it opens the whole map. The purse hangs under it, and under
+  that the quest tracker, as plain words on the picture.
+- **Bottom left**: the chat window with three tabs: Chat, Combat and
+  Chronicle. The fight log is the Combat tab, which comes forward when a
+  fight begins.
+- **Bottom centre**: the action bar. Away from a fight it has Hunt, Rest
+  (only when not full), Challenge and the doors of the town; in a fight, a
+  square for the attack, each skill and each draught, then Flee and Auto.
+- **Bottom right**: the dock: Hero, Bag, Quests, Map, Menu. Each opens a
+  window over the scene; one window is open at a time. A town service
+  (market, smithy, warehouse, notice board) is a window too, opened on
+  arrival.
+
+In a fight the hero stands on the left of the scene and the foe on the
+right. When it ends, a banner tells the outcome and the loot, and the bar
+offers Hunt again and Continue. The bag is a grid of squares; picking one
+shows the item's card with what can be done with it.
+
+Keys on a desktop: Space is the main button of the moment (Hunt, Attack,
+Continue), 1–9 the fight actions, C, B, J and M the windows, Enter starts a
+chat line and Escape closes what is open. The Menu offers full screen.
+
+A phone held sideways gets every piece a size smaller, the dock upright on
+the right edge, and the chat as three lines that open over the scene when
+tapped. Held upright, the same pieces are stacked in a scrolling column with
+the scene as a picture among them and the dock along the bottom.
 
 ## 15. Technical shape
 

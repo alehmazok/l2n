@@ -3,8 +3,8 @@
  * assets are cached so the game opens without a connection and says so;
  * the API is never cached, because the server is the source of truth.
  */
-const CACHE = "l2n-shell-v1";
-const SHELL = ["/", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
+const CACHE = "l2n-shell-v3";
+const SHELL = ["/", "/manifest.webmanifest", "/favicon-32.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
 /** The shell plus the hashed scripts and styles the current page links to, so the first visit already works offline. */
 async function precache() {

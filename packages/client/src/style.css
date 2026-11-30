@@ -1,11 +1,17 @@
 :root {
-  --bg: #1b1712;
-  --panel: #2a241c;
-  --text: #eadfc8;
-  --muted: #a8997c;
-  --accent: #d8b46a;
-  --bad: #d0705a;
-  --good: #8fbf73;
+  /* Dark fantasy: near-black stone, worn iron, tarnished gold and old blood. */
+  --bg: #0d0b09;
+  --panel: #191512;
+  --text: #d8cdb8;
+  --muted: #8b7f6c;
+  --accent: #b8955c;
+  --bad: #b4412f;
+  --good: #7d9f62;
+  --well: #0f0c0a;
+  --deep: #0a0807;
+  --line: #3a3027;
+  --iron: linear-gradient(#352b22, #1c1612);
+  --blood: linear-gradient(#6e2519, #3a110b);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -24,8 +30,8 @@ h1 { color: var(--accent); font-weight: normal; letter-spacing: 0.05em; margin: 
 .sub { color: var(--muted); margin: 0 0 1.5em; }
 .panel { background: var(--panel); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #4a3f30; background: #16120d; color: var(--text); }
-button { background: var(--accent); color: #1b1712; border: none; cursor: pointer; }
+select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--well); color: var(--text); }
+button { background: var(--accent); color: var(--text); border: none; cursor: pointer; }
 ol.log { padding-left: 1.5em; margin: 0; }
 .good { color: var(--good); }
 .bad { color: var(--bad); }
@@ -37,24 +43,31 @@ a { color: var(--accent); }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .stack > label, .panel > label { display: flex; flex-direction: column; gap: 4px; }
-input { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #4a3f30; background: #16120d; color: var(--text); }
+input { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--well); color: var(--text); }
 button:disabled { opacity: 0.6; cursor: default; }
 button.link { background: none; color: var(--accent); padding: 0; text-decoration: underline; }
-a.button { display: inline-block; background: var(--accent); color: #1b1712; padding: 6px 10px; border-radius: 6px; text-decoration: none; }
+a.button { display: inline-block; background: var(--accent); color: var(--text); padding: 6px 10px; border-radius: 6px; text-decoration: none; }
 .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-.tab { background: #16120d; color: var(--muted); border: 1px solid #4a3f30; }
-.tab.active { background: var(--accent); color: #1b1712; }
+.tab { background: var(--well); color: var(--muted); border: 1px solid var(--line); }
+.tab.active { background: var(--accent); color: var(--text); }
 .cards, .choices { display: flex; flex-direction: column; gap: 8px; }
-.card, .choice { display: flex; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 6px; border: 1px solid #4a3f30; background: #16120d; color: var(--text); text-decoration: none; cursor: pointer; }
+.card, .choice { display: flex; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--well); color: var(--text); text-decoration: none; cursor: pointer; }
 .choice:has(input:checked) { border-color: var(--accent); }
 .choice input { accent-color: var(--accent); }
-.portrait { flex: none; width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; font-size: 1.4em; color: #1b1712; background: var(--muted); }
+.portrait { flex: none; width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; font-size: 1.4em; color: var(--text); background: var(--muted); overflow: hidden; }
+/* Portraits are full-body pictures at 2:3: a square tile shows the head and shoulders. */
+.portrait img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 6%; }
+.portrait-large { width: 72px; height: 72px; border-radius: 8px; }
 .portrait-human { background: #c9a978; }
 .portrait-dawn_elf { background: #b9c98a; }
 .portrait-dusk_elf { background: #9d8fbf; }
 .portrait-orc { background: #8fa86a; }
 .portrait-dwarf { background: #c48a5e; }
 .head { gap: 12px; }
+/* The hero's window: the portrait as a tile the text flows round, or (in landscape) full height beside it. */
+.hero-sheet { display: flow-root; }
+.hero-art { float: left; margin: 0 12px 8px 0; }
+.hero-title { min-height: 72px; display: flex; flex-direction: column; justify-content: center; margin-bottom: 10px; }
 .head h2 { margin: 0; }
 .sheet { display: flex; gap: 24px; flex-wrap: wrap; }
 table.stats { border-collapse: collapse; }
@@ -62,7 +75,7 @@ table.stats th { text-align: left; font-weight: normal; color: var(--muted); pad
 table.stats td { text-align: right; }
 ul.skills { list-style: none; padding-left: 0; margin: 0; }
 .grow { flex: 1; }
-.bar { position: relative; height: 22px; border-radius: 4px; background: #16120d; border: 1px solid #4a3f30; margin: 6px 0; overflow: hidden; }
+.bar { position: relative; height: 22px; border-radius: 4px; background: var(--well); border: 1px solid var(--line); margin: 6px 0; overflow: hidden; }
 .bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--muted); transition: width 0.3s; }
 .bar .label { position: relative; padding: 0 8px; font-size: 0.8em; line-height: 20px; color: var(--text); text-shadow: 0 1px 2px #000; }
 .bar-hp .fill { background: #8a3b2e; }
@@ -71,11 +84,9 @@ ul.skills { list-style: none; padding-left: 0; margin: 0; }
 .bar-focus .fill { background: #9a7a2e; }
 .bar-xp .fill { background: #5a7a3a; }
 .roads, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-button.road, button.quiet { background: #16120d; color: var(--text); border: 1px solid #4a3f30; }
+button.road, button.quiet { background: var(--well); color: var(--text); border: 1px solid var(--line); }
 .effects { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
-.effects span { border: 1px solid #4a3f30; border-radius: 4px; padding: 0 6px; color: var(--muted); }
-.fight hr { border: none; border-top: 1px solid #4a3f30; margin: 10px 0; }
-.fight .log, .result .log { max-height: 220px; overflow-y: auto; font-size: 0.9em; }
+.effects span { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; color: var(--muted); }
 .result { border: 1px solid var(--accent); }
 ul.mobs { margin: 0 0 8px; padding-left: 1.2em; }
 details > summary { cursor: pointer; color: var(--accent); }
@@ -85,7 +96,13 @@ li.item { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; paddin
 li.item .grow { min-width: 55%; }
 li.item > .row { gap: 4px; margin-left: auto; justify-content: flex-end; }
 button.small { padding: 2px 8px; }
-.icon { flex: none; width: 36px; height: 36px; border-radius: 5px; display: grid; place-items: center; overflow: hidden; background: #16120d; border: 2px solid #4a3f30; color: var(--muted); }
+.drops { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+.drops-head { color: var(--accent); font-variant: small-caps; letter-spacing: 0.05em; }
+.drops ul { list-style: none; margin: 0; padding: 0; }
+.drops li { padding: 1px 0; }
+.drop-zone { color: var(--text); }
+.drop-zone::after { content: ":"; }
+.icon { flex: none; width: 36px; height: 36px; border-radius: 5px; display: grid; place-items: center; overflow: hidden; background: var(--well); border: 2px solid var(--line); color: var(--muted); }
 .icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .icon-empty { border-style: dashed; }
 button .icon, ul.skills .icon, .profession li .icon { display: inline-grid; width: 22px; height: 22px; border-width: 1px; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
@@ -103,16 +120,11 @@ ul.quests { list-style: none; margin: 0; padding: 0; display: flex; flex-directi
 li.quest { border-bottom: 1px solid #3a3226; padding-bottom: 10px; }
 li.quest p { margin: 4px 0; }
 ul.objectives { list-style: none; margin: 4px 0; padding: 0; }
-.tracked { margin-bottom: 8px; }
 .professions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
 .profession { flex: 1 1 240px; border: 1px solid var(--accent); border-radius: 6px; padding: 8px 10px; }
 .profession h4 { margin: 0; color: var(--accent); font-weight: normal; }
 .profession ul { list-style: none; padding-left: 0; margin: 4px 0 8px; }
 
-/* Living world: chat and chronicle beside (wide) or below (narrow) the game panels. */
-.game-layout { display: grid; gap: 0 12px; grid-template-columns: minmax(0, 1fr); }
-.world .tabs { margin-bottom: 8px; }
-.world-body { max-height: 260px; min-height: 120px; overflow-y: auto; overflow-wrap: anywhere; }
 ol.chat, ol.chronicle { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; }
 ol.chat .chat-global b { color: var(--accent); }
 ol.chat .chat-zone b { color: var(--good); }
@@ -128,31 +140,6 @@ ol.chronicle li.first { color: var(--accent); }
 .online-here:empty { display: none; }
 .fallen-mark { color: var(--bad); }
 ul.fallen { list-style: none; margin: 0 0 8px; padding: 0; color: var(--bad); }
-.world-toggle, .world-close { display: none; }
-.badge:not(:empty) { display: inline-block; min-width: 1.4em; margin-left: 4px; padding: 0 4px; border-radius: 9px; background: var(--bad); color: var(--text); font-size: 0.8em; }
-@media (max-width: 999px) {
-  main:has(.game-layout) { padding-bottom: 72px; }
-  .world-toggle {
-    display: block; position: fixed; z-index: 4;
-    right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
-    box-shadow: 0 2px 10px #000a; border-radius: 22px; padding: 8px 16px;
-  }
-  .game-world .world {
-    display: none; position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0;
-    max-height: 75vh; flex-direction: column; border-radius: 12px 12px 0 0; border-top: 1px solid var(--accent);
-    box-shadow: 0 -4px 18px #000c; padding-bottom: max(12px, env(safe-area-inset-bottom));
-  }
-  .game-world.open .world { display: flex; }
-  .game-world.open .world-toggle { display: none; }
-  .world-close { display: block; margin-left: auto; }
-  .world-body { max-height: none; flex: 1 1 auto; height: 45vh; }
-}
-@media (min-width: 1000px) {
-  main:has(.game-layout) { max-width: 1040px; }
-  .game-layout { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
-  .game-world { position: sticky; top: 12px; }
-  .world-body { max-height: calc(100vh - 220px); height: 420px; }
-}
 
 /* Phones: bigger tap targets, full-width fight buttons, a tighter header. */
 @media (max-width: 520px) {
@@ -167,3 +154,401 @@ ul.fallen { list-style: none; margin: 0 0 8px; padding: 0; color: var(--bad); }
   .sheet { gap: 12px; }
 }
 .offline-banner { position: sticky; top: 0; z-index: 2; background: #5a1f17; color: var(--text); text-align: center; padding: 4px 8px; border-radius: 0 0 6px 6px; font-size: 0.875em; }
+
+.float { position: absolute; left: 50%; top: 12%; z-index: 2; pointer-events: none; white-space: nowrap; font-weight: bold; font-size: 1.35em; color: var(--text); text-shadow: 0 2px 3px #000, 0 0 6px #000; }
+.fighter-player .float-hit, .fighter-player .float-crit { color: var(--bad); }
+.fighter-enemy .float-crit { color: var(--accent); }
+.float-heal { color: var(--good); }
+.float-mana { color: #86aee8; }
+.float-miss, .float-stun, .float-buff, .float-curse { font-size: 1em; color: var(--muted); }
+/* Once the last blow has been played, the loser goes down. */
+.scene .fighter { transition: transform 0.45s ease-in, filter 0.45s, opacity 0.45s; }
+.scene-won.scene-settled .fighter-enemy, .scene-lost.scene-settled .fighter-player { transform: translateY(10%) rotate(9deg); filter: grayscale(1) brightness(0.45); }
+.scene-fled.scene-settled .fighter-player { transform: translateX(-60%); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-mode="fight"] .mob-card { animation: breathe 3.2s ease-in-out infinite; }
+}
+@keyframes breathe { 50% { transform: scale(1.025); } }
+
+/* The world map: a picture, the roads drawn over it and a marker for every place. */
+.map { position: relative; aspect-ratio: 3 / 2; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; background: #3a2f22 radial-gradient(ellipse at 30% 40%, #5a4a34, #2a2219 75%) center / cover no-repeat; }
+.map::before { content: ""; position: absolute; inset: 0; background: rgb(13 11 9 / 0.35); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map line { stroke: #0d0b09; stroke-width: 2.5; stroke-dasharray: 5 4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.75; }
+.map line.open { stroke: var(--accent); opacity: 1; }
+.place { position: absolute; transform: translate(-50%, -11px); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: none; background: none; color: var(--text); font: inherit; min-width: 44px; }
+button.place { cursor: pointer; }
+.place .pin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #0d0b09; background: #8a7a5c; box-shadow: 0 2px 4px rgb(0 0 0 / 0.6); }
+.place .name { font-size: 0.72em; line-height: 1.2; white-space: nowrap; padding: 0 4px; border-radius: 3px; background: rgb(13 11 9 / 0.85); }
+.place .lv { color: var(--muted); }
+.place-far .pin { opacity: 0.85; }
+.place-far .name { color: var(--muted); }
+.place-near .pin { background: var(--accent); box-shadow: 0 0 0 3px rgb(184 149 92 / 0.3), 0 2px 4px rgb(0 0 0 / 0.6); }
+.place-near:hover .pin, .place-near:focus-visible .pin { box-shadow: 0 0 0 5px rgb(184 149 92 / 0.5); }
+.place-here .pin { background: var(--good); border-color: var(--text); }
+.place-here .name { font-weight: bold; }
+/* A place by the right edge of the map hangs its name to the left of the pin, so the name is not cut off. */
+.place-east { transform: translate(calc(-100% + 11px), -11px); align-items: flex-end; }
+.zone-cinder_barrows.place-far .pin { background: #6f6a66; }
+.zone-thornwood_hollow.place-far .pin { background: #5f7350; }
+.zone-brackwell.place-far .pin { background: #a8884f; }
+
+/* The print look: an old-face heading type, panels ruled like a printed page, pressed buttons and hatched bars. */
+h1, h2, h3, .profession h4 { font-family: "IM Fell English", Georgia, "Times New Roman", serif; letter-spacing: 0.02em; }
+h1 { font-size: 2.1em; line-height: 1.1; margin: 0; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.2em; }
+/* The face has old-style figures, where a 1 reads as a small I: levels beside a name stay in the body face. */
+h2 .small, h3 .small { font-family: Georgia, "Times New Roman", serif; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .mark { flex: none; width: 30px; color: var(--accent); filter: drop-shadow(0 0 8px rgb(184 149 92 / 0.45)); margin-bottom: 1.2em; }
+.panel { border: 1px solid #3a3226; box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 4px rgb(184 149 92 / 0.13), 0 2px 6px rgb(0 0 0 / 0.35); background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.013) 0 2px, transparent 2px 7px); }
+.panel.result { border-color: var(--accent); }
+button:where(:not(.link, .place, .tab)) { box-shadow: 0 2px 0 rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18); transition: transform 0.06s, box-shadow 0.06s, filter 0.15s; }
+button:where(:not(.link, .place, .tab)):not(:disabled):hover { filter: brightness(1.08); }
+button:where(:not(.link, .place, .tab)):not(:disabled):active { transform: translateY(2px); box-shadow: 0 0 0 rgb(0 0 0 / 0.45), inset 0 1px 2px rgb(0 0 0 / 0.3); }
+a.button { box-shadow: 0 2px 0 rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6); }
+.bar .fill { background-image: repeating-linear-gradient(115deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 7px), linear-gradient(rgb(255 255 255 / 0.14), transparent 55%); }
+.card, .choice { transition: border-color 0.15s, background-color 0.15s; }
+.card:hover, .choice:hover { border-color: #7a6540; }
+.cards .portrait { width: 56px; height: 56px; }
+.card, .choice, .icon, .mob-thumb, .portrait { box-shadow: 0 1px 0 rgb(0 0 0 / 0.4); }
+/* The picture and the line that open the game for someone not signed in. */
+.hero { display: flex; align-items: flex-end; aspect-ratio: 16 / 9; max-height: 320px; width: 100%; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; background: var(--well) radial-gradient(ellipse at 70% 20%, #5a4a2a, var(--well) 70%) center / cover no-repeat; }
+.hero p { width: 100%; margin: 0; padding: 40px 16px 12px; font-family: "IM Fell English", Georgia, serif; font-size: 1.15em; line-height: 1.35; background: linear-gradient(to top, rgb(13 11 9 / 0.95), rgb(13 11 9 / 0)); }
+@media (prefers-reduced-motion: no-preference) {
+  #screen > * { animation: arrive 0.28s ease-out; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 520px) {
+  h1 { font-size: 1.7em; }
+  .brand .mark { width: 24px; margin-bottom: 0.7em; }
+}
+
+/*
+ * The game screen. The place's picture fills the screen (the stage) and the
+ * rest floats over it as a HUD: the hero's frame top left, the place or the
+ * foe top centre, the minimap top right, the chat window bottom left, the
+ * action bar bottom centre, the dock bottom right, and windows opened from
+ * the dock over the scene. Further down: a phone held sideways gets every
+ * piece a size smaller, and a phone held upright gets them in a column.
+ */
+body.in-game .top { display: none; }
+body.in-game main { max-width: none; padding: 0; }
+body.in-game .offline-banner { position: fixed; left: 0; right: 0; z-index: 9; }
+.stage { --slot: 58px; --gap: 12px; --glass: rgb(13 11 9 / 0.82);  font-size: 15px; line-height: 1.4; }
+.game-main { display: contents; }
+.frame { background: var(--glass); border: 1px solid var(--line); border-radius: 8px; box-shadow: inset 0 0 0 3px rgb(13 11 9 / 0.5), inset 0 0 0 4px rgb(184 149 92 / 0.14), 0 4px 14px rgb(0 0 0 / 0.55); backdrop-filter: blur(3px); }
+.stage h2, .stage p { margin: 0; }
+
+/* The hero's frame. */
+.unit { position: relative; display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 8px; }
+/* The whole frame is the button that opens the hero's window. */
+.unit-open { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; box-shadow: none; cursor: pointer; }
+.unit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.unit:hover, .unit.on { border-color: var(--accent); }
+.unit .face { position: relative; flex: none; }
+.unit .portrait { width: 62px; height: 62px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgb(0 0 0 / 0.5); }
+.lvl { position: absolute; right: -6px; bottom: -4px; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; display: grid; place-items: center; background: var(--well); border: 1px solid var(--accent); color: var(--accent); font-size: 0.78em; }
+.unit .who { flex: 1; min-width: 0; }
+.unit h2 { font-size: 1.25em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage .bar { height: 16px; margin: 4px 0 0; background: var(--deep); }
+.stage .bar .label { display: block; padding: 0; text-align: center; font-size: 10.5px; line-height: 14px; }
+.stage .bar-xp { height: 5px; }
+.stage .bar-xp .label { display: none; }
+.bar-enemy .fill { background-color: #7a2f25; }
+.stage .effects { margin: 4px 0 0; font-size: 0.74em; }
+.stage .effects span { background: rgb(0 0 0 / 0.3); }
+
+/* The plate: the place, or the foe in a fight. */
+.plate { text-align: center; padding: 6px 26px 8px; }
+.plate h2 { font-size: 1.55em; line-height: 1.15; }
+.plate .over { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68em; color: var(--muted); }
+.plate .online-here { color: var(--muted); }
+.plate .online-here:not(:empty)::before { content: "● "; color: var(--good); }
+.plate .bar { height: 18px; }
+.plate .bar .label { line-height: 16px; font-size: 11px; }
+.plate .effects { justify-content: center; }
+.target.role-elite { border-color: var(--accent); }
+.target.role-boss { border-color: var(--bad); }
+
+/* The minimap and the purse under it. */
+.mini { width: 168px; height: 168px; padding: 0; border-radius: 50%; border: 2px solid var(--accent); overflow: hidden; background: #3a2f22; box-shadow: 0 0 0 4px rgb(13 11 9 / 0.8), 0 4px 14px rgb(0 0 0 / 0.6); }
+.mini-map { position: absolute; aspect-ratio: 3 / 2; background: center / cover no-repeat; }
+.mini-pin { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--good); border: 2px solid var(--text); box-shadow: 0 0 0 4px rgb(143 191 115 / 0.35); }
+.purse { padding: 1px 12px; border-radius: 12px; font-size: 0.82em; white-space: nowrap; }
+.purse::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #c9c9c9; box-shadow: inset -1px -1px 0 #777; }
+
+/* The quest tracker: words on the picture, no frame. */
+.tracker { font-size: 0.86em; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.tracker b { font-family: "IM Fell English", Georgia, serif; font-weight: normal; font-size: 1.2em; color: var(--accent); }
+.tracked { margin-bottom: 6px; }
+.tracker ul.objectives { margin: 0; }
+
+/* The scene: who lives at a place, or the two fighters. */
+/* Fighters are sized by height: full-body pictures keep their shape (2:3 people, 1:1 or 2:3 mobs). */
+.fighter { position: absolute; bottom: 6%; height: 58%; }
+.fighter-player { left: 7%; }
+.fighter-enemy { right: 7%; }
+.role-elite .fighter-enemy { height: 64%; }
+.role-boss .fighter-enemy { height: 72%; }
+.fighter .portrait, .mob-card { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; border: 2px solid var(--line); box-shadow: 0 14px 30px rgb(0 0 0 / 0.75); overflow: hidden; font-size: 2em; color: var(--muted); background: var(--panel); }
+.fighter .portrait { color: var(--text); }
+.fighter .portrait:has(img), .fighter .mob-card:has(img) { display: block; height: 100%; width: auto; aspect-ratio: auto; }
+.fighter .portrait:has(img) img, .fighter .mob-card:has(img) img { height: 100%; width: auto; max-width: none; display: block; object-fit: contain; }
+.fighter .portrait:not(:has(img)), .fighter .mob-card:not(:has(img)) { height: auto; width: clamp(80px, 14vw, 180px); }
+.mob-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.role-elite .mob-card { border-color: var(--accent); }
+.role-boss .mob-card { border-color: var(--bad); box-shadow: 0 0 22px rgb(208 112 90 / 0.55), 0 14px 30px rgb(0 0 0 / 0.75); }
+.dwellers { display: flex; gap: 14px; align-items: flex-end; }
+.dweller { width: 92px; margin: 0; text-align: center; font-size: 0.76em; line-height: 1.2; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.dweller img, .dweller .mob-card { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 8px; border: 2px solid var(--line); box-shadow: 0 8px 18px rgb(0 0 0 / 0.7); margin-bottom: 3px; }
+.dweller.role-elite img { border-color: var(--accent); }
+.dweller.role-boss { width: 108px; }
+.dweller.role-boss img { border-color: var(--bad); }
+.dweller img { object-position: 50% 15%; }
+/* A townsperson: the full-body picture, framed like a fighter, with a name under it. */
+.townsperson { position: absolute; left: 7%; bottom: 6%; height: 72%; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.85em; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.townsperson img { flex: 1; min-height: 0; width: auto; display: block; border-radius: 10px; border: 2px solid var(--accent); box-shadow: 0 14px 30px rgb(0 0 0 / 0.75); }
+.townsperson figcaption { margin-top: 4px; }
+/* The chosen race's homeland above the race list. */
+.homeland { aspect-ratio: 16 / 5; border-radius: 8px; border: 1px solid var(--line); background: var(--well) center 60% / cover no-repeat; margin-bottom: 10px; }
+.homeland[hidden] { display: none; }
+.caption { text-align: center; text-shadow: 0 1px 3px #000, 0 0 10px #000, 0 0 16px #000; }
+.caption > p:first-child { font-family: "IM Fell English", Georgia, serif; font-style: italic; font-size: 1.1em; line-height: 1.3; }
+.caption ul.fallen { margin: 2px 0 0; }
+.round { font-size: 0.8em; color: var(--muted); text-shadow: 0 1px 3px #000, 0 0 8px #000; white-space: nowrap; }
+
+/* How a fight ended, and other news. */
+.banner { padding: 12px 22px 14px; text-align: center; border-color: var(--accent); transition: opacity 0.35s; }
+.banner h2 { font-size: 2.2em; line-height: 1.1; margin-bottom: 4px; }
+.banner-lost h2 { color: var(--bad); }
+.banner p { margin: 3px 0; }
+.scene-fight:not(.scene-settled) ~ .banner { opacity: 0; }
+.notices .panel, .notice { margin: 0 0 8px; }
+.notices .notice, .notices .panel { background: var(--glass); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 14px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.55); }
+.notices .notice { border-color: var(--bad); }
+
+/* The action bar. */
+.actions { display: flex; gap: 8px; padding: 8px; align-items: flex-start; }
+.actions:empty { display: none; }
+.big { height: var(--slot); padding: 0 22px; font-family: "IM Fell English", Georgia, serif; font-size: 1.3em; white-space: nowrap; }
+.big.quiet { font-size: 1.05em; padding: 0 14px; }
+.actions > .slot { flex: none; }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 2px; width: var(--slot); padding: 0; background: none; color: var(--text); box-shadow: none !important; }
+.slot-art { position: relative; display: grid; place-items: center; width: var(--slot); height: var(--slot); border-radius: 7px; border: 2px solid var(--line); background: var(--deep); overflow: hidden; box-shadow: 0 2px 0 rgb(0 0 0 / 0.5); }
+.slot.primary .slot-art { border-color: var(--accent); }
+.slot-art .icon { display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; }
+.slot-art svg, .dock svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.slot-art kbd { position: absolute; left: 3px; top: 0; font: 10px/1.4 Georgia, serif; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.slot-badge { position: absolute; right: 0; bottom: 0; padding: 0 4px; border-radius: 5px 0 0 0; background: rgb(16 13 9 / 0.9); color: var(--accent); font-size: 10.5px; line-height: 1.4; }
+.slot-name { width: calc(var(--slot) + 6px); height: 2.2em; overflow: hidden; font-size: 9.5px; line-height: 1.1; color: var(--muted); text-shadow: 0 1px 2px #000; }
+.slot:disabled { opacity: 1; }
+.slot:disabled .slot-art img { filter: grayscale(1) brightness(0.45); }
+.sep { width: 1px; height: var(--slot); background: var(--line); }
+
+/* The dock. */
+.dock { display: flex; gap: 6px; padding: 6px; }
+.dock button { position: relative; display: grid; place-items: center; align-content: center; gap: 1px; width: 54px; height: 54px; padding: 0; border: 1px solid var(--line); background: var(--deep); color: var(--muted); font-size: 10px; }
+.dock button.on { border-color: var(--accent); background: var(--panel); color: var(--text); }
+.dock button:disabled { opacity: 0.4; }
+.dock .badge { position: absolute; right: -5px; top: -5px; margin: 0; }
+.badge { display: inline-block; min-width: 1.5em; padding: 0 4px; border-radius: 9px; background: var(--bad); color: var(--text); font-size: 10px; line-height: 1.5; text-align: center; }
+
+/* The chat window. */
+.game-world { display: flex; flex-direction: column; padding: 6px 8px 8px; }
+.chat-tabs { display: flex; gap: 2px; margin-bottom: 4px; }
+.chat-tab { padding: 1px 9px; border-radius: 0; background: none; color: var(--muted); border-bottom: 2px solid transparent; box-shadow: none !important; }
+.chat-tab.active { color: var(--accent); border-color: var(--accent); }
+.world-close { display: none; margin-left: auto; padding: 0 8px; }
+.world-body { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-wrap: anywhere; line-height: 1.35; }
+.world-body ol.log { list-style: none; margin: 0; padding: 0; font-size: 0.9em; }
+.game-world .chat-form { margin-top: 5px; }
+.game-world .chat-form > * { padding: 2px 8px; font-size: 0.86em; min-height: 0; }
+
+/* A window over the scene. */
+.window { display: flex; flex-direction: column; background: rgb(19 16 13 / 0.96); }
+.window > header { display: flex; align-items: center; gap: 8px; padding: 8px 10px 6px 16px; border-bottom: 1px solid var(--line); }
+.window > header h3 { flex: 1; margin: 0; font-size: 1.4em; }
+.window-close { width: 30px; height: 30px; padding: 0; }
+.window-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 14px; }
+.window-body .panel { background: none; border: none; box-shadow: none; padding: 0; margin: 0 0 14px; }
+.window-body .panel.result, .window-body .notice { border: 1px solid var(--accent); border-radius: 6px; padding: 8px 10px; background: var(--well); }
+.window-body .notice { border-color: var(--bad); margin: 0 0 14px; }
+.window-body .panel + .panel { border-top: 1px solid var(--line); border-radius: 0; padding-top: 10px; }
+.window h4 { margin: 0 0 6px; font-weight: normal; color: var(--muted); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.12em; }
+.window .map { margin-bottom: 6px; }
+.cells { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-bottom: 12px; }
+.cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 0; padding: 0; border-radius: 6px; border: 2px solid var(--line); background: var(--deep); overflow: hidden; color: var(--muted); font-size: 9px; }
+.cell .icon { display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; }
+.cell em { position: absolute; right: 2px; bottom: 0; font-style: normal; font-size: 11px; color: var(--text); text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.cell-empty { border-style: dashed; }
+.cell.picked { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cell.rarity-uncommon { border-color: #5f9c5a; }
+.cell.rarity-rare { border-color: #4f7fc4; }
+.item-card { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); }
+div.item-card { border-color: var(--accent); }
+
+@media (orientation: landscape) {
+  body.in-game { overflow: hidden; }
+  .stage { position: fixed; inset: 0; overflow: hidden; background: var(--well) var(--scene-art, none) center 55% / cover no-repeat; }
+  .stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgb(12 9 6 / 0.72), transparent 24%, transparent 52%, rgb(12 9 6 / 0.88)), radial-gradient(ellipse at center, transparent 55%, rgb(12 9 6 / 0.55)); }
+  .hud { position: absolute; z-index: 2; }
+  .unit { top: var(--gap); left: var(--gap); width: 300px; }
+  .plate { top: var(--gap); left: 50%; transform: translateX(-50%); min-width: 300px; max-width: 40vw; }
+  .mini { top: var(--gap); right: var(--gap); }
+  .purse { top: calc(var(--gap) + 152px); right: calc(var(--gap) + 84px); transform: translateX(50%); }
+  .tracker { top: calc(var(--gap) + 196px); right: var(--gap); width: 240px; text-align: right; }
+  .stage:has(.window) .tracker { display: none; }
+  .scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .fighter { bottom: 27%; height: 46vh; }
+  .fighter-player { left: 24%; }
+  .fighter-enemy { right: 22%; }
+  .role-elite .fighter-enemy { height: 50vh; }
+  .role-boss .fighter-enemy { height: 54vh; }
+  .dwellers { position: absolute; right: 24%; bottom: 31%; pointer-events: auto; }
+  .townsperson { left: 24%; bottom: 25%; height: 50vh; }
+  .caption { left: 50%; bottom: calc(var(--gap) + var(--slot) + 28px); transform: translateX(-50%); width: min(560px, 44vw); }
+  .round { left: 50%; bottom: calc(var(--gap) + var(--slot) + 52px); transform: translateX(-50%); }
+  .banner { z-index: 4; left: 50%; top: 128px; transform: translateX(-50%); width: min(460px, 60vw); max-height: 50vh; overflow-y: auto; }
+  .notices { z-index: 4; left: 50%; top: 112px; transform: translateX(-50%); width: min(460px, 50vw); }
+  .actions { left: 50%; bottom: var(--gap); transform: translateX(-50%); }
+  .dock { right: var(--gap); bottom: var(--gap); }
+  .game-world { left: var(--gap); bottom: var(--gap); width: 370px; height: 210px; }
+  .window { z-index: 5; top: var(--gap); right: var(--gap); bottom: var(--gap); width: 430px; }
+  .window-menu { top: auto; bottom: calc(var(--gap) + 76px); width: 280px; }
+  /* The map and the hero's window take the whole screen, above the dock and the chat. */
+  .stage .window-map, .stage .window-hero { z-index: 7; inset: 0; width: auto; border-radius: 0; border: none; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  /* The map picture is as large as fits without cutting it. */
+  .window-map .window-body { container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; padding: 8px 12px; }
+  .window-map .map { flex: none; width: min(100cqw, calc((100cqh - 1.8em) * 1.5)); margin-bottom: 4px; }
+  .window-map .window-body > p { margin: 0; }
+  /* The hero stands full height on the left; the stats and skills scroll on the right. */
+  .window-hero .window-body { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+  .window-hero .notice { margin: 8px; }
+  .hero-sheet { flex: 1; min-height: 0; display: flex; }
+  .hero-art { float: none; margin: 0; width: auto; height: 100%; aspect-ratio: 2 / 3; border-radius: 0; border-right: 1px solid var(--line); }
+  .hero-art img { object-position: 50% 0; }
+  .hero-info { flex: 1; min-width: 0; overflow-y: auto; padding: 12px 18px; }
+  .hero-title { min-height: 0; font-size: 1.15em; }
+  /* With room to spare the skills make a second column beside the stats. */
+  .hero-info { container-type: inline-size; }
+  @container (min-width: 620px) {
+    .hero-body { display: grid; grid-template-columns: auto 1fr; grid-template-rows: repeat(5, auto) 1fr; column-gap: 36px; }
+    .hero-body > * { grid-column: 1; }
+    .hero-body > .skills { grid-column: 2; grid-row: 1 / 7; margin-top: 0; }
+  }
+}
+
+/* A phone held sideways, or a small window: every piece a size down, the dock upright on the right, the chat as three lines until it is tapped. */
+@media (orientation: landscape) and (max-height: 520px), (orientation: landscape) and (max-width: 1099px) {
+  .stage { --slot: 44px; --gap: 8px; font-size: 13px; }
+  .unit { width: 214px; padding: 5px 9px 5px 5px; gap: 8px; }
+  .unit .portrait { width: 46px; height: 46px; }
+  .lvl { min-width: 20px; height: 20px; }
+  .stage .bar { height: 13px; margin-top: 3px; }
+  .stage .bar .label { font-size: 9.5px; line-height: 11px; }
+  .stage .bar-xp { height: 4px; }
+  .plate { padding: 3px 18px 5px; min-width: 220px; }
+  .plate h2 { font-size: 1.35em; }
+  .mini { width: 96px; height: 96px; }
+  .purse { top: calc(var(--gap) + 86px); right: calc(var(--gap) + 48px); }
+  .tracker { display: none; }
+  .fighter { bottom: 33%; height: 44vh; }
+  .fighter-player { left: 22%; }
+  .role-elite .fighter-enemy { height: 46vh; }
+  .role-boss .fighter-enemy { height: 48vh; }
+  .dwellers { right: 20%; bottom: 36%; gap: 8px; }
+  .townsperson { left: 22%; bottom: 30%; height: 50vh; }
+  .dweller { width: 62px; }
+  .dweller.role-boss { width: 72px; }
+  .caption { left: 270px; right: 64px; width: auto; transform: none; bottom: calc(var(--gap) + var(--slot) + 18px); }
+  .stage:has(.window) .caption, .stage:has(.game-world.open) .caption { display: none; }
+  .round { left: auto; right: calc(var(--gap) + 58px); transform: none; bottom: calc(var(--gap) + var(--slot) + 44px); }
+  .actions { left: auto; right: calc(var(--gap) + 54px); transform: none; padding: 5px; gap: 5px; max-width: calc(100vw - 330px); flex-wrap: wrap-reverse; justify-content: flex-end; }
+  .big { padding: 0 16px; font-size: 1.2em; }
+  .big.quiet { padding: 0 10px; font-size: 1em; }
+  .slot-art kbd { display: none; }
+  .dock { flex-direction: column; padding: 4px; gap: 4px; }
+  .dock button { width: 40px; height: 40px; }
+  .dock button > span:not(.badge) { display: none; }
+  .game-world { width: 250px; height: 92px; padding: 4px 7px 5px; cursor: pointer; }
+  .game-world:not(.open) .chat-form, .game-world:not(.open) .chat-tab:not(.active), .game-world:not(.open) .chat-notice { display: none; }
+  .game-world:not(.open) .world-body { overflow: hidden; }
+  .game-world:not(.open) .chat-tabs { margin: 0; }
+  .game-world.open { z-index: 6; top: 76px; width: min(440px, 62vw); height: auto; cursor: auto; background: rgb(19 16 13 / 0.96); }
+  .game-world.open .world-close { display: block; }
+  .window { right: calc(var(--gap) + 54px); width: 54vw; }
+  .window-menu { bottom: var(--gap); width: 240px; }
+  .window-map > header, .window-hero > header { padding: 2px 8px 2px 14px; }
+  .window-map > header h3, .window-hero > header h3 { font-size: 1.2em; }
+  .hero-info { padding: 8px 14px; }
+  .window-map .window-body { padding: 4px 10px 6px; }
+  .banner { top: 66px; padding: 6px 18px 8px; }
+  .banner h2 { font-size: 1.8em; }
+  .notices { top: 70px; }
+}
+
+/* A phone held upright: the same pieces in a column, the scene as a picture among them, the dock along the bottom. */
+@media (orientation: portrait) {
+  .stage { display: flex; flex-direction: column; gap: 8px; min-height: 100dvh; padding: max(8px, env(safe-area-inset-top)) 8px 0; }
+  .unit { order: 1; }
+  .plate { order: 2; }
+  .scene { order: 3; position: relative; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; background: var(--well) var(--scene-art, none) center / cover no-repeat; }
+  .scene::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(13 11 9 / 0.85), rgb(13 11 9 / 0.1) 65%); }
+  .dwellers { position: absolute; left: 0; right: 0; bottom: 6%; justify-content: center; gap: 8px; }
+  .dweller { width: 17%; }
+  .dweller.role-boss { width: 20%; }
+  .townsperson { left: 5%; bottom: 4%; height: 88%; font-size: 0.75em; }
+  .banner { order: 4; }
+  .notices { order: 5; }
+  .round { order: 6; text-align: center; }
+  .actions { order: 7; flex-wrap: wrap; justify-content: center; }
+  .caption { order: 8; padding: 0 8px; }
+  .window { order: 9; }
+  .tracker { order: 10; padding: 0 8px; }
+  .game-world { order: 11; height: 230px; }
+  .dock { order: 12; position: sticky; bottom: 0; z-index: 3; justify-content: space-around; margin: auto -8px 0; border-radius: 8px 8px 0 0; padding-bottom: max(6px, env(safe-area-inset-bottom)); background: rgb(13 11 9 / 0.96); }
+  .mini, .purse { display: none; }
+  .window-body { max-height: 70vh; }
+  .cells { grid-template-columns: repeat(7, 1fr); }
+}
+
+/*
+ * Dark fantasy skin (2026-11-28): the menus and controls follow the art set.
+ * Worn iron buttons edged in tarnished gold, blood-red for the main action,
+ * frames like blackened metal plates with a thin gilt inner line, and a dark
+ * vignette behind the page.
+ */
+body { background: radial-gradient(ellipse at 50% -10%, #221c16, var(--bg) 60%) fixed var(--bg); }
+h1, h2, h3, .window > header h3 { text-shadow: 0 1px 0 #000, 0 0 12px rgb(0 0 0 / 0.8); }
+.brand .mark { filter: drop-shadow(0 1px 0 #000); }
+
+button, a.button { background: var(--iron); color: var(--text); border: 1px solid #6e5638; text-shadow: 0 1px 0 #000; }
+button:where(:not(.link, .place, .tab)), a.button { box-shadow: 0 2px 0 #000, inset 0 1px 0 rgb(255 230 180 / 0.08), inset 0 0 0 1px rgb(0 0 0 / 0.5); }
+button.primary, .big.primary, button[type="submit"], a.button.primary { background: var(--blood); border-color: var(--accent); color: #f0e2c4; }
+button.quiet, button.road, select, input { background: linear-gradient(#1a1511, #100d0a); border: 1px solid var(--line); color: var(--text); }
+button.danger { background: linear-gradient(#4f1a12, #2a0c08); border-color: var(--bad); }
+button.link { background: none; border: none; box-shadow: none; color: var(--accent); }
+.tab { background: linear-gradient(#1a1511, #100d0a); color: var(--muted); border: 1px solid var(--line); }
+.tab.active { background: var(--iron); color: var(--accent); border-color: var(--accent); }
+input:focus, select:focus { border-color: #6e5638; outline: none; box-shadow: 0 0 0 2px rgb(184 149 92 / 0.25); }
+
+.panel { background: linear-gradient(#1b1714, #120f0c); border: 1px solid #2c241d; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px #15110e, inset 0 0 0 4px rgb(184 149 92 / 0.16), 0 6px 18px rgb(0 0 0 / 0.65); }
+.card, .choice, .item-card { background: linear-gradient(#15110e, #0d0b09); border-color: #2f271f; }
+.card:hover, .choice:hover { border-color: #6e5638; }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px rgb(184 149 92 / 0.35); }
+
+.frame { background: linear-gradient(rgb(24 20 16 / 0.9), rgb(11 9 7 / 0.92)); border: 1px solid #2c241d; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px rgb(13 11 9 / 0.6), inset 0 0 0 4px rgb(184 149 92 / 0.18), 0 6px 18px rgb(0 0 0 / 0.7); }
+.window { background: linear-gradient(rgb(22 18 15 / 0.97), rgb(12 10 8 / 0.97)); }
+.window > header { background: linear-gradient(rgb(184 149 92 / 0.08), transparent); }
+.slot-art, .cell, .icon { border-color: #2f271f; background: radial-gradient(circle at 50% 35%, #1a1511, var(--deep)); box-shadow: inset 0 0 6px #000, 0 2px 0 #000; }
+.slot.primary .slot-art { border-color: var(--accent); }
+.dock button { background: linear-gradient(#1a1511, var(--deep)); border-color: #2f271f; }
+.dock button.on { background: var(--iron); border-color: var(--accent); color: var(--accent); }
+.unit .portrait, .mini { border-color: #8a6d42; box-shadow: 0 0 0 3px #000, 0 0 0 4px rgb(184 149 92 / 0.25); }
+.lvl { background: var(--deep); border-color: #8a6d42; }
+.bar { border-color: #2a221b; background: var(--deep); }
+.place .pin, .map line { stroke: #0d0b09; border-color: #0d0b09; }

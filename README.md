@@ -83,8 +83,9 @@ worker (`packages/client/public/sw.js`) that caches the page so it opens
 offline and says so; the API is never cached. To try it locally, run the
 server with `pnpm dev` and the built client with
 `pnpm --filter @l2n/client preview` (port 4173), then use the browser's
-"Install" or "Add to Home Screen". The PNG icons are rendered from
-`icon.svg` by `scripts/render-app-icons.cjs`.
+"Install" or "Add to Home Screen". The PNG app icons are scaled from one
+Venice image; `appIcon` in `packages/client/src/assets/icons/manifest.json`
+records how it was made.
 
 ## Item and skill icons
 
