@@ -27,7 +27,7 @@ import { archetypeName, esc, raceName, sheetHtml } from "../ui.js";
 import { mobArt, npcArt, npcsAt, portrait, sceneArt } from "../art.js";
 import { mapHtml, miniMapHtml } from "../map.js";
 import { plan, play, playable, type Side } from "../fightfx.js";
-import { DOCK, GLYPHS, hotkey, type WindowId } from "../hud.js";
+import { DOCK, GLYPHS, HERO_KEY, hotkey, type WindowId } from "../hud.js";
 import { skillIcon } from "../icons.js";
 import { bagHtml, itemIcon, marketHtml, smithyHtml, warehouseHtml } from "./items.js";
 import { boardHtml, journalHtml, questResultHtml, readyQuests, trackerHtml } from "./quests.js";
@@ -197,8 +197,15 @@ export async function renderGame(screen: HTMLElement, id: number) {
       ? { top: was.querySelector(".window-body")!.scrollTop, folds: [...was.querySelectorAll("details")].map((d) => d.open) }
       : null;
 
+    // Pictures already shown are carried over: a fresh <img> decodes asynchronously and would blink empty for a frame.
+    const shownImgs = new Map<string, HTMLImageElement[]>();
+    root.querySelectorAll("img").forEach((img) => {
+      if (img.complete) shownImgs.set(img.outerHTML, [...(shownImgs.get(img.outerHTML) ?? []), img]);
+    });
+
     root.innerHTML = `
-      <section class="hud frame unit">
+      <section class="hud frame unit${open === "hero" ? " on" : ""}">
+        <button class="unit-open" data-open="hero" title="${esc(c.name)} (${HERO_KEY.toUpperCase()})" aria-label="${esc(c.name)}: hero window"></button>
         <div class="face">${portrait(c.race, c.archetype, c.name)}<span class="lvl" title="Level ${c.level}">${c.level}</span></div>
         <div class="who"><h2>${esc(c.name)}</h2>
           ${bar("HP", p ? p.hp : c.hp, sheet.maxHp, "hp", shown ? "player" : undefined)}
@@ -221,6 +228,10 @@ export async function renderGame(screen: HTMLElement, id: number) {
         return `<button class="${open === d.id || (d.id === "quests" && open === "place" && node?.service === "quests") ? "on" : ""}" data-open="${d.id}" title="${d.label}${d.key ? ` (${d.key.toUpperCase()})` : ""}" ${off ? "disabled" : ""}>${d.icon}<span>${d.label}</span>${d.id === "quests" && ready ? `<span class="badge">${ready}</span>` : ""}</button>`;
       }).join("")}</nav>
       ${windowHtml(notices)}`;
+    root.querySelectorAll("img").forEach((img) => {
+      const old = shownImgs.get(img.outerHTML)?.shift();
+      if (old) img.replaceWith(old);
+    });
 
     const now = root.querySelector<HTMLElement>(".window");
     if (kept && now) {

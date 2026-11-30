@@ -232,7 +232,11 @@ body.in-game .offline-banner { position: fixed; left: 0; right: 0; z-index: 9; }
 .stage h2, .stage p { margin: 0; }
 
 /* The hero's frame. */
-.unit { display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 8px; }
+.unit { position: relative; display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 8px; }
+/* The whole frame is the button that opens the hero's window. */
+.unit-open { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; box-shadow: none; cursor: pointer; }
+.unit-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.unit:hover, .unit.on { border-color: var(--accent); }
 .unit .face { position: relative; flex: none; }
 .unit .portrait { width: 62px; height: 62px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgb(0 0 0 / 0.5); }
 .lvl { position: absolute; right: -6px; bottom: -4px; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; display: grid; place-items: center; background: var(--well); border: 1px solid var(--accent); color: var(--accent); font-size: 0.78em; }
