@@ -14,6 +14,7 @@ import {
   type RaceId,
 } from "@l2n/shared";
 import type pg from "pg";
+import { freshProgress } from "./types.js";
 import type { Account, CharacterPatch, CharacterTx, ItemPatch, NewCharacter, NewChatMessage, Store, StoredFight } from "./types.js";
 
 const UNIQUE_VIOLATION = "23505";
@@ -236,10 +237,11 @@ export class PgStore implements Store {
         await client.query("ROLLBACK");
         return "limit_reached";
       }
+      const p = n.progress ?? freshProgress;
       const { rows } = await client.query<CharacterRow>(
-        `INSERT INTO characters (account_id, name, race, archetype, hp, resource)
-         VALUES ($1, $2, $3, $4, $5, $6) RETURNING ${CHARACTER_COLUMNS}`,
-        [n.accountId, n.name, n.race, n.archetype, n.hp, n.resource],
+        `INSERT INTO characters (account_id, name, race, archetype, hp, resource, profession, level, xp, silver, location, auto_charges, recipes, quests)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING ${CHARACTER_COLUMNS}`,
+        [n.accountId, n.name, n.race, n.archetype, n.hp, n.resource, p.profession, p.level, p.xp, p.silver, p.location, p.autoCharges, p.recipes, JSON.stringify(p.quests)],
       );
       for (const i of n.items) await insertItem(client, Number(rows[0]!.id), i);
       await client.query("COMMIT");
@@ -251,6 +253,14 @@ export class PgStore implements Store {
     } finally {
       client.release();
     }
+  }
+
+  async findCharacterByName(name: string) {
+    const { rows } = await this.pool.query<CharacterRow & { account_id: string }>(
+      `SELECT account_id, ${CHARACTER_COLUMNS} FROM characters WHERE lower(name) = lower($1)`,
+      [name],
+    );
+    return rows[0] && { accountId: Number(rows[0].account_id), character: toCharacter(rows[0]) };
   }
 
   async getOngoingFight(characterId: number) {

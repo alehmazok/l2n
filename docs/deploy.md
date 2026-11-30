@@ -105,6 +105,8 @@ From `/opt/l2n` on the VPS:
 docker compose ps
 docker compose logs -f server
 docker compose exec server node dist/mute.js Yrsa 24       # mute an account for 24 h
+docker compose exec -T server node dist/character-cli.js export Yrsa > yrsa.json   # export a character
+docker compose exec -T server node dist/character-cli.js import - --account a@example.com < yrsa.json   # import it (README, "Moving characters")
 docker compose exec db pg_dump -U l2n l2n > l2n-$(date +%F).sql   # backup
 ```
 

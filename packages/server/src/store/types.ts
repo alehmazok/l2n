@@ -1,4 +1,5 @@
 import type { ArchetypeId, CharacterSummary, ChatChannel, ChatMessage, ChronicleEntry, ChronicleEvent, FallenMarker, FightState, Item, ItemLocation, NewItem, RaceId } from "@l2n/shared";
+import { START_NODE } from "@l2n/shared";
 
 export interface Account {
   id: number;
@@ -19,7 +20,15 @@ export interface NewCharacter {
   maxPerAccount: number;
   /** Starting items. */
   items: NewItem[];
+  /**
+   * Progress to start from instead of a fresh level 1 character. Set when a
+   * character is imported (see src/transfer.ts); the API never sets it.
+   */
+  progress?: CharacterProgress;
 }
+
+/** Everything about a character beyond its name, race and class. */
+export type CharacterProgress = Pick<CharacterSummary, "profession" | "level" | "xp" | "silver" | "location" | "autoCharges" | "recipes" | "quests">;
 
 export interface StoredFight {
   id: number;
@@ -96,6 +105,9 @@ export interface Store {
   getCharacter(accountId: number, id: number): Promise<CharacterSummary | undefined>;
   createCharacter(c: NewCharacter): Promise<CharacterSummary | "name_taken" | "limit_reached">;
 
+  /** A character of any account by name, case-insensitive, with the account that owns it. */
+  findCharacterByName(name: string): Promise<{ accountId: number; character: CharacterSummary } | undefined>;
+
   /** The fight in progress for a character the caller already owns. */
   getOngoingFight(characterId: number): Promise<StoredFight | undefined>;
   /** Items of a character the caller already owns, oldest first. */
@@ -127,3 +139,15 @@ export interface Store {
   /** Fallen markers left since `since`, newest first, at most `limit`. */
   listFallen(since: Date, limit: number): Promise<FallenMarker[]>;
 }
+
+/** Progress of a brand-new character. */
+export const freshProgress: CharacterProgress = {
+  profession: null,
+  level: 1,
+  xp: 0,
+  silver: 0,
+  location: START_NODE,
+  autoCharges: true,
+  recipes: [],
+  quests: {},
+};

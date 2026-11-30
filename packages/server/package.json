@@ -15,7 +15,8 @@
     "migrate": "tsx --conditions=source --env-file-if-exists=../../.env src/migrate.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "mute": "tsx --conditions=source --env-file-if-exists=../../.env src/mute.ts"
+    "mute": "tsx --conditions=source --env-file-if-exists=../../.env src/mute.ts",
+    "character": "tsx --conditions=source --env-file-if-exists=../../.env src/character-cli.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",

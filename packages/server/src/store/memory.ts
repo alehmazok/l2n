@@ -1,5 +1,4 @@
 import {
-  START_NODE,
   chronicleKey,
   slotOf,
   type CharacterSummary,
@@ -10,6 +9,7 @@ import {
   type FightState,
   type Item,
 } from "@l2n/shared";
+import { freshProgress } from "./types.js";
 import type { Account, CharacterTx, NewCharacter, NewChatMessage, Store, StoredFight } from "./types.js";
 
 type CharRow = CharacterSummary & { accountId: number; seenAt?: Date };
@@ -78,21 +78,19 @@ export class MemoryStore implements Store {
       name: n.name,
       race: n.race,
       archetype: n.archetype,
-      profession: null,
-      level: 1,
-      xp: 0,
       hp: n.hp,
       resource: n.resource,
-      silver: 0,
-      location: START_NODE,
-      autoCharges: true,
-      recipes: [] as string[],
-      quests: {},
+      ...clone(n.progress ?? freshProgress),
       createdAt: new Date().toISOString(),
     };
     this.characters.push(c);
     for (const i of n.items) this.items.push({ ...clone(i), id: this.nextId++, characterId: c.id });
     return strip(c);
+  }
+
+  async findCharacterByName(name: string) {
+    const c = this.characters.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    return c && { accountId: c.accountId, character: strip(c) };
   }
 
   async getOngoingFight(characterId: number) {

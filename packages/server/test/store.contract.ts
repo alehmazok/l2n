@@ -256,6 +256,27 @@ export function storeContract(name: string, makeStore: () => Promise<Store>) {
       expect(await store.chatStanding(accountId, at(1))).toEqual({ mutedUntil: null, recent: 2, last: at(3) });
     });
 
+    it("finds characters by name and creates them with progress", async () => {
+      const a = await store.createAccount("p@example.com", "h");
+      if (a === "email_taken") throw new Error("unexpected");
+      const progress = {
+        profession: "reaver" as const,
+        level: 20,
+        xp: 0,
+        silver: 1234,
+        location: "brackwell_smithy",
+        autoCharges: false,
+        recipes: ["whetstones_1", "ironbound_sword"],
+        quests: { mud_and_rats: { status: "done" as const, progress: [5] } },
+      };
+      const c = await store.createCharacter(char(a.id, "Veteran", { hp: 300, resource: 10, progress, items: [{ templateId: "ironbound_warrior_weapon", itemLevel: 9, rarity: "rare", bonus: "crit", quantity: 1, location: "equipped" }] }));
+      if (typeof c === "string") throw new Error("unexpected");
+      expect(c).toMatchObject({ name: "Veteran", hp: 300, resource: 10, ...progress });
+      expect(await store.findCharacterByName("vETERAN")).toEqual({ accountId: a.id, character: c });
+      expect(await store.findCharacterByName("Nobody")).toBeUndefined();
+      expect(await store.listItems(c.id)).toMatchObject([{ templateId: "ironbound_warrior_weapon", itemLevel: 9, rarity: "rare", bonus: "crit", location: "equipped" }]);
+    });
+
     it("mutes an account by character name and deletes its lines", async () => {
       const { accountId, id } = await hero();
       await store.addChatMessage({ channel: "global", accountId, characterId: id, name: "Fighter", race: "orc", text: "spam", at: at(0) });
