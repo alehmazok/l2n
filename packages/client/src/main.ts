@@ -38,13 +38,15 @@ async function route() {
   stopWorld();
   leaveGame();
   drawHeader();
+  const hash = location.hash.replace(/^#/, "") || "/";
+  const sheet = account ? /^\/c\/(\d+)$/.exec(hash) : null;
+  // Full screen and its sideways lock belong to the game: the other screens get the page back.
+  if (!sheet && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
   if (!account) {
     renderAuth(screen, () => void start());
     return;
   }
-  const hash = location.hash.replace(/^#/, "") || "/";
   try {
-    const sheet = /^\/c\/(\d+)$/.exec(hash);
     if (hash === "/new") renderCreate(screen, (id) => (location.hash = `#/c/${id}`));
     else if (sheet) await renderGame(screen, Number(sheet[1]));
     else await renderCharacters(screen);

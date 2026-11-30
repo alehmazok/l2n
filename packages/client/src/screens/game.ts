@@ -44,8 +44,10 @@ export function leaveGame() {
 /**
  * Full screen, then the screen held sideways. Android browsers allow the
  * orientation lock only in full screen and drop it on leaving; iOS has no lock,
- * so there a refusal is expected and the upright layout stays. An installed app
- * is held sideways by the manifest instead. TypeScript's DOM types lack `lock`.
+ * so there a refusal is expected and the upright layout stays. An app installed
+ * on Android is held sideways by the manifest instead; iOS ignores the manifest's
+ * orientation, so an iOS home-screen app stays upright too. Leaving the game
+ * leaves full screen (main.ts). TypeScript's DOM types lack `lock`.
  */
 async function enterFullscreen() {
   await document.documentElement.requestFullscreen();
