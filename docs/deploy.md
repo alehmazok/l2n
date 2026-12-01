@@ -40,7 +40,8 @@ the images and leaves a notice.
 ### On the VPS
 
 Needs Docker Engine 25+ with the Compose plugin, and ports 80 and 443 open
-(443 over UDP too, for HTTP/3).
+(443 over UDP too, for HTTP/3), unless another proxy already serves them
+(see "Domain and HTTPS").
 
 ```sh
 # A user for deploys that may run docker (or use an existing one).
@@ -92,10 +93,43 @@ the environment to approve each deploy.
 - **No domain yet**: `SITE_ADDRESS=:80` and `COOKIE_SECURE=false`. Plain HTTP
   sends passwords unencrypted and browsers will not install the PWA, so use it
   only for testing.
-- **Another reverse proxy already on 80/443**: set `SITE_ADDRESS=:80`, move
-  Caddy to free ports (`HTTP_PORT=8080`, `HTTPS_PORT=8443`) and forward the
-  domain from the existing proxy to `http://127.0.0.1:8080`. That proxy does
-  TLS, so keep `COOKIE_SECURE=true`.
+- **Another reverse proxy already on 80/443** (e.g. nginx in front of other
+  sites): let that proxy do TLS and forward to Caddy on localhost only.
+  In `.env`:
+
+  ```
+  SITE_ADDRESS=:80
+  COOKIE_SECURE=true
+  HTTP_PORT=127.0.0.1:3002
+  HTTPS_PORT=127.0.0.1:3443
+  ```
+
+  The `127.0.0.1:` prefix matters: a bare port is published on every
+  interface, and Docker's rules bypass ufw. Then add a site to the existing
+  proxy, for nginx `/etc/nginx/sites-available/l2n`:
+
+  ```nginx
+  server {
+      listen 80;
+      listen [::]:80;
+      server_name play.example.com;
+
+      location / {
+          proxy_pass http://127.0.0.1:3002;
+          proxy_set_header Host $host;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-Proto $scheme;
+      }
+  }
+  ```
+
+  ```sh
+  sudo ln -s /etc/nginx/sites-available/l2n /etc/nginx/sites-enabled/
+  sudo nginx -t && sudo systemctl reload nginx
+  sudo certbot --nginx -d play.example.com   # adds HTTPS and the redirect
+  ```
+
+  Check which ports are taken with `sudo ss -tulpn | grep LISTEN`.
 
 ## Operating
 
