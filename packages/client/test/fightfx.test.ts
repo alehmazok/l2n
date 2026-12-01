@@ -23,6 +23,28 @@ describe("fight animation plan", () => {
     ]);
   });
 
+  it("puts what an arena echo does on the right side", () => {
+    const { steps } = plan(
+      state(70, 80, [
+        { t: "heal", amount: 10, source: "mend", who: "enemy" },
+        { t: "buff", kind: "shield", source: "arcane_ward", amount: 20, who: "enemy" },
+        { t: "stun", source: "storm_lash", who: "enemy" },
+        { t: "curse", kind: "weaken", source: "withering_curse", who: "enemy" },
+        { t: "dot", name: "blight", amount: 30, who: "player" },
+        { t: "stunned", who: "player" },
+        { t: "time" },
+      ]),
+      0,
+    );
+    expect(steps.map((s) => [s.target, s.kind, s.hp])).toEqual([
+      ["enemy", "heal", 80],
+      ["enemy", "buff", 80],
+      ["player", "stun", 100],
+      ["player", "curse", 100],
+      ["player", "dot", 70],
+    ]);
+  });
+
   it("plays only the entries that are new", () => {
     const log: LogEntry[] = [
       { t: "hit", who: "player", amount: 20, crit: false, source: "attack" },

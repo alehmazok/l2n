@@ -71,6 +71,8 @@ All game endpoints take and return JSON. Errors look like
 | POST | `/api/characters/:id/settings` | `{ autoCharges }`: load charges into fights automatically. |
 | GET | `/api/characters/:id/world` | `?chat=<lastId>&chronicle=<lastId>`. Marks the character present and answers `{ online, chat, chronicle, fallen, now }`: players per node, new chat lines on global and the character's zone, new chronicle entries, fallen markers of the last 30 min. Without cursors: the latest 50 lines and 20 entries. |
 | POST | `/api/characters/:id/chat` | `{ channel: "global" \| "zone", text }`. 403 `level_too_low` (global below level 2) or `muted`, 429 `too_fast`. |
+| GET | `/api/characters/:id/arena` | The Ember Ring: `{ closed, entry, rank, offers, ladder }`. From level 5 it saves the character's echo (build and gear) first. |
+| POST | `/api/characters/:id/arena/challenge` | `{ opponentId }` (an entry id from `offers`): start an arena fight, then play it with `/fight` (`flee` yields; no `auto`). Its `result` has `arena: { rating, change }`. |
 | GET | `/api/meta` | Races, archetypes, skills, zones, map nodes, mobs, items, market stock, inventory limits. |
 
 Game actions answer with `{ character, sheet, items, fight }`. They return 409

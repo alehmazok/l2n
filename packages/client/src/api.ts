@@ -1,5 +1,6 @@
 import type {
   ArchetypeId,
+  ArenaView,
   CharacterSheet,
   CharacterSummary,
   DraughtId,
@@ -126,5 +127,7 @@ export const api = {
     return call<WorldView>("GET", `/api/characters/${id}/world${qs ? `?${qs}` : ""}`);
   },
   chat: (id: number, channel: "global" | "zone", text: string) => call<{ message: ChatMessage }>("POST", `/api/characters/${id}/chat`, { channel, text }),
+  arena: (id: number) => call<ArenaView>("GET", `/api/characters/${id}/arena`),
+  arenaChallenge: (id: number, opponentId: number) => call<GameView>("POST", `/api/characters/${id}/arena/challenge`, { opponentId }),
   settings: (id: number, autoCharges: boolean) => call<GameView>("POST", `/api/characters/${id}/settings`, { autoCharges }),
 };

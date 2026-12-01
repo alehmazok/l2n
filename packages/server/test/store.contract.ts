@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { buildMob, buildPlayer, playerInputFor, resolveRound, startFight, starterItems, type FightState, type NewItem } from "@l2n/shared";
+import { ARENA_BOTS, NO_GEAR, buildMob, buildPlayer, playerInputFor, resolveRound, startFight, starterItems, type FightState, type NewItem } from "@l2n/shared";
 import type { NewCharacter, Store } from "../src/store/index.js";
 
 /** Behaviour every Store must have. Run against MemoryStore and PgStore. */
@@ -311,6 +311,60 @@ export function storeContract(name: string, makeStore: () => Promise<Store>) {
       const fallen = await store.listFallen(at(-1), 10);
       expect(fallen).toEqual([{ id: fallen[0]!.id, nodeId: "old_road", name: "Fighter", race: "orc", mobId: "mire_rat", at: at(2).toISOString() }]);
       expect(await store.listFallen(at(2), 10)).toEqual([]);
+    });
+
+    it("keeps the arena ladder: echoes, sparring echoes and settled fights", async () => {
+      const { accountId, id } = await hero();
+      const other = await store.createAccount("rival@example.com", "h");
+      if (other === "email_taken") throw new Error("unexpected");
+      const rival = await store.createCharacter(char(other.id, "Rival"));
+      if (typeof rival === "string") throw new Error("unexpected");
+      const bots = ARENA_BOTS.slice(0, 2);
+      await store.ensureArenaBots(bots);
+      await store.ensureArenaBots(bots);
+      const botRows = await store.arenaBots();
+      expect(botRows.map((b) => [b.botId, b.rating, b.level, b.characterId])).toEqual(bots.map((b) => [b.id, b.rating, null, null]));
+
+      const snap = (name: string, level: number) => ({ name, race: "orc" as const, archetype: "warrior" as const, profession: null, level, gear: { ...NO_GEAR, weaponPower: 7 } });
+      const mine = await store.withCharacter(accountId, id, async (tx) => {
+        expect(await tx.arenaEntry()).toBeUndefined();
+        const e = await tx.saveArenaSnapshot(snap("Fighter", 9));
+        expect(e).toMatchObject({ characterId: id, botId: null, name: "Fighter", level: 9, rating: 1000, wins: 0, losses: 0 });
+        // Saving again refreshes the echo and keeps the rating.
+        expect(await tx.saveArenaSnapshot(snap("Fighter", 10))).toMatchObject({ id: e.id, level: 10, rating: 1000 });
+        return e;
+      });
+      const theirs = await store.withCharacter(other.id, rival.id, (tx) => tx.saveArenaSnapshot(snap("Rival", 11)));
+      expect(await store.getArenaEntry(theirs!.id)).toMatchObject({ name: "Rival", accountId: other.id, gear: { weaponPower: 7 }, level: 11 });
+      expect(await store.getArenaEntry(botRows[0]!.id)).toMatchObject({ accountId: null, gear: null });
+      expect(await store.getArenaEntry(999_999)).toBeUndefined();
+
+      expect((await store.arenaCandidates(1000, 8, 12, accountId, 5)).map((e) => e.name)).toEqual(["Rival"]);
+      expect(await store.arenaCandidates(1000, 8, 10, accountId, 5)).toEqual([]);
+      expect((await store.arenaCandidates(1000, 8, 12, other.id, 5)).map((e) => e.name)).toEqual(["Fighter"]);
+
+      // A failed action changes nothing.
+      await expect(
+        store.withCharacter(accountId, id, async (tx) => {
+          await tx.settleArena({ opponentId: theirs!.id, won: true, change: 16, opponentChange: -8 });
+          throw new Error("boom");
+        }),
+      ).rejects.toThrow("boom");
+      expect((await store.getArenaEntry(mine!.id))!.rating).toBe(1000);
+
+      const after = await store.withCharacter(accountId, id, (tx) => tx.settleArena({ opponentId: theirs!.id, won: true, change: 16, opponentChange: -8 }));
+      expect(after).toMatchObject({ rating: 1016, wins: 1, losses: 0 });
+      expect(await store.getArenaEntry(theirs!.id)).toMatchObject({ rating: 992, wins: 0, losses: 1 });
+      await store.withCharacter(accountId, id, (tx) => tx.settleArena({ opponentId: botRows[0]!.id, won: false, change: -5000, opponentChange: 3 }));
+      expect(await store.getArenaEntry(mine!.id)).toMatchObject({ rating: 0, wins: 1, losses: 1 });
+      expect(await store.getArenaEntry(botRows[0]!.id)).toMatchObject({ rating: bots[0]!.rating + 3, wins: 1, losses: 0 });
+
+      const ladder = await store.arenaLadder(10);
+      expect(ladder.map((e) => e.rating)).toEqual([...ladder.map((e) => e.rating)].sort((a, b) => b - a));
+      expect(ladder.at(-1)!.name).toBe("Fighter");
+      expect(await store.arenaLadder(1)).toHaveLength(1);
+      expect(await store.arenaRank(0)).toBe(4);
+      expect(await store.arenaRank(99_999)).toBe(1);
     });
   });
 }

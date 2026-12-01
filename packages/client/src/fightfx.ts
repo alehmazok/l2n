@@ -5,7 +5,7 @@
  * the fight scene with the Web Animations API. Planning is pure, so it is
  * tested without a browser; the game stays correct if nothing is played.
  */
-import type { LogEntry, PublicFightState } from "@l2n/shared";
+import { whoOf, type LogEntry, type PublicFightState } from "@l2n/shared";
 
 export type Side = "player" | "enemy";
 export type StepKind = "hit" | "crit" | "miss" | "heal" | "dot" | "buff" | "curse" | "stun" | "mana";
@@ -55,29 +55,32 @@ export function plan(state: PublicFightState, from: number): { steps: Step[]; st
 type Draft = Omit<Step, "hp"> & { delta: number };
 
 function describe(e: LogEntry): Draft | null {
+  // In the arena the foe heals, buffs, stuns and curses too; `whoOf` says which side each entry is about.
+  const side = whoOf(e);
   switch (e.t) {
     case "hit":
       return { target: other(e.who), kind: e.crit ? "crit" : "hit", text: `−${e.amount}`, delta: -e.amount, lunge: true };
     case "miss":
       return { target: other(e.who), kind: "miss", text: "miss", delta: 0, lunge: true };
     case "heal":
-      return { target: "player", kind: "heal", text: `+${e.amount}`, delta: e.amount, lunge: false };
+      return { target: side, kind: "heal", text: `+${e.amount}`, delta: e.amount, lunge: false };
     case "draught":
       return e.item === "healing_draught"
-        ? { target: "player", kind: "heal", text: `+${e.amount}`, delta: e.amount, lunge: false }
-        : { target: "player", kind: "mana", text: `+${e.amount}`, delta: 0, lunge: false };
+        ? { target: side, kind: "heal", text: `+${e.amount}`, delta: e.amount, lunge: false }
+        : { target: side, kind: "mana", text: `+${e.amount}`, delta: 0, lunge: false };
     case "dot":
-      return { target: "enemy", kind: "dot", text: `−${e.amount}`, delta: -e.amount, lunge: false };
+      return { target: side, kind: "dot", text: `−${e.amount}`, delta: -e.amount, lunge: false };
     case "stun":
-      return { target: "enemy", kind: "stun", text: "stunned", delta: 0, lunge: false };
+      return { target: other(side), kind: "stun", text: "stunned", delta: 0, lunge: false };
     case "buff":
-      return { target: "player", kind: "buff", text: e.kind === "shield" ? "ward" : e.kind === "guard" ? "guard" : "attack up", delta: 0, lunge: false };
+      return { target: side, kind: "buff", text: e.kind === "shield" ? "ward" : e.kind === "guard" ? "guard" : "attack up", delta: 0, lunge: false };
     case "curse":
-      return { target: "enemy", kind: "curse", text: "weakened", delta: 0, lunge: false };
-    // A failed escape, a lost turn and a fading effect are told by the log line alone.
+      return { target: other(side), kind: "curse", text: "weakened", delta: 0, lunge: false };
+    // A failed escape, a lost turn, a fading effect and the arena's time limit are told by the log line alone.
     case "flee":
     case "stunned":
     case "fade":
+    case "time":
       return null;
   }
 }

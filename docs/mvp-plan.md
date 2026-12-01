@@ -107,4 +107,4 @@ Left for later: push updates instead of polling, reporting players, chat
 history beyond the latest 50 lines, character portraits (still a letter on
 a tinted tile), icons from a better model.
 
-After the MVP: async arena, then Capacitor builds for the stores.
+After the MVP: async arena (built 2026-12-01, see design.md "PvP: the arena"), then Capacitor builds for the stores.
