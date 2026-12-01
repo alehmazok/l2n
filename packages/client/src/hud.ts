@@ -6,7 +6,7 @@
  */
 
 /** A window over the scene. `place` is the service of the town node the character stands on. */
-export type WindowId = "hero" | "bag" | "quests" | "map" | "place" | "menu";
+export type WindowId = "hero" | "bag" | "quests" | "map" | "arena" | "place" | "menu";
 
 const svg = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
 
@@ -18,6 +18,7 @@ export const DOCK: { id: WindowId; label: string; key?: string; icon: string }[]
   { id: "bag", label: "Bag", key: "b", icon: svg(`<path d="M6 9h12l1.5 11h-15zM9 9V6a3 3 0 0 1 6 0v3"/>`) },
   { id: "quests", label: "Quests", key: "j", icon: svg(`<path d="M7 4h11v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2h10M7 4a2 2 0 0 0-2 2v10M10 9h5M10 12h5"/>`) },
   { id: "map", label: "Map", key: "m", icon: svg(`<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>`) },
+  { id: "arena", label: "Arena", key: "a", icon: svg(`<path d="M4 4l9 9M4 4v3M4 4h3M20 4l-9 9M20 4v3M20 4h-3M7 14l3 3-2 2-3-3zM17 14l-3 3 2 2 3-3z"/>`) },
   { id: "menu", label: "Menu", icon: svg(`<path d="M4 6h16M4 12h16M4 18h16"/>`) },
 ];
 
@@ -48,7 +49,7 @@ export interface KeyPress {
 }
 
 /**
- * Keys of the game screen: C, B, J and M open the windows, 1–9 are the fight
+ * Keys of the game screen: C, B, J, M and A open the windows, 1–9 are the fight
  * actions, Space is the main button, Enter starts a chat line, Escape closes
  * whatever is open. Nothing fires while typing, except Escape.
  */

@@ -273,6 +273,7 @@ body.in-game .offline-banner { position: fixed; left: 0; right: 0; z-index: 9; }
 .plate .effects { justify-content: center; }
 .target.role-elite { border-color: var(--accent); }
 .target.role-boss { border-color: var(--bad); }
+.target.role-arena { border-color: var(--accent); }
 
 /* The minimap and the purse under it. */
 .mini { width: 168px; height: 168px; padding: 0; border-radius: 50%; border: 2px solid var(--accent); overflow: hidden; background: #3a2f22; box-shadow: 0 0 0 4px rgb(13 11 9 / 0.8), 0 4px 14px rgb(0 0 0 / 0.6); }
@@ -300,6 +301,8 @@ body.in-game .offline-banner { position: fixed; left: 0; right: 0; z-index: 9; }
 .fighter .portrait:has(img) img, .fighter .mob-card:has(img) img { height: 100%; width: auto; max-width: none; display: block; object-fit: contain; }
 .fighter .portrait:not(:has(img)), .fighter .mob-card:not(:has(img)) { height: auto; width: clamp(80px, 14vw, 180px); }
 .mob-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+/* An arena echo faces the hero. */
+.fighter-enemy .portrait img { transform: scaleX(-1); }
 .role-elite .mob-card { border-color: var(--accent); }
 .role-boss .mob-card { border-color: var(--bad); box-shadow: 0 0 22px rgb(208 112 90 / 0.55), 0 14px 30px rgb(0 0 0 / 0.75); }
 .dwellers { display: flex; gap: 14px; align-items: flex-end; }
@@ -552,3 +555,17 @@ input:focus, select:focus { border-color: #6e5638; outline: none; box-shadow: 0 
 .lvl { background: var(--deep); border-color: #8a6d42; }
 .bar { border-color: #2a221b; background: var(--deep); }
 .place .pin, .map line { stroke: #0d0b09; border-color: #0d0b09; }
+
+/* The arena window. */
+.arena-standing { font-size: 1.05em; }
+.arena-offers { list-style: none; margin: 0 0 12px; padding: 0; }
+.arena-offers li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.arena-offers .portrait { flex: none; width: 46px; height: 46px; border-radius: 6px; overflow: hidden; }
+.arena-offers .arena-who { flex: 1 1 auto; min-width: 0; }
+.arena-offers button { flex: none; }
+.tag { font-size: 0.75em; padding: 1px 6px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); vertical-align: middle; }
+.arena-ladder { width: 100%; border-collapse: collapse; }
+.arena-ladder th { text-align: left; font-weight: normal; color: var(--muted); border-bottom: 1px solid var(--line); padding: 3px 4px; }
+.arena-ladder td { padding: 3px 4px; border-bottom: 1px solid rgb(255 255 255 / 0.05); vertical-align: top; }
+.arena-ladder td:nth-child(n + 3) { text-align: right; white-space: nowrap; }
+.arena-ladder tr.me td { color: var(--accent); }

@@ -1,5 +1,8 @@
 import {
+  ARENA_START_RATING,
   chronicleKey,
+  type ArenaBot,
+  type ArenaEntry,
   slotOf,
   type CharacterSummary,
   type ChatChannel,
@@ -10,7 +13,7 @@ import {
   type Item,
 } from "@l2n/shared";
 import { freshProgress } from "./types.js";
-import type { Account, CharacterTx, NewCharacter, NewChatMessage, Store, StoredFight } from "./types.js";
+import type { Account, ArenaSettlement, CharacterTx, NewCharacter, NewChatMessage, Store, StoredArenaEntry, StoredFight } from "./types.js";
 
 type CharRow = CharacterSummary & { accountId: number; seenAt?: Date };
 type ChatRow = ChatMessage & { accountId: number };
@@ -29,6 +32,7 @@ export class MemoryStore implements Store {
   private chronicle: ChronicleEntry[] = [];
   private fallen: FallenMarker[] = [];
   private mutes = new Map<number, Date>();
+  private arena: StoredArenaEntry[] = [];
   private nextId = 1;
   /** Per-character queue standing in for Postgres row locks. */
   private locks = new Map<number, Promise<unknown>>();
@@ -125,6 +129,14 @@ export class MemoryStore implements Store {
     let items = this.items.filter((i) => i.characterId === id).map(clone);
     const chronicle: ChronicleEntry[] = [];
     const fallen: FallenMarker[] = [];
+    // Arena changes are queued and applied only if fn succeeds, like everything else here.
+    const arenaOps: ((entries: StoredArenaEntry[]) => void)[] = [];
+    const mine = () => {
+      const work = clone(this.arena);
+      for (const op of arenaOps) op(work);
+      return work;
+    };
+    const ownEntry = () => mine().find((e) => e.characterId === id);
     const findItem = (itemId: number) => {
       const i = items.find((x) => x.id === itemId);
       if (!i) throw new Error(`No item ${itemId}`);
@@ -181,6 +193,33 @@ export class MemoryStore implements Store {
         fallen.push(m);
         return { ...m };
       },
+      arenaEntry: async () => {
+        const e = ownEntry();
+        return e && stripArena(e);
+      },
+      saveArenaSnapshot: async (snap) => {
+        const nextId = ownEntry() ? undefined : this.nextId++;
+        arenaOps.push((entries) => {
+          const fields = { name: snap.name, race: snap.race, archetype: snap.archetype, profession: snap.profession, level: snap.level, gear: clone(snap.gear) };
+          const e = entries.find((x) => x.characterId === id);
+          if (e) Object.assign(e, fields);
+          else entries.push({ id: nextId!, characterId: id, botId: null, accountId, rating: ARENA_START_RATING, wins: 0, losses: 0, ...fields });
+        });
+        return stripArena(ownEntry()!);
+      },
+      settleArena: async (r: ArenaSettlement) => {
+        if (!ownEntry()) throw new Error("No arena entry");
+        arenaOps.push((entries) => {
+          for (const e of entries) {
+            const self = e.characterId === id;
+            if (!self && e.id !== r.opponentId) continue;
+            e.rating = Math.max(0, e.rating + (self ? r.change : r.opponentChange));
+            if (self === r.won) e.wins += 1;
+            else e.losses += 1;
+          }
+        });
+        return stripArena(ownEntry()!);
+      },
     };
     const result = await fn(tx);
     Object.assign(row, draft);
@@ -189,6 +228,7 @@ export class MemoryStore implements Store {
     this.fights.push(...created);
     this.chronicle.push(...chronicle);
     this.fallen.push(...fallen);
+    if (arenaOps.length) this.arena = mine();
     return result;
   }
 
@@ -248,7 +288,42 @@ export class MemoryStore implements Store {
       .slice(0, limit)
       .map((m) => ({ ...m }));
   }
+
+  async ensureArenaBots(bots: ArenaBot[]) {
+    for (const b of bots) {
+      if (this.arena.some((e) => e.botId === b.id)) continue;
+      this.arena.push({ id: this.nextId++, characterId: null, botId: b.id, accountId: null, name: b.name, race: b.race, archetype: b.archetype, profession: null, level: null, gear: null, rating: b.rating, wins: 0, losses: 0 });
+    }
+  }
+
+  async getArenaEntry(id: number) {
+    const e = this.arena.find((x) => x.id === id);
+    return e && clone(e);
+  }
+
+  async arenaCandidates(rating: number, minLevel: number, maxLevel: number, excludeAccountId: number, limit: number) {
+    return this.arena
+      .filter((e) => e.characterId !== null && e.level !== null && e.level >= minLevel && e.level <= maxLevel && e.accountId !== excludeAccountId)
+      .sort((a, b) => Math.abs(a.rating - rating) - Math.abs(b.rating - rating) || a.id - b.id)
+      .slice(0, limit)
+      .map(stripArena);
+  }
+
+  async arenaBots() {
+    return this.arena.filter((e) => e.botId !== null).map(stripArena);
+  }
+
+  async arenaLadder(limit: number) {
+    return [...this.arena].sort(byRating).slice(0, limit).map(stripArena);
+  }
+
+  async arenaRank(rating: number) {
+    return 1 + this.arena.filter((e) => e.rating > rating).length;
+  }
 }
+
+const byRating = (a: ArenaEntry, b: ArenaEntry) => b.rating - a.rating || a.id - b.id;
+const stripArena = ({ accountId: _, gear: __, ...e }: StoredArenaEntry): ArenaEntry => clone(e);
 
 const stripChat = ({ accountId: _, ...m }: ChatRow): ChatMessage => ({ ...m });
 

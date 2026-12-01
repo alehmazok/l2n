@@ -1,6 +1,6 @@
 # Lost to Nostalgia — Game Design Document
 
-Status: draft v0.7 (2026-11-25). Short name: **L2N**.
+Status: draft v0.8 (2026-12-01). Short name: **L2N**.
 
 This document is the source of truth for game rules and numbers. Game data in
 `packages/shared/src` is derived from it; when one changes, the other changes in
@@ -593,14 +593,88 @@ websockets yet.
   did it, seen by everyone for 30 minutes ("Yrsa fell here to a Thicket
   Wolf"); roads show a ✝ for places where someone fell.
 
-## 12. PvP (after MVP)
+## 12. PvP: the arena
 
-Deferred, but the data model should not block it:
+### The Ember Ring (async arena)
 
-- **Step two: async arena.** You fight another player's saved character,
-  controlled by the auto-battle policy.
-- Later: real-time duels and open-world PvP with a **karma** system that
-  punishes killing players who do not fight back.
+Built after the MVP. In Brackwell (the **Ember Ring** button on the square,
+or the Arena window from anywhere in town) a character from **level 5**
+fights the **echo** of another character: that character's build as it was
+when its owner last opened the ring. The server plays the echo with the
+auto-battle policy, using every skill it knows; the challenger plays
+round by round as in any fight. Rules live in `packages/shared/src/arena.ts`.
+
+- **Echoes.** Opening the ring (or challenging) saves the character's echo:
+  race, archetype, profession, level and worn gear. Rating stays with the
+  character. A character below level 5 is not saved.
+- **Fair start.** Both sides start with full HP and Mana, no charges and no
+  draughts, whatever the challenger walked in with. The **ring's ward**
+  multiplies max HP: ×3 for warriors, ×4 for mages. Heals and wards stay a
+  share of the HP before the ward. Without it a duel lasted two or three
+  blows and went to whoever struck first; mages get more because warriors
+  outlast them in long fights.
+- **Turns.** The challenger acts first each round, then the echo. Stuns,
+  damage over time, curses and buffs work both ways with the usual rules; a
+  stunned challenger loses the action they chose. A bout ends at **30
+  rounds**: the side with the larger share of its HP left wins, and a tie
+  goes to the echo.
+- **Yield** replaces Flee: it always works and counts as a loss. Auto-battle
+  is off in the ring.
+- **Nothing but standing is at stake**: no XP, loot, death penalty, fallen
+  marker or quest progress, and the character's HP and Mana are as before.
+- **Rating** (Elo, start 1000, never below 0): the challenger moves by
+  `round(32 · (result − expected))` with `expected = 1 / (1 + 10^((Rd − Rc)/400))`;
+  the defender moves half as much the other way, so an offline player is
+  not ground down by many challengers. The ladder shows the top 20 by rating.
+- **Matchmaking.** The ring offers **3** opponents: the players' echoes
+  within **2 levels** of yours, from other accounts, nearest your rating,
+  topped up with sparring echoes nearest your rating. Your own characters'
+  echoes are never offered or accepted.
+
+### Sparring echoes (bots)
+
+So the ring is never empty, it conjures 24 **sparring echoes** with our own
+names (Pell, Mirren, Grusk … Ysolde), every race and both archetypes, rated
+760–1460 at the start. They are rule-based: the same auto-battle policy as
+players' echoes, plus two knobs set by their current rating:
+
+| Rating | Gear | Blunder chance |
+| --- | --- | --- |
+| below 900 | full set two item levels below yours, Common | up to 35% |
+| 900–1099 | one item level below, Common | `(1250 − rating) / 1000` |
+| 1100–1149 | your level, Common | 10–15% |
+| 1150–1299 | your level, Uncommon | 0–10% |
+| 1300 and up | your level, Rare (warriors +HP, mages +crit) | none |
+
+A **blunder** is a plain attack instead of the best skill. A sparring echo
+takes the challenger's level (and its profession at level 20), sits on the
+ladder like a player and its rating moves the same way.
+
+Checked by `packages/shared/test/arena.test.ts` with reference gear on both
+sides, every race × archetype (× profession at 20) against every other at
+levels 5, 10, 15 and 20: the side that acts first wins 40–60%, bouts last
+6–24 rounds on average, and each archetype wins 25–75% overall (currently
+mages ~31% at level 5, ~50% at 10 and 15, ~60% at 20). Players at the
+bottom of the ladder beat its sparring echoes more than 70% of the time,
+and those at the top less than 45%. **Known imbalance:** races with more HP
+are strong in the ring (Orc warriors win about 75–90% of their bouts,
+Dawn Elf warriors 15–50%, by level); a pass on races in the ring is a
+candidate for later.
+
+### AI-driven echoes (evaluated, not built)
+
+An LLM could pick the echo's moves instead of the rule-based policy. It is
+not used: the fight engine is small enough that the policy already plays
+close to well, a model call per round would add 1–3 seconds to every turn,
+the server would need an API key and a paid account, and fights would no
+longer be reproducible from a seed. A model would fit better for flavour
+(an echo's taunts or a bout summary) than for deciding moves.
+
+### Later
+
+Real-time duels and open-world PvP with a **karma** system that punishes
+killing players who do not fight back. Arena rewards (a currency, seasonal
+titles) and daily limits once there is something to win.
 
 ## 13. Out of scope for the MVP
 

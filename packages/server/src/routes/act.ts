@@ -73,6 +73,9 @@ export function makeAct(store: Store) {
           deleteItem: (id) => tx.deleteItem(id),
           addChronicle: (e, at) => tx.addChronicle(e, at),
           addFallen: (n, m, at) => tx.addFallen(n, m, at),
+          arenaEntry: () => tx.arenaEntry(),
+          saveArenaSnapshot: (s) => tx.saveArenaSnapshot(s),
+          settleArena: (r) => tx.settleArena(r),
         };
         const result = await fn(tracked);
         const extra =

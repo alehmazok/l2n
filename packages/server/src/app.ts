@@ -2,6 +2,7 @@ import cookie from "@fastify/cookie";
 import Fastify from "fastify";
 import { randomInt } from "node:crypto";
 import { ARCHETYPES, BAG_SLOTS, ITEMS, MOBS, NODES, PROFESSIONS, QUEST_LIST, RACES, RECIPES, SHOP_STOCK, SKILLS, SMITHY_STOCK, WAREHOUSE_FEE, WAREHOUSE_SLOTS, ZONES } from "@l2n/shared";
+import { arenaRoutes } from "./routes/arena.js";
 import { authRoutes, sessionHook } from "./routes/auth.js";
 import { characterRoutes } from "./routes/characters.js";
 import { craftingRoutes } from "./routes/crafting.js";
@@ -49,6 +50,7 @@ export function buildApp(opts: AppOptions = {}) {
   app.register(craftingRoutes, { store, random, now });
   app.register(questRoutes, { store, now });
   app.register(worldRoutes, { store, now });
+  app.register(arenaRoutes, { store, random });
 
   /** Static game data: races, archetypes and professions, skills, the world map, items, recipes, quests and what the market and smithy sell. */
   app.get("/api/meta", async () => ({

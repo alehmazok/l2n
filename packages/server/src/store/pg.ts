@@ -1,5 +1,9 @@
 import {
   chronicleKey,
+  type ArenaBot,
+  type ArenaEntry,
+  type ArenaSnapshot,
+  type GearStats,
   slotOf,
   type CharacterSummary,
   type ChatChannel,
@@ -15,7 +19,7 @@ import {
 } from "@l2n/shared";
 import type pg from "pg";
 import { freshProgress } from "./types.js";
-import type { Account, CharacterPatch, CharacterTx, ItemPatch, NewCharacter, NewChatMessage, Store, StoredFight } from "./types.js";
+import type { Account, ArenaSettlement, CharacterPatch, CharacterTx, ItemPatch, NewCharacter, NewChatMessage, Store, StoredArenaEntry, StoredFight } from "./types.js";
 
 const UNIQUE_VIOLATION = "23505";
 
@@ -55,6 +59,38 @@ const toCharacter = (r: CharacterRow): CharacterSummary => ({
   recipes: r.recipes,
   quests: r.quests,
   createdAt: r.created_at.toISOString(),
+});
+
+const ARENA_COLUMNS = "id, character_id, bot_id, name, race, archetype, profession, level, rating, wins, losses";
+/** With the owner and the gear, for building an echo. */
+const ARENA_FULL_COLUMNS = `${ARENA_COLUMNS.replace(/(\w+)/g, "e.$1")}, e.gear, c.account_id`;
+
+interface ArenaRow {
+  id: string;
+  character_id: string | null;
+  bot_id: string | null;
+  name: string;
+  race: ArenaEntry["race"];
+  archetype: ArenaEntry["archetype"];
+  profession: ArenaEntry["profession"];
+  level: number | null;
+  rating: number;
+  wins: number;
+  losses: number;
+}
+
+const toArena = (r: ArenaRow): ArenaEntry => ({
+  id: Number(r.id),
+  characterId: r.character_id === null ? null : Number(r.character_id),
+  botId: r.bot_id,
+  name: r.name,
+  race: r.race,
+  archetype: r.archetype,
+  profession: r.profession,
+  level: r.level,
+  rating: r.rating,
+  wins: r.wins,
+  losses: r.losses,
 });
 
 interface FightRow {
@@ -382,6 +418,34 @@ export class PgStore implements Store {
           );
           return toFallen(rows[0]!);
         },
+        arenaEntry: async () => {
+          const { rows } = await client.query<ArenaRow>(`SELECT ${ARENA_COLUMNS} FROM arena_entries WHERE character_id = $1`, [id]);
+          return rows[0] && toArena(rows[0]);
+        },
+        saveArenaSnapshot: async (snap: ArenaSnapshot) => {
+          const { rows } = await client.query<ArenaRow>(
+            `INSERT INTO arena_entries (character_id, name, race, archetype, profession, level, gear)
+             VALUES ($1, $2, $3, $4, $5, $6, $7)
+             ON CONFLICT (character_id) DO UPDATE SET name = $2, race = $3, archetype = $4, profession = $5, level = $6, gear = $7, updated_at = now()
+             RETURNING ${ARENA_COLUMNS}`,
+            [id, snap.name, snap.race, snap.archetype, snap.profession, snap.level, JSON.stringify(snap.gear)],
+          );
+          return toArena(rows[0]!);
+        },
+        settleArena: async (r: ArenaSettlement) => {
+          // The opponent is not locked: its row is changed by increments, which cannot lose a concurrent update.
+          await client.query(
+            `UPDATE arena_entries SET rating = GREATEST(0, rating + $2), wins = wins + $3, losses = losses + $4, updated_at = now() WHERE id = $1`,
+            [r.opponentId, r.opponentChange, r.won ? 0 : 1, r.won ? 1 : 0],
+          );
+          const { rows } = await client.query<ArenaRow>(
+            `UPDATE arena_entries SET rating = GREATEST(0, rating + $2), wins = wins + $3, losses = losses + $4, updated_at = now()
+             WHERE character_id = $1 RETURNING ${ARENA_COLUMNS}`,
+            [id, r.change, r.won ? 1 : 0, r.won ? 0 : 1],
+          );
+          if (!rows[0]) throw new Error("No arena entry");
+          return toArena(rows[0]);
+        },
       };
       const result = await fn(tx);
       await client.query("COMMIT");
@@ -470,5 +534,46 @@ export class PgStore implements Store {
       [since, limit],
     );
     return rows.map(toFallen);
+  }
+
+  async ensureArenaBots(bots: ArenaBot[]) {
+    for (const b of bots)
+      await this.pool.query(
+        `INSERT INTO arena_entries (bot_id, name, race, archetype, rating) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (bot_id) DO NOTHING`,
+        [b.id, b.name, b.race, b.archetype, b.rating],
+      );
+  }
+
+  async getArenaEntry(id: number): Promise<StoredArenaEntry | undefined> {
+    const { rows } = await this.pool.query<ArenaRow & { gear: GearStats | null; account_id: string | null }>(
+      `SELECT ${ARENA_FULL_COLUMNS} FROM arena_entries e LEFT JOIN characters c ON c.id = e.character_id WHERE e.id = $1`,
+      [id],
+    );
+    const r = rows[0];
+    return r && { ...toArena(r), gear: r.gear, accountId: r.account_id === null ? null : Number(r.account_id) };
+  }
+
+  async arenaCandidates(rating: number, minLevel: number, maxLevel: number, excludeAccountId: number, limit: number) {
+    const { rows } = await this.pool.query<ArenaRow>(
+      `SELECT ${ARENA_COLUMNS.replace(/(\w+)/g, "e.$1")} FROM arena_entries e JOIN characters c ON c.id = e.character_id
+       WHERE e.level BETWEEN $2 AND $3 AND c.account_id <> $4 ORDER BY abs(e.rating - $1), e.id LIMIT $5`,
+      [rating, minLevel, maxLevel, excludeAccountId, limit],
+    );
+    return rows.map(toArena);
+  }
+
+  async arenaBots() {
+    const { rows } = await this.pool.query<ArenaRow>(`SELECT ${ARENA_COLUMNS} FROM arena_entries WHERE bot_id IS NOT NULL ORDER BY id`);
+    return rows.map(toArena);
+  }
+
+  async arenaLadder(limit: number) {
+    const { rows } = await this.pool.query<ArenaRow>(`SELECT ${ARENA_COLUMNS} FROM arena_entries ORDER BY rating DESC, id LIMIT $1`, [limit]);
+    return rows.map(toArena);
+  }
+
+  async arenaRank(rating: number) {
+    const { rows } = await this.pool.query<{ n: string }>("SELECT count(*) AS n FROM arena_entries WHERE rating > $1", [rating]);
+    return 1 + Number(rows[0]!.n);
   }
 }

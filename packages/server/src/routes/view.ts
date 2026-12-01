@@ -8,7 +8,7 @@ export function fightView(f: StoredFight) {
     mobId: f.mobId,
     nodeId: f.nodeId,
     state: publicFight(f.state),
-    canAuto: canAutoBattle(f.state.player.level, f.state.enemy.level),
+    canAuto: !f.state.arena && canAutoBattle(f.state.player.level, f.state.enemy.level),
   };
 }
 

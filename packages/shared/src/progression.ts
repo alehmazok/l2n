@@ -155,6 +155,8 @@ export interface FightResult {
   loot?: { silver: number; items: NewItem[]; lost: NewItem[] };
   /** Quests the fight moved forward (or, after a loss, set back). */
   quests?: string[];
+  /** Arena fights: the rating after the fight and how much it moved. "fled" means the player yielded. */
+  arena?: { rating: number; change: number };
 }
 
 export interface CharacterPatch {

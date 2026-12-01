@@ -1,4 +1,4 @@
-import type { ArchetypeId, CharacterSummary, ChatChannel, ChatMessage, ChronicleEntry, ChronicleEvent, FallenMarker, FightState, Item, ItemLocation, NewItem, RaceId } from "@l2n/shared";
+import type { ArenaBot, ArenaEntry, ArenaSnapshot, GearStats, ArchetypeId, CharacterSummary, ChatChannel, ChatMessage, ChronicleEntry, ChronicleEvent, FallenMarker, FightState, Item, ItemLocation, NewItem, RaceId } from "@l2n/shared";
 import { START_NODE } from "@l2n/shared";
 
 export interface Account {
@@ -66,6 +66,28 @@ export interface CharacterTx {
   addChronicle(event: ChronicleEvent, at: Date): Promise<ChronicleEntry>;
   /** Leave a fallen marker for this character on a node. */
   addFallen(nodeId: string, mobId: string, at: Date): Promise<FallenMarker>;
+  /** This character's arena entry, if it has entered the ring. */
+  arenaEntry(): Promise<ArenaEntry | undefined>;
+  /** Create or refresh this character's echo; a new entry starts at ARENA_START_RATING. */
+  saveArenaSnapshot(s: ArenaSnapshot): Promise<ArenaEntry>;
+  /** Record a finished arena fight on both entries. Needs the character's entry to exist. */
+  settleArena(r: ArenaSettlement): Promise<ArenaEntry>;
+}
+
+/** An arena entry with what the server needs to build its echo. */
+export interface StoredArenaEntry extends ArenaEntry {
+  /** Owner of the character; null for a sparring echo. */
+  accountId: number | null;
+  /** Worn gear when the echo was saved; null for a sparring echo. */
+  gear: GearStats | null;
+}
+
+/** How a finished arena fight moves both entries. Ratings never drop below 0. */
+export interface ArenaSettlement {
+  opponentId: number;
+  won: boolean;
+  change: number;
+  opponentChange: number;
 }
 
 export interface NewChatMessage {
@@ -138,6 +160,21 @@ export interface Store {
   listChronicle(afterId: number | undefined, limit: number): Promise<ChronicleEntry[]>;
   /** Fallen markers left since `since`, newest first, at most `limit`. */
   listFallen(since: Date, limit: number): Promise<FallenMarker[]>;
+
+  /** Add the sparring echoes that have no entry yet, at their starting rating. Existing ones are left as they are. */
+  ensureArenaBots(bots: ArenaBot[]): Promise<void>;
+  getArenaEntry(id: number): Promise<StoredArenaEntry | undefined>;
+  /**
+   * Characters' entries between these levels (inclusive) that belong to other
+   * accounts, nearest `rating` first, at most `limit`.
+   */
+  arenaCandidates(rating: number, minLevel: number, maxLevel: number, excludeAccountId: number, limit: number): Promise<ArenaEntry[]>;
+  /** Every sparring echo's entry. */
+  arenaBots(): Promise<ArenaEntry[]>;
+  /** The ladder: highest rating first (oldest entry first on a tie), at most `limit`. */
+  arenaLadder(limit: number): Promise<ArenaEntry[]>;
+  /** Place on the ladder for an entry: 1 + entries rated higher. */
+  arenaRank(rating: number): Promise<number>;
 }
 
 /** Progress of a brand-new character. */

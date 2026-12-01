@@ -4,6 +4,7 @@
  * consistent character, fight and inventory and commits atomically.
  */
 import {
+  ARENA_MOB_ID,
   MOBS,
   NODES,
   autoResolve,
@@ -30,6 +31,7 @@ import {
 import type { FastifyInstance } from "fastify";
 import type { CharacterTx, Store } from "../store/index.js";
 import { GameError, idParam, makeAct, notFighting } from "./act.js";
+import { settleArenaFight } from "./arena.js";
 import { requireAccount } from "./auth.js";
 import { Inventory } from "./inventory.js";
 import { questEvent } from "./quests.js";
@@ -137,6 +139,7 @@ export async function gameRoutes(app: FastifyInstance, opts: { store: Store; ran
         const a = req.body.action;
         let state;
         if (a.type === "auto") {
+          if (fight.state.arena) throw new GameError(400, "auto_not_allowed", "Auto-battle is not allowed in the arena.");
           if (!canAutoBattle(fight.state.player.level, fight.state.enemy.level))
             throw new GameError(400, "auto_not_allowed", "Auto-battle works only on mobs 4 or more levels below you.");
           state = autoResolve(fight.state);
@@ -154,6 +157,8 @@ export async function gameRoutes(app: FastifyInstance, opts: { store: Store; ran
         }
         await tx.saveFight(state);
         if (state.outcome === "ongoing") return;
+        // The arena costs and gives nothing but rating: no belt, XP, loot, quests or death.
+        if (fight.mobId === ARENA_MOB_ID && state.arena) return settleArenaFight(tx, state);
 
         const inv = new Inventory(tx);
         await inv.unpackBelt(state.player);

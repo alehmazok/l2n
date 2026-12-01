@@ -15,6 +15,8 @@ import {
   manaRegen,
   nodeLevels,
   skillById,
+  whoOf,
+  type ArenaView,
   type Effect,
   type FightResult,
   type LogEntry,
@@ -31,6 +33,7 @@ import { DOCK, GLYPHS, HERO_KEY, hotkey, type WindowId } from "../hud.js";
 import { skillIcon } from "../icons.js";
 import { bagHtml, itemIcon, marketHtml, smithyHtml, warehouseHtml } from "./items.js";
 import { boardHtml, journalHtml, questResultHtml, readyQuests, trackerHtml } from "./quests.js";
+import { arenaHtml, buildName } from "./arena.js";
 import { startWorld } from "./world.js";
 
 let leave: (() => void) | null = null;
@@ -101,8 +104,10 @@ export async function renderGame(screen: HTMLElement, id: number) {
   let open: WindowId | null = !view.fight && serviceAt(view.character.location) ? "place" : null;
   /** The item whose card the bag window shows. */
   let picked: number | null = null;
+  /** The arena window's contents, loaded each time it opens; null while loading. */
+  let arena: ArenaView | null = null;
 
-  const ACTIONS = "[data-go], [data-act], [data-item], [data-quest], #hunt, #challenge, #rest";
+  const ACTIONS = "[data-go], [data-act], [data-item], [data-quest], [data-arena], #hunt, #challenge, #rest";
 
   const run = async (fn: () => Promise<GameView>) => {
     if (busy) return;
@@ -129,11 +134,24 @@ export async function renderGame(screen: HTMLElement, id: number) {
 
   /** Opens a window, or closes it if it is the one already open. */
   const toggle = (w: WindowId | null) => {
-    // A fight leaves no hands free for the bag or the road.
-    if (view.fight && (w === "bag" || w === "map" || w === "place")) return;
+    // A fight leaves no hands free for the bag, the road or another challenge.
+    if (view.fight && (w === "bag" || w === "map" || w === "place" || w === "arena")) return;
     if (w === "place" && !serviceAt(view.character.location)) return;
     open = open === w ? null : w;
+    if (open === "arena") void loadArena();
     draw();
+  };
+
+  /** Fetch the ring's offers and ladder; opening the window also refreshes the character's echo on the server. */
+  const loadArena = async () => {
+    arena = null;
+    try {
+      arena = await api.arena(id);
+      error = "";
+    } catch (err) {
+      error = err instanceof Error ? err.message : String(err);
+    }
+    if (open === "arena") draw();
   };
 
   const windowHtml = (notices: string) => {
@@ -156,6 +174,9 @@ export async function renderGame(screen: HTMLElement, id: number) {
     } else if (open === "quests") {
       title = service === "quests" ? "Notice Board" : "Quests";
       body = service === "quests" ? boardHtml(c, view.items) : journalHtml(c, view.items);
+    } else if (open === "arena") {
+      title = "The Ember Ring";
+      body = arenaHtml(arena, c.level);
     } else if (open === "map") {
       title = "Hollowreach";
       body = `${mapHtml(c.location)}<p class="muted small">Tap a lit place to travel there.</p>`;
@@ -187,7 +208,8 @@ export async function renderGame(screen: HTMLElement, id: number) {
     if (open === "place" && !serviceAt(c.location)) open = null;
     if (!view.items.some((i) => i.id === picked && i.location !== "warehouse")) picked = null;
 
-    const p = fight?.state.player;
+    // The hero's bars follow the fight; after an arena bout they keep its numbers (the ring's HP) until the player moves on.
+    const p = fight?.state.player ?? (last?.fight.state.arena ? last.fight.state.player : undefined);
     const res = sheet.resource.kind === "mana" ? "Mana" : "Focus";
     const notices = `${error ? `<p class="bad notice" role="alert">${esc(error)}</p>` : ""}${crafted && !fight ? craftHtml(crafted) : ""}${quested && !fight ? questResultHtml(quested) : ""}`;
     const ready = readyQuests(c, view.items);
@@ -209,7 +231,7 @@ export async function renderGame(screen: HTMLElement, id: number) {
         <button class="unit-open" data-open="hero" title="${esc(c.name)} (${HERO_KEY.toUpperCase()})" aria-label="${esc(c.name)}: hero window"></button>
         <div class="face">${portrait(c.race, c.archetype, c.name)}<span class="lvl" title="Level ${c.level}">${c.level}</span></div>
         <div class="who"><h2>${esc(c.name)}</h2>
-          ${bar("HP", p ? p.hp : c.hp, sheet.maxHp, "hp", shown ? "player" : undefined)}
+          ${bar("HP", p ? p.hp : c.hp, p ? p.maxHp : sheet.maxHp, "hp", shown ? "player" : undefined)}
           ${bar(res, p ? p.resource : sheet.resource.kind === "mana" ? c.resource : 0, p ? p.maxResource : sheet.resource.max, sheet.resource.kind)}
           ${sheet.xpToNext === null ? bar("XP", 1, 1, "xp") : bar("XP", c.xp, sheet.xpToNext, "xp")}
           ${p ? effectsHtml(p.effects) : ""}
@@ -225,7 +247,7 @@ export async function renderGame(screen: HTMLElement, id: number) {
       ${fight ? `<p class="hud round">Round ${fight.state.round}${fightNote(fight)}</p>` : ""}
       <div class="hud frame actions">${fight ? fightActions(view) : last ? afterActions(view, last.fight) : placeActions(view)}</div>
       <nav class="hud frame dock">${DOCK.map((d) => {
-        const off = fight && (d.id === "bag" || d.id === "map");
+        const off = fight && (d.id === "bag" || d.id === "map" || d.id === "arena");
         return `<button class="${open === d.id || (d.id === "quests" && open === "place" && node?.service === "quests") ? "on" : ""}" data-open="${d.id}" title="${d.label}${d.key ? ` (${d.key.toUpperCase()})` : ""}" ${off ? "disabled" : ""}>${d.icon}<span>${d.label}</span>${d.id === "quests" && ready ? `<span class="badge">${ready}</span>` : ""}</button>`;
       }).join("")}</nav>
       ${windowHtml(notices)}`;
@@ -286,6 +308,9 @@ export async function renderGame(screen: HTMLElement, id: number) {
       const on = (e.target as HTMLInputElement).checked;
       void run(() => api.settings(id, on));
     });
+    root.querySelectorAll<HTMLButtonElement>("button[data-arena]").forEach((b) =>
+      b.addEventListener("click", () => run(() => api.arenaChallenge(id, Number(b.dataset.arena)))),
+    );
     root.querySelector("#hunt")?.addEventListener("click", () => run(() => api.hunt(id)));
     root.querySelector("#challenge")?.addEventListener("click", () => run(() => api.challenge(id)));
     root.querySelector("#rest")?.addEventListener("click", () => run(() => api.rest(id)));
@@ -388,6 +413,14 @@ function plateHtml(view: GameView) {
 /** The same plate in a fight: the foe, its health and what ails it. */
 function targetHtml(f: FightView) {
   const e = f.state.enemy;
+  const foe = f.state.arena;
+  if (foe)
+    return `<section class="hud frame plate target role-arena">
+      <p class="over">Level ${e.level} ${esc(buildName(foe))} · rating ${foe.rating}${foe.bot ? " · sparring echo" : ""}</p>
+      <h2>${esc(e.name)}</h2>
+      ${bar("HP", e.hp, e.maxHp, "enemy", "enemy")}
+      ${effectsHtml(e.effects)}
+    </section>`;
   const mob = MOBS[f.mobId];
   return `<section class="hud frame plate target role-${mob?.role ?? "normal"}" ${mob ? `title="${esc(mob.description)}"` : ""}>
       <p class="over">Level ${e.level}${mob && mob.role !== "normal" ? ` · ${mob.role}` : ""}</p>
@@ -406,11 +439,15 @@ function sceneHtml(f: FightView, view: GameView, outcome?: FightResult["outcome"
   const c = view.character;
   const mob = MOBS[f.mobId];
   const art = mobArt(f.mobId);
-  // Build-time URLs from Vite, never user input, so they need no escaping.
+  const foe = f.state.arena;
+  // Build-time URLs from Vite, never user input, so they need no escaping. An arena echo is drawn as a portrait.
+  const enemy = foe
+    ? portrait(foe.race, foe.archetype, f.state.enemy.name)
+    : `<span class="mob-card">${art ? `<img src="${art}" alt="" decoding="async" />` : esc(f.state.enemy.name.charAt(0))}</span>`;
   return `
-    <div class="scene scene-fight role-${mob?.role ?? "normal"}${outcome ? ` scene-${outcome}` : ""}" aria-hidden="true">
+    <div class="scene scene-fight role-${foe ? "arena" : (mob?.role ?? "normal")}${outcome ? ` scene-${outcome}` : ""}" aria-hidden="true">
       <div class="fighter fighter-player">${portrait(c.race, c.archetype, c.name)}</div>
-      <div class="fighter fighter-enemy"><span class="mob-card">${art ? `<img src="${art}" alt="" decoding="async" />` : esc(f.state.enemy.name.charAt(0))}</span></div>
+      <div class="fighter fighter-enemy">${enemy}</div>
     </div>`;
 }
 
@@ -465,6 +502,7 @@ function placeActions(view: GameView) {
     ${node.kind === "hunt" ? `<button id="hunt" class="big primary">Hunt</button>` : ""}
     ${boss ? `<button id="challenge" class="big danger${node.kind === "hunt" ? "" : " primary"}" title="${esc(boss.description)}">Challenge ${esc(boss.name)}</button>` : ""}
     ${service ? `<button class="big primary" data-open="place">${esc(node.name)}</button>` : ""}
+    ${node.id === "brackwell_square" ? `<button class="big quiet" data-open="arena" title="The arena: fight other wayfarers' echoes">Ember Ring</button>` : ""}
     ${node.kind === "town" && !full ? `<button id="rest" class="big${service ? " quiet" : " primary"}">Rest</button>` : ""}
     ${roads}
     ${node.kind === "hunt" ? `<button class="big quiet" data-open="map">Travel</button>` : ""}`;
@@ -473,6 +511,7 @@ function placeActions(view: GameView) {
 /** The action bar once a fight is over: on with the hunt, or a look around. */
 function afterActions(view: GameView, f: FightView) {
   const c = view.character;
+  if (f.state.arena) return `<button class="big primary" data-open="arena">Back to the ring</button><button id="continue" class="big quiet">Continue</button>`;
   const again = c.location === f.nodeId && NODES[c.location]?.kind === "hunt";
   return `${again ? `<button id="hunt" class="big primary">Hunt again</button>` : ""}<button id="continue" class="big${again ? " quiet" : " primary"}">Continue</button>`;
 }
@@ -518,7 +557,7 @@ function fightActions(view: GameView) {
     ${skills}
     ${draughts ? `<span class="sep"></span>${draughts}` : ""}
     <span class="sep"></span>
-    ${slot(`data-act="flee"`, GLYPHS.flee, "Flee", { cls: "slot-plain" })}
+    ${f.state.arena ? slot(`data-act="flee"`, GLYPHS.flee, "Yield", { cls: "slot-plain", title: "Yield: give up the bout (counts as a loss)" }) : slot(`data-act="flee"`, GLYPHS.flee, "Flee", { cls: "slot-plain" })}
     ${f.canAuto ? slot(`data-act="auto"`, GLYPHS.auto, "Auto", { cls: "slot-plain", title: "Auto-battle: resolve the whole fight at once" }) : ""}`;
 }
 
@@ -534,6 +573,15 @@ function fightNote(f: FightView) {
 function resultHtml(r: FightResult, f: FightView) {
   const s = f.state;
   const lines: string[] = [];
+  if (r.arena) {
+    const change = r.arena.change >= 0 ? `<b class="good">+${r.arena.change}</b>` : `<b class="bad">−${-r.arena.change}</b>`;
+    lines.push(
+      r.outcome === "won" ? `You best ${esc(s.enemy.name)}'s echo.` : r.outcome === "fled" ? `You yield to ${esc(s.enemy.name)}'s echo.` : `${esc(s.enemy.name)}'s echo bests you.`,
+      `Rating ${r.arena.rating} (${change}). The ring's ward lifts: you leave as you came in.`,
+    );
+    const title = r.outcome === "won" ? "Victory" : "Defeat";
+    return `<section class="hud frame banner result banner-${r.outcome === "won" ? "won" : "lost"}" role="status"><h2>${title}</h2>${lines.map((l) => `<p>${l}</p>`).join("")}</section>`;
+  }
   if (r.outcome === "won") lines.push(`${esc(s.enemy.name)} is defeated. +${r.xpGained} XP.`);
   if (r.outcome === "fled") lines.push(`You got away from ${esc(s.enemy.name)}.`);
   if (r.outcome === "lost") lines.push(`You have fallen to ${esc(s.enemy.name)}.${r.xpLost ? ` You lose ${r.xpLost} XP.` : ""} You wake up in Brackwell Square, bruised.`);
@@ -588,43 +636,55 @@ function craftHtml(r: CraftResult) {
 
 const skillName = (id: string) => (id === "attack" ? "attack" : (skillById(id)?.name ?? id));
 
+const DOT_NAMES = { bleed: "bleeding", burn: "the burn", blight: "the blight" } as const;
+
+/** One line of the fight log. In the arena the foe uses skills too, so most lines can be about either side. */
 function describe(e: LogEntry, s: PublicFightState): string {
-  const enemy = esc(s.enemy.name);
+  const foe = esc(s.enemy.name);
+  const mine = whoOf(e) === "player";
+  const theirs = (source: string) => (source === "attack" ? foe : `${foe}'s ${esc(skillName(source))}`);
   switch (e.t) {
     case "hit": {
+      const crit = e.crit ? " (critical!)" : "";
       if (e.who === "enemy") {
         const absorbed = e.absorbed ? ` (${e.absorbed} absorbed by your ward)` : "";
-        return `${enemy} hits you for <b class="bad">${e.amount}</b>${e.crit ? " (critical!)" : ""}${absorbed}.`;
+        return `${theirs(e.source)} hits you for <b class="bad">${e.amount}</b>${crit}${absorbed}.`;
       }
       const how = e.source === "attack" ? "You hit" : `Your ${esc(skillName(e.source))} hits`;
-      return `${how} ${enemy} for <b>${e.amount}</b>${e.crit ? " (critical!)" : ""}.`;
+      const absorbed = e.absorbed ? ` (${e.absorbed} absorbed by a ward)` : "";
+      return `${how} ${foe} for <b>${e.amount}</b>${crit}${absorbed}.`;
     }
     case "miss":
-      return e.who === "player" ? `Your ${esc(skillName(e.source))} misses.` : `${enemy} misses.`;
+      return e.who === "player" ? `Your ${esc(skillName(e.source))} misses.` : `${theirs(e.source)} misses.`;
     case "heal":
-      return `${esc(skillName(e.source))}: you recover <b class="good">${e.amount}</b> HP.`;
+      return mine ? `${esc(skillName(e.source))}: you recover <b class="good">${e.amount}</b> HP.` : `${theirs(e.source)}: ${foe} recovers <b>${e.amount}</b> HP.`;
     case "draught":
-      return `You drink a ${esc(ITEMS[e.item]?.name ?? "draught")}: <b class="good">+${e.amount}</b> ${e.item === "healing_draught" ? "HP" : "Mana"}.`;
+      return `${mine ? "You drink" : `${foe} drinks`} a ${esc(ITEMS[e.item]?.name ?? "draught")}: <b class="good">+${e.amount}</b> ${e.item === "healing_draught" ? "HP" : "Mana"}.`;
     case "flee":
-      return e.success ? "You escape." : "You fail to escape.";
+      return s.arena ? "You yield." : e.success ? "You escape." : "You fail to escape.";
     case "stun":
-      return `${enemy} is stunned.`;
+      return mine ? `${foe} is stunned.` : `${theirs(e.source)}: <b class="bad">you are stunned</b>.`;
     case "stunned":
-      return `${enemy} is stunned and loses its turn.`;
+      return mine ? `You are stunned and lose your turn.` : `${foe} is stunned and loses a turn.`;
     case "dot":
-      return `${enemy} takes <b>${e.amount}</b> from ${e.name === "bleed" ? "bleeding" : e.name === "burn" ? "the burn" : "the blight"}.`;
+      return mine ? `You take <b class="bad">${e.amount}</b> from ${DOT_NAMES[e.name]}.` : `${foe} takes <b>${e.amount}</b> from ${DOT_NAMES[e.name]}.`;
     case "curse":
-      return `${esc(skillName(e.source))}: ${enemy} is weakened.`;
+      return mine ? `${esc(skillName(e.source))}: ${foe} is weakened.` : `${theirs(e.source)}: you are weakened.`;
     case "buff":
+      if (!mine) return `${theirs(e.source)}: ${e.kind === "shield" ? `a ward shields ${foe}` : e.kind === "guard" ? `${foe} braces` : `${foe}'s attacks grow stronger`}.`;
       return `${esc(skillName(e.source))}: ${e.kind === "shield" ? `a ward absorbs the next ${e.amount} damage` : e.kind === "guard" ? "you brace yourself" : "your attacks grow stronger"}.`;
-    case "fade":
-      return `<span class="muted">${
-        e.kind === "shield" ? "Your ward fades." : e.kind === "guard" ? "Your guard drops." : e.kind === "weaken" ? `${enemy} shakes off the curse.` : "Your attack bonus fades."
-      }</span>`;
+    case "fade": {
+      const whose = mine ? "Your" : `${foe}'s`;
+      const text =
+        e.kind === "weaken" ? (mine ? "You shake off the curse." : `${foe} shakes off the curse.`) : e.kind === "shield" ? `${whose} ward fades.` : e.kind === "guard" ? `${whose} guard drops.` : `${whose} attack bonus fades.`;
+      return `<span class="muted">${text}</span>`;
+    }
+    case "time":
+      return `The ring's lantern gutters: time is up, and the one with more of their strength left wins.`;
   }
 }
 
 function logHtml(s: PublicFightState) {
-  if (!s.log.length) return `<p class="muted small">${esc(s.enemy.name)} notices you.</p>`;
+  if (!s.log.length) return `<p class="muted small">${s.arena ? `${esc(s.enemy.name)}'s echo steps into the ring.` : `${esc(s.enemy.name)} notices you.`}</p>`;
   return `<ol class="log">${s.log.map((e) => `<li>${describe(e, s)}</li>`).join("")}</ol>`;
 }
